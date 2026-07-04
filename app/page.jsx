@@ -98,6 +98,86 @@ const cardData = [
 
 export default function Page() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [language, setLanguage] = useState("bn");
+  const isEnglish = language === "en";
+
+  const navLinks = [
+    { href: "#abstract", bn: "সারসংক্ষেপ", en: "Abstract" },
+    { href: "#chapter1", bn: "অধ্যায় ১", en: "Chapter 1" },
+    { href: "#chapter2", bn: "অধ্যায় ২", en: "Chapter 2" },
+    { href: "#chapter3", bn: "অধ্যায় ৩", en: "Chapter 3" },
+    { href: "#chapter4", bn: "অধ্যায় ৪", en: "Chapter 4" },
+    { href: "#jhum", bn: "জুম চাষ পরিচিতি", en: "Jhum Cultivation" },
+    { href: "#hilltracts", bn: "হিল ট্র্যাকস ছবি", en: "Hill Tracts Images" },
+    { href: "#chapter5", bn: "অধ্যায় ৫", en: "Chapter 5" },
+  ];
+
+  const hero = {
+    title: isEnglish
+      ? "An in-depth analysis and sustainable roadmap"
+      : "একটি গভীরতর বিশ্লেষণ ও টেকসই উন্নয়নের রূপরেখা",
+    subtitle1: isEnglish
+      ? "This thesis website explores the environmental impact, climate change, and sustainable alternatives to shifting cultivation in Bangladesh' Hill Tracts."
+      : "বাংলাদেশের পার্বত্য চট্টগ্রামের জুম চাষ পদ্ধতির পরিবেশগত প্রভাব, জলবায়ু পরিবর্তন এবং টেকসই বিকল্প প্রযুক্তি নিয়ে এটি একটি সম্পূর্ণ থিসিস ওয়েবসাইট।",
+    subtitle2: isEnglish
+      ? "The study focuses on local livelihoods, forest conservation, forest department policies, and sustainable hill resource management."
+      : "অধ্যয়নটি স্থানীয় জনগোষ্ঠীর জীবনধারা, বনভূমি সংরক্ষণ, বন বিভাগের নীতিমালা এবং পাহাড়ি সম্পদের টেকসই ব্যবস্থাপনার ওপর নিবদ্ধ।",
+    buttonPrimary: isEnglish ? "View Abstract" : "সারসংক্ষেপ দেখুন",
+    buttonSecondary: isEnglish ? "Start Chapter 1" : "অধ্যায় ১ শুরু করুন",
+    siteName: isEnglish
+      ? "Hill Tracts Environment Thesis"
+      : "হিল ট্র্যাক পরিবেশ থিসিস",
+    siteDescription: isEnglish
+      ? "Forest, hill, and jhum cultivation analysis"
+      : "পাহাড়, বন ও জুম চাষের বিশ্লেষণ",
+  };
+
+  const text = {
+    siteTitle: hero.siteName,
+    siteDescription: hero.siteDescription,
+    researchTitle: isEnglish ? "Research Title" : "গবেষণা শিরোনাম",
+    researcherLabel: isEnglish ? "Researcher" : "গবেষক",
+    departmentLabel: isEnglish
+      ? "Department / Institution"
+      : "বিভাগ / প্রতিষ্ঠান",
+    supervisorLabel: isEnglish ? "Supervisor" : "তত্ত্বাবধায়ক",
+    dateLabel: isEnglish ? "Date" : "তারিখ",
+    abstractLabel: isEnglish ? "Abstract" : "সারসংক্ষেপ",
+    abstractSectionTitle: isEnglish
+      ? "Thesis Summary"
+      : "থিসিস সংক্ষিপ্ত বিবরণ",
+    jhumTitle: isEnglish ? "Jhum Cultivation Overview" : "জুম চাষ পরিচিতি",
+    jhumDescription: isEnglish
+      ? "Traditional shifting cultivation in the Hill Tracts, its stages, and social context."
+      : "পার্বত্য চট্টগ্রামে প্রচলিত ঝুম বা জুম চাষের পদ্ধতি, ধাপ এবং সামাজিক প্রেক্ষাপট।",
+    districtSectionTitle: isEnglish
+      ? "Three Hill Tracts Districts"
+      : "পার্বত্য চট্টগ্রামের ৩ জেলা",
+    chapter1Title: isEnglish
+      ? "Chapter 1: Introduction"
+      : "প্রথম অধ্যায়: ভূমিকা",
+    chapter2Title: isEnglish
+      ? "Chapter 2: Literature Review"
+      : "দ্বিতীয় অধ্যায়: সাহিত্য পর্যালোচনা",
+    chapter3Title: isEnglish
+      ? "Chapter 3: Research Methodology"
+      : "তৃতীয় অধ্যায়: গবেষণা পদ্ধতি",
+    chapter4Title: isEnglish
+      ? "Chapter 4: Data and Analysis"
+      : "চতুর্থ অধ্যায়: তথ্য ও বিশ্লেষণ",
+    hillTractsTitle: isEnglish
+      ? "Hill Tracts Images"
+      : "হিল ট্র্যাকস চিত্রসমূহ",
+    chapter5Title: isEnglish
+      ? "Chapter 5: Recommendations and Conclusion"
+      : "পঞ্চম অধ্যায়: সুপারিশমালা ও উপসংহার",
+    referencesTitle: isEnglish ? "References" : "রেফারেন্স",
+    appendixTitle: isEnglish ? "Appendix" : "পরিশিষ্ট",
+    footerText: isEnglish
+      ? "© 2025 Bangladesh Jhum Cultivation Research Website"
+      : "© ২০২৫ বাংলাদেশে জুম চাষ গবেষণা ওয়েবসাইট",
+  };
+
   return (
     <main className="bg-slate-100 text-slate-900">
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl shadow-sm">
@@ -114,48 +194,42 @@ export default function Page() {
             </div>
           </a>
 
-          <button
-            type="button"
-            className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 md:hidden"
-            onClick={() => setMobileNavOpen((open) => !open)}
-            aria-expanded={mobileNavOpen}
-            aria-label="মেনু খুলুন"
-          >
-            মেনু
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 md:hidden"
+              onClick={() => setMobileNavOpen((open) => !open)}
+              aria-expanded={mobileNavOpen}
+              aria-label={isEnglish ? "Open menu" : "মেনু খুলুন"}
+            >
+              {isEnglish ? "Menu" : "মেনু"}
+            </button>
+            <button
+              type="button"
+              className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              onClick={() => setLanguage(isEnglish ? "bn" : "en")}
+            >
+              {isEnglish ? "বাংলা" : "English"}
+            </button>
+          </div>
 
           <nav className="hidden flex-wrap items-center gap-6 text-sm font-medium text-slate-700 md:flex">
-            <a href="#abstract" className="transition hover:text-emerald-700">
-              সারসংক্ষেপ
-            </a>
-            <a href="#chapter1" className="transition hover:text-emerald-700">
-              অধ্যায় ১
-            </a>
-            <a href="#chapter2" className="transition hover:text-emerald-700">
-              অধ্যায় ২
-            </a>
-            <a href="#chapter3" className="transition hover:text-emerald-700">
-              অধ্যায় ৩
-            </a>
-            <a href="#chapter4" className="transition hover:text-emerald-700">
-              অধ্যায় ৪
-            </a>
-            <a href="#jhum" className="transition hover:text-emerald-700">
-              জুম চাষ পরিচিতি
-            </a>
-            <a href="#hilltracts" className="transition hover:text-emerald-700">
-              হিল ট্র্যাকস ছবি
-            </a>
-            <a href="#chapter5" className="transition hover:text-emerald-700">
-              অধ্যায় ৫
-            </a>
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="transition hover:text-emerald-700"
+              >
+                {isEnglish ? link.en : link.bn}
+              </a>
+            ))}
           </nav>
 
           <a
             href="#chapter5"
             className="hidden rounded-full bg-emerald-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 md:inline-flex"
           >
-            সম্পূর্ণ থিসিস
+            {isEnglish ? "Full Thesis" : "সম্পূর্ণ থিসিস"}
           </a>
         </div>
 
@@ -163,23 +237,14 @@ export default function Page() {
           className={`md:hidden ${mobileNavOpen ? "block" : "hidden"} border-t border-slate-200 bg-white/95 px-4 pb-4`}
         >
           <div className="flex flex-col gap-2 py-3 text-sm font-medium text-slate-700">
-            {[
-              { href: "#abstract", label: "সারসংক্ষেপ" },
-              { href: "#chapter1", label: "অধ্যায় ১" },
-              { href: "#chapter2", label: "অধ্যায় ২" },
-              { href: "#chapter3", label: "অধ্যায় ৩" },
-              { href: "#chapter4", label: "অধ্যায় ৪" },
-              { href: "#jhum", label: "জুম চাষ পরিচিতি" },
-              { href: "#hilltracts", label: "হিল ট্র্যাকস ছবি" },
-              { href: "#chapter5", label: "অধ্যায় ৫" },
-            ].map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileNavOpen(false)}
                 className="block rounded-2xl px-4 py-3 transition hover:bg-slate-100 hover:text-emerald-700"
               >
-                {link.label}
+                {isEnglish ? link.en : link.bn}
               </a>
             ))}
           </div>
@@ -192,37 +257,36 @@ export default function Page() {
           <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
             <div>
               <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-sm font-semibold uppercase tracking-[0.2em] text-emerald-200">
-                জুম চাষ ও পরিবেশ বিপর্যয়
+                {isEnglish
+                  ? "Jhum Cultivation & Environmental Crisis"
+                  : "জুম চাষ ও পরিবেশ বিপর্যয়"}
               </span>
               <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                একটি গভীরতর বিশ্লেষণ ও টেকসই উন্নয়নের রূপরেখা
+                {hero.title}
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-emerald-100 sm:text-xl">
-                বাংলাদেশের পার্বত্য চট্টগ্রামের জুম চাষ পদ্ধতির পরিবেশগত প্রভাব,
-                জলবায়ু পরিবর্তন এবং টেকসই বিকল্প প্রযুক্তি নিয়ে এটি একটি
-                সম্পূর্ণ থিসিস ওয়েবসাইট।
+                {hero.subtitle1}
               </p>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-emerald-100 sm:text-xl">
-                অধ্যয়নটি স্থানীয় জনগোষ্ঠীর জীবনধারা, বনভূমি সংরক্ষণ, বন
-                বিভাগের নীতিমালা এবং পাহাড়ি সম্পদের টেকসই ব্যবস্থাপনার ওপর
-                নিবদ্ধ।
+                {hero.subtitle2}
               </p>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-emerald-100 sm:text-xl">
-                অধ্যয়নে স্থানীয় জনগোষ্ঠীর জীবনধারা, বনভূমি সংরক্ষণ এবং
-                পরিবেশবিধি অনুসরণের সমন্বয় নিয়ে নীতিগত সুপারিশ দেয়া হয়েছে।
+                {isEnglish
+                  ? "This thesis combines local culture, forest preservation and environmental regulation into practical policy recommendations."
+                  : "অধ্যয়নে স্থানীয় জনগোষ্ঠীর জীবনধারা, বনভূমি সংরক্ষণ এবং পরিবেশবিধি অনুসরণের সমন্বয় নিয়ে নীতিগত সুপারিশ দেয়া হয়েছে।"}
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <a
                   href="#abstract"
                   className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-950 shadow-lg shadow-black/10 transition hover:bg-slate-100"
                 >
-                  সারসংক্ষেপ দেখুন
+                  {hero.buttonPrimary}
                 </a>
                 <a
                   href="#chapter1"
                   className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
                 >
-                  অধ্যায় ১ শুরু করুন
+                  {hero.buttonSecondary}
                 </a>
               </div>
             </div>
@@ -231,7 +295,7 @@ export default function Page() {
               <div className="space-y-5">
                 <div className="rounded-3xl bg-emerald-900/80 p-6">
                   <p className="text-sm uppercase tracking-[0.18em] text-emerald-200">
-                    গবেষণা শিরোনাম
+                    {text.researchTitle}
                   </p>
                   <p className="mt-3 text-xl font-semibold text-white">
                     জুম চাষ ও পরিবেশ বিপর্যয়: একটি গভীরতর বিশ্লেষণ ও টেকসই
@@ -282,10 +346,10 @@ export default function Page() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
           <div className="mb-8 flex flex-col gap-2 text-center">
             <p className="text-sm uppercase tracking-[0.3em] text-emerald-700">
-              সারসংক্ষেপ
+              {text.abstractLabel}
             </p>
             <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
-              থিসিস সংক্ষিপ্ত বিবরণ
+              {text.abstractSectionTitle}
             </h2>
           </div>
           <p className="text-lg leading-relaxed text-slate-700">
@@ -325,12 +389,9 @@ export default function Page() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-slate-900">
-              জুম চাষ পরিচিতি
+              {text.jhumTitle}
             </h2>
-            <p className="mt-3 text-slate-600">
-              পার্বত্য চট্টগ্রামে প্রচলিত ঝুম বা জুম চাষের পদ্ধতি, ধাপ এবং
-              সামাজিক প্রেক্ষাপট।
-            </p>
+            <p className="mt-3 text-slate-600">{text.jhumDescription}</p>
           </div>
 
           <div className="space-y-8 text-lg leading-relaxed text-slate-700">
@@ -397,7 +458,7 @@ export default function Page() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-slate-900">
-              পার্বত্য চট্টগ্রামের ৩ জেলা
+              {text.districtSectionTitle}
             </h2>
             <p className="mt-3 text-slate-600">
               খাগড়াছড়ি, রাঙ্গামাটি ও বান্দরবান জেলার সংক্ষিপ্ত তথ্য ও প্রধান
@@ -499,7 +560,7 @@ export default function Page() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-slate-900">
-              প্রথম অধ্যায়: ভূমিকা
+              {text.chapter1Title}
             </h2>
             <p className="mt-3 text-slate-600">
               জুম চাষের পটভূমি, উদ্দেশ্য, যৌক্তিকতা এবং সীমাবদ্ধতা বিশ্লেষণ।
@@ -720,7 +781,7 @@ export default function Page() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-slate-900">
-              দ্বিতীয় অধ্যায়: সাহিত্য পর্যালোচনা
+              {text.chapter2Title}
             </h2>
             <p className="mt-3 text-slate-600">
               জুম চাষের ঐতিহাসিক, সামাজিক এবং পরিবেশগত প্রেক্ষাপট নিয়ে
@@ -839,7 +900,7 @@ export default function Page() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-slate-900">
-              তৃতীয় অধ্যায়: গবেষণা পদ্ধতি
+              {text.chapter3Title}
             </h2>
             <p className="mt-3 text-slate-600">
               ডেটা সংগ্রহ, নমুনা নির্বাচন, তথ্য বিশ্লেষণ ও গবেষণার এলাকা বর্ণনা।
@@ -986,7 +1047,7 @@ export default function Page() {
           <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
             <div className="mb-8">
               <h2 className="text-3xl font-bold text-slate-900">
-                চতুর্থ অধ্যায়: তথ্য ও বিশ্লেষণ
+                {text.chapter4Title}
               </h2>
               <p className="mt-3 text-slate-600">
                 জুম চাষের মূল ফলাফল ও পরিসংখ্যান বিশ্লেষণ সহ গ্রাফিক্যাল
@@ -1193,7 +1254,7 @@ export default function Page() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-slate-900">
-              হিল ট্র্যাকস চিত্রসমূহ
+              {text.hillTractsTitle}
             </h2>
             <p className="mt-3 text-slate-600">
               পার্বত্য চট্টগ্রামের জুম চাষ ও পাহাড়ের পরিবেশের দৃশ্য দেখাতে একটি
@@ -1229,7 +1290,7 @@ export default function Page() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-slate-900">
-              পঞ্চম অধ্যায়: সুপারিশমালা ও উপসংহার
+              {text.chapter5Title}
             </h2>
             <p className="mt-3 text-slate-600">
               গবেষণার ফলাফল থেকে প্রাপ্ত সুপারিশ ও চূড়ান্ত উপসংহার।
@@ -1305,7 +1366,9 @@ export default function Page() {
 
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
-          <h2 className="text-3xl font-bold text-slate-900 mb-6">রেফারেন্স</h2>
+          <h2 className="text-3xl font-bold text-slate-900 mb-6">
+            {text.referencesTitle}
+          </h2>
           <ul className="space-y-3 text-lg leading-relaxed text-slate-700">
             <li>
               Geertz, C. (1963). Agricultural Involution. University of
@@ -1337,7 +1400,9 @@ export default function Page() {
 
       <section className="mx-auto max-w-6xl px-4 pb-16">
         <div className="rounded-[2rem] border border-slate-200 bg-slate-50 p-10 text-slate-700 shadow-sm">
-          <h2 className="text-3xl font-bold text-slate-900 mb-6">পরিশিষ্ট</h2>
+          <h2 className="text-3xl font-bold text-slate-900 mb-6">
+            {text.appendixTitle}
+          </h2>
           <ul className="space-y-3 text-lg leading-relaxed">
             <li>প্রশ্নাবলীর নমুনা</li>
             <li>সাক্ষাৎকার গাইডলাইন</li>
@@ -1349,7 +1414,7 @@ export default function Page() {
 
       <footer className="border-t border-slate-200 bg-white py-10">
         <div className="mx-auto max-w-6xl px-4 text-center text-slate-600">
-          <p className="text-sm">© ২০২৫ বাংলাদেশে জুম চাষ গবেষণা ওয়েবসাইট</p>
+          <p className="text-sm">{text.footerText}</p>
         </div>
       </footer>
     </main>
