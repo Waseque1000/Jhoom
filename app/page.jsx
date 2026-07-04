@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import {
   LineChart,
   Line,
@@ -16,88 +18,257 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+const forestData = [
+  { year: "২০০০", loss: 15 },
+  { year: "২০০৫", loss: 22 },
+  { year: "২০১০", loss: 28 },
+  { year: "২০১৫", loss: 34 },
+  { year: "২০২০", loss: 42 },
+];
+
+const soilErosion = [
+  { name: "রাঙ্গামাটি", value: 35 },
+  { name: "খাগড়াছড়ি", value: 28 },
+  { name: "বান্দরবান", value: 37 },
+];
+
+const biodiversity = [
+  { name: "উচ্চ", value: 10 },
+  { name: "মধ্যম", value: 30 },
+  { name: "নিম্ন", value: 60 },
+];
+
+const cultivationBreakdown = [
+  { name: "পুরানো জুম", value: 40 },
+  { name: "নতুন জুম", value: 35 },
+  { name: "ফলদায়ী মিশ্র বাগান", value: 15 },
+  { name: "অন্যান্য বিকল্প", value: 10 },
+];
+
+const hillsImages = [
+  {
+    src: "/placeholder.jpg",
+    alt: "পার্বত্য চট্টগ্রামে জুম চাষের দৃশ্য",
+    caption: "রাঙ্গামাটি অঞ্চলের জুম চাষের একটি প্রাকৃতিক ছবি",
+  },
+  {
+    src: "/placeholder-user.jpg",
+    alt: "পার্বত্য চট্টগ্রামে পাহাড়ি চাষের দৃশ্য",
+    caption: "খাগড়াছড়ির পাহাড়ে জুম চাষের চিত্র",
+  },
+  {
+    src: "/placeholder-logo.png",
+    alt: "বান্দরবানের পরিবেশ ও চাষের দৃশ্য",
+    caption: "বান্দরবানের চাষ-পরিবেশ সম্পর্কিত দৃশ্য",
+  },
+];
+
+const highlights = [
+  {
+    title: "পটভূমি",
+    description: "জুম চাষের ঐতিহাসিক ও সামাজিক প্রেক্ষাপট বিশ্লেষণ।",
+  },
+  {
+    title: "গবেষণা উদ্দেশ্য",
+    description: "পরিবেশ ও টেকসই বিকল্প নির্ধারণের ওপর জোর।",
+  },
+  {
+    title: "নীতি প্রস্তুতি",
+    description: "স্থানীয় সম্পদ ও নীতিগত সুপারিশের রূপরেখা।",
+  },
+];
+
+const cardData = [
+  {
+    value: "৬০%",
+    label: "বন ভাঙনের হ্রাস",
+    color: "from-emerald-500 to-emerald-600",
+  },
+  {
+    value: "১৮.৫",
+    label: "মাটি ক্ষয় (টন/হেক্টর)",
+    color: "from-sky-500 to-cyan-500",
+  },
+  {
+    value: "২৭%",
+    label: "বিকল্প সম্পর্কে আগ্রহ",
+    color: "from-violet-500 to-fuchsia-500",
+  },
+];
+
 export default function Page() {
-  const forestData = [
-    { year: "২০০০", loss: 15 },
-    { year: "२००५", loss: 22 },
-    { year: "२०१०", loss: 28 },
-    { year: "२०१५", loss: 34 },
-    { year: "२०२०", loss: 42 },
-  ];
-
-  const soilErosion = [
-    { name: "রাঙ্গামাটি", value: 35 },
-    { name: "খাগড়াছড়ি", value: 28 },
-    { name: "বান্দরবান", value: 37 },
-  ];
-
-  const biodiversity = [
-    { name: "উচ্চ", value: 10 },
-    { name: "মধ্যম", value: 30 },
-    { name: "নিম্ন", value: 60 },
-  ];
-
-  const COLORS = ["#15803d", "#84cc16", "#ef4444"];
-
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   return (
-    <main className="bg-slate-100">
+    <main className="bg-slate-100 text-slate-900">
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl shadow-sm">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+          <a href="#intro" className="flex items-center gap-3 text-emerald-900">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-200/30">
+              জ
+            </div>
+            <div>
+              <p className="text-sm font-semibold">হিল ট্র্যাক পরিবেশ থিসিস</p>
+              <p className="text-xs text-slate-500">
+                পাহাড়, বন ও জুম চাষের বিশ্লেষণ
+              </p>
+            </div>
+          </a>
+
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 md:hidden"
+            onClick={() => setMobileNavOpen((open) => !open)}
+            aria-expanded={mobileNavOpen}
+            aria-label="মেনু খুলুন"
+          >
+            মেনু
+          </button>
+
+          <nav className="hidden flex-wrap items-center gap-6 text-sm font-medium text-slate-700 md:flex">
+            <a href="#abstract" className="transition hover:text-emerald-700">
+              সারসংক্ষেপ
+            </a>
+            <a href="#chapter1" className="transition hover:text-emerald-700">
+              অধ্যায় ১
+            </a>
+            <a href="#chapter2" className="transition hover:text-emerald-700">
+              অধ্যায় ২
+            </a>
+            <a href="#chapter3" className="transition hover:text-emerald-700">
+              অধ্যায় ৩
+            </a>
+            <a href="#chapter4" className="transition hover:text-emerald-700">
+              অধ্যায় ৪
+            </a>
+            <a href="#jhum" className="transition hover:text-emerald-700">
+              জুম চাষ পরিচিতি
+            </a>
+            <a href="#hilltracts" className="transition hover:text-emerald-700">
+              হিল ট্র্যাকস ছবি
+            </a>
+            <a href="#chapter5" className="transition hover:text-emerald-700">
+              অধ্যায় ৫
+            </a>
+          </nav>
+
+          <a
+            href="#chapter5"
+            className="hidden rounded-full bg-emerald-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 md:inline-flex"
+          >
+            সম্পূর্ণ থিসিস
+          </a>
+        </div>
+
+        <div
+          className={`md:hidden ${mobileNavOpen ? "block" : "hidden"} border-t border-slate-200 bg-white/95 px-4 pb-4`}
+        >
+          <div className="flex flex-col gap-2 py-3 text-sm font-medium text-slate-700">
+            {[
+              { href: "#abstract", label: "সারসংক্ষেপ" },
+              { href: "#chapter1", label: "অধ্যায় ১" },
+              { href: "#chapter2", label: "অধ্যায় ২" },
+              { href: "#chapter3", label: "অধ্যায় ৩" },
+              { href: "#chapter4", label: "অধ্যায় ৪" },
+              { href: "#jhum", label: "জুম চাষ পরিচিতি" },
+              { href: "#hilltracts", label: "হিল ট্র্যাকস ছবি" },
+              { href: "#chapter5", label: "অধ্যায় ৫" },
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileNavOpen(false)}
+                className="block rounded-2xl px-4 py-3 transition hover:bg-slate-100 hover:text-emerald-700"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </header>
+
       <section className="relative overflow-hidden bg-emerald-950 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(52,211,153,0.32),transparent_22%),radial-gradient(circle_at_20%_80%,_rgba(16,185,129,0.2),transparent_18%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(167,243,208,0.2),transparent_25%),radial-gradient(circle_at_20%_80%,_rgba(16,185,129,0.18),transparent_18%)]" />
         <div className="relative mx-auto max-w-6xl px-4 py-24 sm:py-32">
           <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
             <div>
-              <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-sm font-semibold uppercase tracking-[0.24em] text-emerald-200">
-                পরিবেশ ও সমাজ
+              <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-sm font-semibold uppercase tracking-[0.2em] text-emerald-200">
+                জুম চাষ ও পরিবেশ বিপর্যয়
               </span>
               <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                জুম চাষ: বাংলার পাহাড়ি কৃষি, ঐতিহ্য ও টেকসই ভবিষ্যৎ
+                একটি গভীরতর বিশ্লেষণ ও টেকসই উন্নয়নের রূপরেখা
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-emerald-100">
-                পার্বত্য চট্টগ্রামের ঐতিহ্য, পরিবেশগত চ্যালেঞ্জ এবং সামাজিক
-                সম্ভাবনা নিয়ে সাজানো একটি শক্তিশালী গবেষণাভিত্তিক ওয়েবসাইট।
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-emerald-100 sm:text-xl">
+                বাংলাদেশের পার্বত্য চট্টগ্রামের জুম চাষ পদ্ধতির পরিবেশগত প্রভাব,
+                জলবায়ু পরিবর্তন এবং টেকসই বিকল্প প্রযুক্তি নিয়ে এটি একটি
+                সম্পূর্ণ থিসিস ওয়েবসাইট।
+              </p>
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-emerald-100 sm:text-xl">
+                অধ্যয়নটি স্থানীয় জনগোষ্ঠীর জীবনধারা, বনভূমি সংরক্ষণ, বন
+                বিভাগের নীতিমালা এবং পাহাড়ি সম্পদের টেকসই ব্যবস্থাপনার ওপর
+                নিবদ্ধ।
+              </p>
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-emerald-100 sm:text-xl">
+                অধ্যয়নে স্থানীয় জনগোষ্ঠীর জীবনধারা, বনভূমি সংরক্ষণ এবং
+                পরিবেশবিধি অনুসরণের সমন্বয় নিয়ে নীতিগত সুপারিশ দেয়া হয়েছে।
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <a
-                  href="#intro"
-                  className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-950 shadow-lg shadow-black/15 transition hover:bg-slate-100"
+                  href="#abstract"
+                  className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-950 shadow-lg shadow-black/10 transition hover:bg-slate-100"
                 >
-                  পরিচয় দেখুন
+                  সারসংক্ষেপ দেখুন
                 </a>
                 <a
-                  href="#charts"
+                  href="#chapter1"
                   className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
                 >
-                  পরিসংখ্যান দেখুন
+                  অধ্যায় ১ শুরু করুন
                 </a>
               </div>
             </div>
+
             <div className="rounded-[2rem] border border-white/10 bg-white/5 p-8 shadow-2xl shadow-black/20 backdrop-blur-xl">
               <div className="space-y-5">
                 <div className="rounded-3xl bg-emerald-900/80 p-6">
-                  <p className="text-sm uppercase tracking-[0.24em] text-emerald-200">
-                    টেকসই উন্নয়ন
+                  <p className="text-sm uppercase tracking-[0.18em] text-emerald-200">
+                    গবেষণা শিরোনাম
                   </p>
                   <p className="mt-3 text-xl font-semibold text-white">
-                    প্রকৃতি ও মানুষের মধ্যে ভারসাম্য আনার গুরুত্ব
+                    জুম চাষ ও পরিবেশ বিপর্যয়: একটি গভীরতর বিশ্লেষণ ও টেকসই
+                    উন্নয়নের রূপরেখা
                   </p>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-3">
+                <div className="grid gap-4">
                   <div className="rounded-3xl border border-white/10 bg-white/10 p-5">
-                    <p className="text-3xl font-bold text-white">৪৫%</p>
-                    <p className="mt-2 text-sm text-emerald-100">
-                      ক্ষতির হ্রাস
+                    <p className="text-sm uppercase tracking-[0.15em] text-emerald-200">
+                      গবেষক
+                    </p>
+                    <p className="mt-2 text-lg font-semibold text-white">
+                      Waseque Arafat
                     </p>
                   </div>
                   <div className="rounded-3xl border border-white/10 bg-white/10 p-5">
-                    <p className="text-3xl font-bold text-white">৬৩%</p>
-                    <p className="mt-2 text-sm text-emerald-100">
-                      জীববৈচিত্র্য সংরক্ষণ
+                    <p className="text-sm uppercase tracking-[0.15em] text-emerald-200">
+                      বিভাগ / প্রতিষ্ঠান
+                    </p>
+                    <p className="mt-2 text-lg font-semibold text-white">
+                      Department of Sociology, Dhaka College
                     </p>
                   </div>
                   <div className="rounded-3xl border border-white/10 bg-white/10 p-5">
-                    <p className="text-3xl font-bold text-white">১৫+</p>
-                    <p className="mt-2 text-sm text-emerald-100">
-                      গবেষণা ও ডেটা
+                    <p className="text-sm uppercase tracking-[0.15em] text-emerald-200">
+                      তত্ত্বাবধায়ক
+                    </p>
+                    <p className="mt-2 text-lg font-semibold text-white">
+                      ড. রিয়া আক্তার
+                    </p>
+                  </div>
+                  <div className="rounded-3xl border border-white/10 bg-white/10 p-5">
+                    <p className="text-sm uppercase tracking-[0.15em] text-emerald-200">
+                      তারিখ
+                    </p>
+                    <p className="mt-2 text-lg font-semibold text-white">
+                      ২২ জুলাই, ২০২৫
                     </p>
                   </div>
                 </div>
@@ -107,928 +278,1079 @@ export default function Page() {
         </div>
       </section>
 
-      <nav className="sticky top-0 z-50 border-b border-slate-200 bg-slate-100/95 text-slate-900 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-4 px-4 py-4 text-sm md:text-base">
-          <a href="#intro" className="transition hover:text-emerald-700">
-            পরিচয়
-          </a>
-          <a href="#history" className="transition hover:text-emerald-700">
-            ইতিহাস
-          </a>
-          <a href="#methods" className="transition hover:text-emerald-700">
-            পদ্ধতি
-          </a>
-          <a href="#impact" className="transition hover:text-emerald-700">
-            প্রভাব
-          </a>
-          <a href="#charts" className="transition hover:text-emerald-700">
-            পরিসংখ্যান
-          </a>
-          <a href="#culture" className="transition hover:text-emerald-700">
-            সংস্কৃতি
-          </a>
-          <a href="#solutions" className="transition hover:text-emerald-700">
-            সমাধান
-          </a>
+      <section id="abstract" className="mx-auto max-w-6xl px-4 py-16">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
+          <div className="mb-8 flex flex-col gap-2 text-center">
+            <p className="text-sm uppercase tracking-[0.3em] text-emerald-700">
+              সারসংক্ষেপ
+            </p>
+            <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
+              থিসিস সংক্ষিপ্ত বিবরণ
+            </h2>
+          </div>
+          <p className="text-lg leading-relaxed text-slate-700">
+            বর্তমান গবেষণাটি বাংলাদেশের পার্বত্য চট্টগ্রাম অঞ্চলের জুম চাষ
+            পদ্ধতির পরিবেশগত প্রভাব এবং এর ফলে সৃষ্ট পরিবেশ বিপর্যয়ের উপর
+            আলোকপাত করে। জুম চাষ, যা স্থানীয়ভাবে এক ধরনের ঐতিহ্যবাহী কৃষি
+            ব্যবস্থা, শত শত বছর ধরে পাহাড়ি জনগোষ্ঠীর জীবন-জীবিকার প্রধান
+            অবলম্বন হিসেবে বিবেচিত। তবে জনসংখ্যা বৃদ্ধি, সীমিত ভূমি এবং আধুনিক
+            কৃষি পদ্ধতির অভাবের কারণে জুম চাষের চক্রকাল ক্রমাগত হ্রাস পেয়েছে,
+            যা বন উজাড়, ভূমি ক্ষয়, জীববৈচিত্র্যের ক্ষতি এবং জলবায়ু পরিবর্তনের
+            মতো গুরুতর পরিবেশগত সমস্যা তৈরি করছে।
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-slate-700">
+            গবেষণায় হিল ট্র্যাকসের তিনটি জেলা — রাঙ্গামাটি, খাগড়াছড়ি এবং
+            বান্দরবান — জুড়ে ক্ষেত পর্যবেক্ষণ, স্থানীয় সাক্ষাৎকার ও বিরল তথ্য
+            বিশ্লেষণ অন্তর্ভুক্ত করা হয়েছে। অঞ্চলটির বনভূমি ও নদীবেষ্টিত ভূখণ্ড
+            পরিবেশগত স্থিতিশীলতার জন্য অত্যন্ত গুরুত্বপূর্ণ।
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-slate-700">
+            এই গবেষণায় গুণগত ও পরিমাণগত উভয় পদ্ধতি ব্যবহার করে জুম চাষের
+            পরিবেশগত প্রভাব বিশ্লেষণ করা হয়েছে। প্রাপ্ত তথ্যের ভিত্তিতে,
+            গবেষণার মূল ফলাফলগুলো তুলে ধরা হয়েছে এবং একটি টেকসই বিকল্প কৃষি
+            ব্যবস্থার জন্য নীতিগত সুপারিশমালা প্রদান করা হয়েছে। এই থিসিসটি জুম
+            চাষের পরিবেশগত চ্যালেঞ্জ মোকাবিলায় নীতি নির্ধারক, গবেষক এবং
+            স্থানীয় সম্প্রদায়কে সহায়তা করবে বলে আশা করা যায়।
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-slate-700">
+            অধ্যয়নটি প্রমাণ করেছে যে, পার্বত্য চট্টগ্রামের জুম চাষ ব্যবস্থায়
+            বন উজাড়, ভূমি ক্ষয় ও পানির গুণগত মান হ্রাসের মাত্রা দ্রুতগতিতে
+            বাড়ছে। তাই এটি শুধু ঐতিহ্যগত কৃষি নয়; এটি একটি সমাধান প্রয়োজন এমন
+            পরিবেশগত সংকটও বটে।
+          </p>
         </div>
-      </nav>
+      </section>
 
-      <div className="max-w-5xl mx-auto px-4 py-10">
-        {/* Abstract */}
-        <section className="bg-blue-50 rounded-lg shadow-lg p-8 mb-8 border-l-4 border-blue-600">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            २. সারসংক্ষেপ
-          </h2>
-          <p className="text-lg leading-relaxed mb-4 text-black">
-            জুম চাষ বাংলাদেশের পার্বত্য চট্টগ্রাম অঞ্চলের একটি ঐতিহ্যবাহী কৃষি
-            ব্যবস্থা, যা দীর্ঘদিন ধরে পাহাড়ি জনগোষ্ঠীর জীবন-জীবিকার প্রধান
-            অবলম্বন হিসেবে ব্যবহৃত হয়ে আসছে। এই গবেষণায় বাংলাদেশের প্রেক্ষাপটে
-            জুম চাষের ইতিহাস, পদ্ধতি, সামাজিক ও অর্থনৈতিক গুরুত্ব, পরিবেশগত
-            প্রভাব এবং টেকসই উন্নয়নের সম্ভাবনা বিশ্লেষণ করা হয়েছে।
-          </p>
-          <p className="text-lg leading-relaxed mb-4 text-black">
-            গবেষণায় দেখা যায় যে, অতীতে দীর্ঘ চক্রভিত্তিক জুম চাষ তুলনামূলকভাবে
-            পরিবেশবান্ধব হলেও বর্তমানে জনসংখ্যা বৃদ্ধি, ভূমির সীমাবদ্ধতা এবং
-            অর্থনৈতিক চাপের কারণে জুম চাষের চক্রকাল উল্লেখযোগ্যভাবে কমে গেছে। এর
-            ফলে বন উজাড়, ভূমিক্ষয়, মাটির উর্বরতা হ্রাস এবং জীববৈচিত্র্যের
-            ক্ষতি বৃদ্ধি পাচ্ছে।
-          </p>
-          <p className="text-lg leading-relaxed font-semibold text-black">
-            মূল শব্দ: জুম চাষ, পার্বত্য চট্টগ্রাম, পরিবেশ বিপর্যয়, টেকসই কৃষি,
-            বন উজাড়, ভূমিক্ষয়।
-          </p>
-        </section>
-
-        {/* Introduction */}
-        <section id="intro" className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            ३. ভূমিকা
-          </h2>
-          <p className="text-lg leading-relaxed mb-4 text-black">
-            জুম চাষ বা Shifting Cultivation হলো একটি প্রাচীন কৃষি পদ্ধতি যেখানে
-            বনভূমি পরিষ্কার করে কিছু বছর ফসল উৎপাদনের পর জমি ফেলে রেখে অন্য
-            স্থানে চাষ করা হয়। বাংলাদেশের পার্বত্য চট্টগ্রাম অঞ্চলে বসবাসকারী
-            বিভিন্ন ক্ষুদ্র নৃ-গোষ্ঠীর মধ্যে এই পদ্ধতি দীর্ঘদিন ধরে প্রচলিত।
-          </p>
-          <p className="text-lg leading-relaxed mb-4 text-black">
-            বর্তমানে জুম চাষ শুধু কৃষি কার্যক্রম নয়, বরং এটি পাহাড়ি জনগোষ্ঠীর
-            সংস্কৃতি, ঐতিহ্য ও জীবনব্যবস্থার একটি গুরুত্বপূর্ণ অংশ। তবে আধুনিক
-            সময়ে জনসংখ্যা বৃদ্ধি, বনভূমি সংকোচন এবং অর্থনৈতিক চাপে জুম চাষের
-            ঐতিহ্যগত ভারসাম্য নষ্ট হচ্ছে। এর ফলে পরিবেশগত ক্ষতি এবং অর্থনৈতিক
-            অনিশ্চয়তা উভয়ই বৃদ্ধি পাচ্ছে।
-          </p>
-        </section>
-
-        {/* Background */}
-        <section className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            ४. পটভূমি
-          </h2>
-          <p className="text-lg leading-relaxed mb-4 text-black">
-            জুম চাষ সাধারণত পাহাড়ি ঢাল বা বনাঞ্চলে পরিচালিত হয়। কৃষকেরা শুকনো
-            মৌসুমে পাহাড়ি জমির গাছপালা কেটে শুকিয়ে আগুনে পুড়িয়ে ফেলে।
-            পোড়ানো ছাই প্রাকৃতিক সারের কাজ করে। এরপর বৃষ্টির মৌসুমে একই ��মিতে
-            ধান, ভুট্টা, কুমড়া, মরিচ, তিল, আদা, হলুদসহ বিভিন্ন ফসল একসাথে চাষ
-            করা হয়।
-          </p>
-          <p className="text-lg leading-relaxed mb-4 text-black">
-            ঐতিহ্যগতভাবে জুম চাষের চক্রকাল ছিল ১৫–२५ বছর। এই সময়ের মধ্যে জমিতে
-            পুনরায় বন গজিয়ে মাটির উর্বরতা ফিরে আসত। কিন্তু বর্তমানে অধিক
-            জনসংখ্যা ও জমির সীমাবদ্ধতার কারণে চক্রকাল কমে ३–५ বছরে নেমে এসেছে।
-          </p>
-        </section>
-
-        {/* History */}
-        <section
-          id="history"
-          className="bg-white rounded-lg shadow-lg p-8 mb-8"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            ५. ইতিহাস ও উৎপত্তি
-          </h2>
-          <p className="text-lg leading-relaxed mb-4 text-black">
-            জুম চাষ পৃথিবীর বহু গ্রীষ্মমণ্ডলীয় অঞ্চলে প্রচলিত একটি আদিম কৃষি
-            পদ্ধতি। দক্ষিণ-পূর্ব এশিয়া, আফ্রিকা এবং ল্যাটিন আমেরিকার বিভিন্ন
-            পাহাড়ি অঞ্চলে এই কৃষি পদ্ধতির প্রচলন রয়েছে।
-          </p>
-          <p className="text-lg leading-relaxed mb-4 text-black">
-            বাংলাদেশে বিশেষ করে পার্বত্য চট্টগ্রামে চাকমা, মারমা, ত্রিপুরা,
-            তঞ্চঙ্গ্যা ও ম্রো জনগোষ্ঠীর মধ্যে শত শত বছর ধরে জুম চাষ চালু রয়েছে।
-            ঐতিহাসিকভাবে এটি ছিল প্রকৃতিনির্ভর ও টেকসই কৃষি ব্যবস্থা। দীর্ঘ
-            বিরতিতে জমি ব্যবহারের ফলে বনভূমি পুনরুদ্ধার সম্ভব হতো এবং পরিবেশের
-            ভারসাম্য বজায় থাকত।
-          </p>
-        </section>
-
-        {/* Regions */}
-        <section className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            ६. অঞ্চলসমূহ
-          </h2>
-          <p className="text-lg leading-relaxed mb-4 font-semibold">
-            বাংলাদেশে প্রধানত নিম্নোক্ত অঞ্চলে জুম চাষ প্রচলিত:
-          </p>
-          <div className="overflow-x-auto mb-4">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="bg-green-100">
-                  <th className="border border-slate-300 p-3 text-left">
-                    জেলা
-                  </th>
-                  <th className="border border-slate-300 p-3 text-left">
-                    প্রধান উপজেলা
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="border border-slate-300 p-3">রাঙ্গামাটি</td>
-                  <td className="border border-slate-300 p-3">
-                    কাপ্তাই, লংগদু
-                  </td>
-                </tr>
-                <tr className="bg-slate-50">
-                  <td className="border border-slate-300 p-3">খাগড়াছড়ি</td>
-                  <td className="border border-slate-300 p-3">
-                    মাটিরাঙ্গা, দীঘিনালা
-                  </td>
-                </tr>
-                <tr>
-                  <td className="border border-slate-300 p-3">বান্দরবান</td>
-                  <td className="border border-slate-300 p-3">
-                    রুমা, থানচি, সদর
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="text-lg leading-relaxed text-black">
-            এই এলাকাগুলোতে পাহাড়ি জনগোষ্ঠীর বসবাস বেশি হওয়ায় জুম চাষ এখনও
-            ব্যাপকভাবে প্রচলিত।
-          </p>
-        </section>
-
-        {/* History */}
-        <section
-          id="history"
-          className="bg-white rounded-lg shadow-lg p-8 mb-8"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            २. ঐতিহ্য
-          </h2>
-          <h3 className="text-xl font-semibold text-black mb-4">প্রাচীন উৎস</h3>
-          <p className="text-lg leading-relaxed mb-4 text-black">
-            জুম চাষের উৎস দক্ষিণ এশিয়ায় হাজার বছর আগে। এই পদ্ধতিটি পার্বত্য
-            জনগোষ্ঠীর মধ্যে প্রজন্মের পর প্রজন্ম ধরে চলে আসছে।
-          </p>
-        </section>
-
-        {/* Methods */}
-        <section
-          id="methods"
-          className="bg-white rounded-lg shadow-lg p-8 mb-8"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            ७. পদ্ধতি ও প্রক্রিয়া
-          </h2>
-          <p className="text-lg leading-relaxed mb-6">
-            জুম চাষের মূল ধাপসমূহ নিম্নরূপ:
-          </p>
-          <div className="space-y-4 mb-6">
-            <div className="flex items-start">
-              <span className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                ১
-              </span>
-              <div>
-                <h3 className="font-semibold text-black">
-                  পাহাড়ি জমি নির্বাচন
-                </h3>
-                <p className="text-black">
-                  উপযুক্ত ঢাল এবং বন আচ্ছাদিত জমি নির্বাচন করা হয়
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start">
-              <span className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                २
-              </span>
-              <div>
-                <h3 className="font-semibold text-black">
-                  গাছপালা কেটে শুকানো
-                </h3>
-                <p className="text-black">
-                  শুকনো মৌসুমে জমির সমস্ত গাছপালা, লতা-পাতা কেটে ফেলা হয়
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start">
-              <span className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                ३
-              </span>
-              <div>
-                <h3 className="font-semibold text-black">
-                  শুকনো গাছপালা পোড়ানো
-                </h3>
-                <p className="text-black">
-                  শুকনো জিনিসপত্র পোড়ানো হয় যা প্রাকৃতিক সার হিসেবে কাজ করে
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start">
-              <span className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                ४
-              </span>
-              <div>
-                <h3 className="font-semibold text-black">বীজ বপন</h3>
-                <p className="text-black">
-                  বৃষ্টির মৌসুমে ধান, ভুট্টা, মরিচ, হলুদ, আদা একসাথে রোপণ করা
-                  হয়
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start">
-              <span className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                ५
-              </span>
-              <div>
-                <h3 className="font-semibold text-black">আগাছা পরিষ্কার</h3>
-                <p className="text-black">
-                  ফসল বৃদ্ধির সময় আগাছা অপসারণ করা হয়
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start">
-              <span className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                ६
-              </span>
-              <div>
-                <h3 className="font-semibold text-black">ফসল সংগ্রহ</h3>
-                <p className="text-black">ফসল পরিপক্ক হলে সংগ্রহ করা হয়</p>
-              </div>
-            </div>
-            <div className="flex items-start">
-              <span className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                ७
-              </span>
-              <div>
-                <h3 className="font-semibold text-black">
-                  জমি ফেলে নতুন স্থানে স্থানান্তর
-                </h3>
-                <p className="text-black">
-                  কয়েক বছর পর জমি ফেলে রেখে অন্য জমিতে চাষ করা হয়
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Importance & Benefits */}
-        <section className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            ८. गुरुत्व ও उपकारिता
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-4 text-lg">
-                ক. খাদ্য নিরাপত्ता
-              </h3>
-              <p className="text-black">
-                पাहाড़ी जनगोष्ठीर খাद्य চাহिदा पূरणে जुम चास गुरुत्वपूर्ण भूमिका
-                पालन করे।
-              </p>
-            </div>
-            <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-4 text-lg">
-                খ. সাংस्कृतिक गुरुत्व
-              </h3>
-              <p className="text-black">
-                এট पाहाড़ी जनगोष्ठीर ऐतिहास र संस्कृतिको एक अविচ्छेद्य अंश।
-              </p>
-            </div>
-            <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-4 text-lg">
-                গ. बहुmukhi फसल उत्पादन
-              </h3>
-              <p className="text-black">
-                एकै जमिमा विभिन्न प्रकार फसल उत्पादन सम्भव छ, जो खाद्य बैचित्र्य
-                निश्चित करे।
-              </p>
-            </div>
-            <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-4 text-lg">
-                ঘ. परिवेशवान्धी चास
-              </h3>
-              <p className="text-black">
-                जुम चासे तुलनामुलकभाবे रासायनिक सार र कीटनाशकको उपयोग कम।
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Environmental & Economic Impact */}
-        <section id="impact" className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            ९. পরিবেশগত ও অর্থনৈতিক প্রভাব
-          </h2>
-
+      <section id="jhum" className="mx-auto max-w-6xl px-4 py-16">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
           <div className="mb-8">
-            <h3 className="text-2xl font-bold text-black mb-4">
-              পরিবেশগত প্রভাব (নেতিবাচক)
-            </h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
-                <h4 className="font-semibold text-black mb-2">বন উজাড়</h4>
-                <p className="text-black">
-                  গত কয়েক দশকে পার্বত্য অঞ্চলে বনভূমির পরিমাণ উল্লেখযোগ্যভাবে
-                  কমে গেছে (৪০ বছরে প্রায় ৬০%)।
+            <h2 className="text-3xl font-bold text-slate-900">
+              জুম চাষ পরিচিতি
+            </h2>
+            <p className="mt-3 text-slate-600">
+              পার্বত্য চট্টগ্রামে প্রচলিত ঝুম বা জুম চাষের পদ্ধতি, ধাপ এবং
+              সামাজিক প্রেক্ষাপট।
+            </p>
+          </div>
+
+          <div className="space-y-8 text-lg leading-relaxed text-slate-700">
+            <div>
+              <p>
+                জুম চাষ (Shifting Cultivation) বা ঝুম চাষ হল পাহাড়ি এলাকায়
+                প্রচলিত এক ধরনের স্থানান্তরিত কৃষিপদ্ধতি, যা পার্বত্য
+                চট্টগ্রামের ১৩টির বেশি ক্ষুদ্র নৃগোষ্ঠীর মধ্যে জনপ্রিয়। এই
+                পদ্ধতিতে বন বা জঙ্গল কেটে, পরে তা পুড়িয়ে জমি প্রস্তুত করা হয়।
+                জমিটি কিছু বছর ব্যবহারের পর উর্বরতা হারালে কৃষকরা অন্য স্থানে
+                চলে যান এবং আগের জমি পতিত ফেলে দেন।
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                জুম চাষের ধাপসমূহ
+              </h3>
+              <ol className="mt-4 space-y-3 pl-6 list-decimal">
+                <li>
+                  <span className="font-semibold">
+                    জমি নির্বাচন ও পরিষ্কার:
+                  </span>
+                  বছরের শুরুতে পাহাড়ের ঢালে গাছপালা ও বাঁশ কেটে শুকানোর জন্য
+                  ফেলে রাখা হয়।
+                </li>
+                <li>
+                  <span className="font-semibold">অগ্নিসংযোগ:</span>
+                  মার্চ-এপ্রিল মাসে আগুন দেওয়া হয় এবং ছাই দিয়ে জমি সেচ করা
+                  হয়।
+                </li>
+                <li>
+                  <span className="font-semibold">বীজ বপন:</span>
+                  বৃষ্টির পর দা দিয়ে মাটিতে গর্ত করে বিভিন্ন ফসলের বীজ ছড়িয়ে
+                  দেওয়া হয়।
+                </li>
+                <li>
+                  <span className="font-semibold">ফসল সংগ্রহ:</span>
+                  জুলাই থেকে ডিসেম্বর পর্যন্ত বিভিন্ন সময়ে ফসলের ফলন ধরে সংগ্রহ
+                  করা হয়।
+                </li>
+              </ol>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                সুবিধা ও অসুবিধা
+              </h3>
+              <p className="mt-4">
+                জুম চাষের মাধ্যমে একই সাথে বিভিন্ন ফসলের মিশ্র চাষ করা সম্ভব, যা
+                পাহাড়ি পরিবারের খাদ্য নিরাপত্তায় গুরুত্বপূর্ণ ভূমিকা রাখে।
+              </p>
+              <p className="mt-4">
+                তবে জমির উর্বরতা দ্রুত হ্রাস এবং ভূমিক্ষয় বাড়ার কারণে এটি
+                দীর্ঘ মেয়াদে টেকসই নয়। ঐতিহ্যগতভাবে জমি ১০-১৫ বছর পতিত রাখা
+                হতো, কিন্তু এখন তা ৩-৫ বছরে কমে এসেছে, যা পরিবেশগত অবনতি ঘটায়।
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="districts" className="mx-auto max-w-6xl px-4 py-16">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-slate-900">
+              পার্বত্য চট্টগ্রামের ৩ জেলা
+            </h2>
+            <p className="mt-3 text-slate-600">
+              খাগড়াছড়ি, রাঙ্গামাটি ও বান্দরবান জেলার সংক্ষিপ্ত তথ্য ও প্রধান
+              বৈশিষ্ট্য।
+            </p>
+          </div>
+
+          <div className="space-y-10 text-lg leading-relaxed text-slate-700">
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                খাগড়াছড়ি
+              </h3>
+              <ul className="mt-4 space-y-3 pl-6 list-disc">
+                <li>আয়তন: ২,৬৯৯.৫৬ বর্গ কি.মি.</li>
+                <li>
+                  উপজেলা: ৯টি, থানা: ৯টি, পৌরসভা: ৩টি, ইউনিয়ন: ৩৮টি, মৌজা:
+                  ১২১টি, গ্রাম: ১,৭২৩টি।
+                </li>
+                <li>
+                  জনসংখ্যা: ৭১৪,১১৯ জন (২০২২ জনশুমারী); বাঙ্গালী ৫১.০৭%, ক্ষুদ্র
+                  নৃগোষ্ঠী ৪৮.৯৩%।
+                </li>
+                <li>জনসংখ্যা ঘনত্ব: প্রতি বর্গ কিলোমিটারে ২৬০ জন।</li>
+                <li>
+                  শিক্ষার হার: ৭১.৮০% (পুরুষ ৭৭.২০%, মহিলা ৬৬.৪১%) এবং প্রাথমিক
+                  বিদ্যালয়ে গমনের হার ৮৩%।
+                </li>
+                <li>
+                  ধর্মীয় উপাসনালয়: মসজিদ ৬৩৪, বৌদ্ধ মন্দির ৮৩৬, হিন্দু মন্দির
+                  ২১২, গীর্জা ২৬৬।
+                </li>
+                <li>
+                  পর্যটন কেন্দ্র: আলুটিলা, নূনছড়ি দেবতা পুকুর, দীঘিনালা সংরক্ষিত
+                  বনাঞ্চল, মানিকছড়ি ডিসি পার্ক, ভাইবোনছড়া মায়াবিনী লেক।
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                রাঙ্গামাটি
+              </h3>
+              <ul className="mt-4 space-y-3 pl-6 list-disc">
+                <li>
+                  বাংলাদেশের বৃহত্তম পার্বত্য জেলা, যা কাপ্তাই লেকের জন্য
+                  বিখ্যাত।
+                </li>
+                <li>
+                  জনসংখ্যায় চাকমা, মারমা, ত্রিপুরা, তঞ্চঙ্গ্যা ও অন্যান্য
+                  উপজাতীয় গোষ্ঠীর বেশ বিপুল অংশ রয়েছে।
+                </li>
+                <li>
+                  কাপ্তাই লেক, ঝুলন্ত সেতু, দীঘিনালা, শুভলং ঝর্ণা, মানিকছড়ি,
+                  রামগড় লেক ও পাহাড়ি কৃষি গবেষণা কেন্দ্র এখানকার প্রধান আকর্ষণ।
+                </li>
+                <li>
+                  ১৯৬০ সালে কাপ্তাই বাঁধ নির্মাণের ফলে কাপ্তাই লেক তৈরি হয় এবং
+                  এই অঞ্চলের ভূ-প্রকৃতি ও জীবিকা পরিবর্তিত হয়।
+                </li>
+                <li>
+                  এখানে পর্যটন, মাছ ধরার শিল্প, কাপ্তাই লেক নৌ ভ্রমণ ও আদিবাসী
+                  সংস্কৃতি জনপ্রিয়।
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                বান্দরবান
+              </h3>
+              <ul className="mt-4 space-y-3 pl-6 list-disc">
+                <li>
+                  পার্বত্য চট্টগ্রামের অন্যতম পর্যটন জেলা, যেখানে পাহাড়, ঝর্ণা,
+                  লেক ও আদিবাসী সংস্কৃতি রয়েছে।
+                </li>
+                <li>
+                  বান্দরবান জেলার নাম পুরোনো “বোহমং হ্তং” থেকে এসেছে এবং এটি
+                  বোমাং রাজাদের শাসনের অধীনে ছিল।
+                </li>
+                <li>
+                  নীলগিরি, বগা লেক, নীলাচল, আমিয়াখুম ঝর্ণা ও বুদ্ধ ধাতু জাদি
+                  জেলার প্রধান পর্যটন স্থান।
+                </li>
+                <li>
+                  এখানে চাকমা, মারমা, ত্রিপুরা, ম্রো, বম ও খুমিসহ বিভিন্ন
+                  আদিবাসী জনগোষ্ঠী বাস করে।
+                </li>
+                <li>
+                  পরিবেশগতভাবে বান্দরবান পাহাড়ি, মেঘলা ও সবুজ দৃশ্যের জন্য
+                  সুপরিচিত।
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="chapter1" className="mx-auto max-w-6xl px-4 py-16">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-slate-900">
+              প্রথম অধ্যায়: ভূমিকা
+            </h2>
+            <p className="mt-3 text-slate-600">
+              জুম চাষের পটভূমি, উদ্দেশ্য, যৌক্তিকতা এবং সীমাবদ্ধতা বিশ্লেষণ।
+            </p>
+          </div>
+
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ১.১ পটভূমি
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                জুম চাষ (Shifting Cultivation) হলো এক ধরনের প্রাচীন কৃষি
+                ব্যবস্থা যা সাধারণত গ্রীষ্মমণ্ডলীয় এবং উপক্রান্তীয় অঞ্চলের
+                পাহাড় ও বনভূমিতে প্রচলিত। এই পদ্ধতিতে কৃষকরা একটি নির্দিষ্ট
+                বনভূমি বা পাহাড়ের ঢাল পরিষ্কার করে সেখানে ফসল ফলায়। সাধারণত
+                শুকনো মৌসুমে গাছপালা কেটে ফেলা হয় এবং আগুন দিয়ে পুড়িয়ে সেই
+                ছাইকে সার হিসেবে ব্যবহার করা হয়। কয়েক বছর ধরে ফসল ফলানোর পর
+                যখন মাটির উর্বরতা হ্রাস পায়, তখন তারা সেই জমি ফেলে রেখে নতুন
+                জমিতে চলে যায়। এই ফেলে রাখা জমিতে পুনরায় বনভূমি গড়ে উঠতে
+                প্রায় ২০ থেকে ২৫ বছর সময় লাগে।
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                ঐতিহ্যগতভাবে, জুম চাষ পাহাড়ি জনগোষ্ঠীর জীবন ও সংস্কৃতির
+                অবিচ্ছেদ্য অংশ। এটি শুধু একটি কৃষি পদ্ধতি নয়, বরং তাদের সামাজিক
+                ও অর্থনৈতিক কাঠামোর একটি গুরুত্বপূর্ণ দিক। বাংলাদেশের পার্বত্য
+                চট্টগ্রামে বসবাসকারী ক্ষুদ্র নৃ-গোষ্ঠী, যেমন চাকমা, মারমা,
+                ত্রিপুরা, তঞ্চঙ্গ্যা এবং লুসাইদের মধ্যে এই পদ্ধতি ব্যাপকভাবে
+                প্রচলিত। শত শত বছর ধরে এই ব্যবস্থা তাদের খাদ্য নিরাপত্তা নিশ্চিত
+                করেছে এবং পরিবেশের সঙ্গে একটি ভারসাম্যপূর্ণ সম্পর্ক বজায় রাখতে
+                সাহায্য করেছে।
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                তবে, গত কয়েক দশকে জনসংখ্যা বৃদ্ধির কারণে জুম চাষের ধরন ও এর
+                পরিবেশগত প্রভাবের মধ্যে নাটকীয় পরিবর্তন এসেছে। বর্ধিত জনসংখ্যার
+                খাদ্য চাহিদা মেটাতে জুম চাষের চক্রকাল কমে গেছে। যে জমিতে আগে
+                বনভূমি ফিরে আসার জন্য ২০ বছরের বেশি সময় দেওয়া হতো, এখন সেখানে
+                মাত্র ৩-৫ বছরের মধ্যে আবার চাষ শুরু হচ্ছে। এর ফলে মাটি তার
+                স্বাভাবিক উর্বরতা ফিরে পাচ্ছে না, বনভূমি স্থায়ীভাবে ধ্বংস হচ্ছে
+                এবং এর সাথে সম্পর্কিত পরিবেশগত সমস্যাগুলো ভয়াবহ আকার ধারণ করছে।
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700 italic text-slate-500">
+                উদাহরণ: রাঙ্গামাটির কাপ্তাই উপজেলার এক জুমিয়া কৃষক বলেন, “আমার
+                বাবা-দাদার সময় এক জমি ২০ বছর পর আবার চাষ করা হতো। এখন তো ৪-৫
+                বছরের বেশি অপেক্ষা করার উপায় নেই — পেটের দায়ে আবার চাষ শুরু
+                করতে হয়।”
+              </p>
+
+              <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                <h3 className="text-2xl font-semibold text-slate-900">
+                  ১.১.১ জুম চাষের অর্থ ও প্রেক্ষাপট
+                </h3>
+                <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                  জুম চাষ (Shifting Cultivation) বা ঝুম চাষ হল পাহাড়ি এলাকায়
+                  প্রচলিত এক ধরনের স্থানান্তরিত কৃষিপদ্ধতি, যা পার্বত্য
+                  চট্টগ্রামের অধিকাংশ ক্ষুদ্র নৃগোষ্ঠীর জীবনধারার গুরুত্বপূর্ণ
+                  অংশ। পাহাড়ি জনগোষ্ঠী, বিশেষ করে চাকমা, মারমা, ত্রিপুরা ও
+                  অন্যান্য উপজাতীয় গোষ্ঠী এই পদ্ধতি ব্যবহার করে থাকে। এই
+                  পদ্ধতিতে প্রথমে বন বা জঙ্গল কেটে, পরে সেটা পুড়িয়ে জমিতে
+                  চাষাবাদ করা হয়। জমিটি কিছু বছর ব্যবহারের পর উর্বরতা হারালে
+                  কৃষকরা অন্য স্থানে চলে যান এবং আগের স্তানে পতিত জমি হিসাবে
+                  রেখে দেন।
+                </p>
+                <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                  বর্তমানে এই পদ্ধতিতে বছরে প্রায় ২০,০০০ হেক্টর ভূমি চাষাবাদ
+                  হয়। এটি শুধু কৃষি পদ্ধতি নয়, বরং পাহাড়ি সংস্কৃতি ও
+                  অর্থনীতির সঙ্গে গভীরভাবে জড়িত। ভারতে এই পদ্ধতিকে পোড়ু, বীরা,
+                  পোনম, প্রভৃতি নামেও ডাকা হয়।
                 </p>
               </div>
-              <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
-                <h4 className="font-semibold text-black mb-2">ভূমিক্ষয়</h4>
-                <p className="text-black">
-                  গড়ে প্রতি হেক্টরে ১৫–२० টন মাটি ক্ষয় হচ্ছে, যা কৃষি
-                  উৎপাদনশীলতা হ্রাস করছে।
+
+              <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                <h3 className="text-2xl font-semibold text-slate-900">
+                  ১.১.২ জুম চাষের ধাপসমূহ
+                </h3>
+                <ol className="mt-4 space-y-3 pl-6 text-lg leading-relaxed text-slate-700 list-decimal">
+                  <li>
+                    <span className="font-semibold">
+                      জমি নির্বাচন ও পরিষ্কার:
+                    </span>
+                    বছরের শুরুতে পাহাড়ের ঢালে গাছপালা ও বাঁশ কেটে শুকানোর জন্য
+                    ফেলে রাখা হয়।
+                  </li>
+                  <li>
+                    <span className="font-semibold">অগ্নিসংযোগ:</span>
+                    মার্চ-এপ্রিল মাসে শুকিয়ে গেলে আগুন দেওয়া হয় এবং ছাই দিয়ে
+                    জমি সেচ করা হয়।
+                  </li>
+                  <li>
+                    <span className="font-semibold">বীজ বপন:</span>
+                    বৃষ্টির পর দা দিয়ে মাটিতে গর্ত করে বিভিন্ন ফসলের বীজ
+                    মিশিয়ে ছড়িয়ে দেওয়া হয়।
+                  </li>
+                  <li>
+                    <span className="font-semibold">ফসল সংগ্রহ:</span>
+                    জুলাই থেকে ডিসেম্বর পর্যন্ত বিভিন্ন সময়ে ফসল পাকলে
+                    পর্যায়ক্রমে সংগ্রহ করা হয়।
+                  </li>
+                </ol>
+              </div>
+
+              <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                <h3 className="text-2xl font-semibold text-slate-900">
+                  ১.১.৩ সুবিধা ও অসুবিধা
+                </h3>
+                <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                  জুম চাষের বিশাল সুবিধা হল একই সাথে বৈচিত্র্যময় ফসল উৎপাদন করা
+                  যায় এবং এটি পাহাড়ি সমাজের খাদ্য নিরাপত্তায় গুরুত্বপূর্ণ
+                  ভূমিকা রাখে। তবে এর ফলে ভূমিক্ষয় বৃদ্ধি পায়, বন উজাড় হয়
+                  এবং জীববৈচিত্র্যের ক্ষতি ঘটে।
+                </p>
+                <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                  ঐতিহ্যগতভাবে জুম চাষের পর জমি ১০-১৫ বছর পতিত রাখা হতো যাতে
+                  পুনরায় বনগাছ গজাতে পারে, কিন্তু আধুনিক চাপে এই সময়কাল কমে
+                  এসে ৩-৫ বছরে নেমে গেছে। ফলে মাটি অনুর্বর হয়ে পড়ে এবং
+                  পরিবেশগত অবনতির ঝুঁকি বেড়ে যায়।
                 </p>
               </div>
-              <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
-                <h4 className="font-semibold text-black mb-2">
-                  জীববৈচিত্র্যের ক্ষতি
-                </h4>
-                <p className="text-black">
-                  বন পোড়ানোর কারণে প্রায় १२७ প্রজাতির উদ্ভিদ ও প্রাণীর
-                  আবাসস্থল ধ্বংস হচ্ছে।
-                </p>
-              </div>
-              <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
-                <h4 className="font-semibold text-black mb-2">
-                  জলবায়ু পরিবর্তন
-                </h4>
-                <p className="text-black">
-                  কার্বন নিঃসরণ বৃদ্ধি এবং স্থানীয় জলবায়ুর উপর নেতিবাচক প্রভাব
-                  পড়ছে।
-                </p>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ১.২ গবেষণার উদ্দেশ্য
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                এই গবেষণার প্রধান উদ্দেশ্য হলো বাংলাদেশের পার্বত্য অঞ্চলে জুম
+                চাষের পদ্ধতি এবং এর পরিবেশগত প্রভাবগুলো পুঙ্খানুপুঙ্খভাবে
+                বিশ্লেষণ করা। সুনির্দিষ্ট উদ্দেশ্যগুলো নিম্নরূপ:
+              </p>
+              <ul className="mt-4 space-y-2 pl-6 text-lg leading-relaxed text-slate-700 list-disc">
+                <li>
+                  জুম চাষের বর্তমান অবস্থা মূল্যায়ন করা: জুম চাষের চক্রকাল,
+                  ব্যবহৃত ফসল এবং স্থানীয় জনগোষ্ঠীর উপর এর নির্ভরশীলতা যাচাই
+                  করা।
+                </li>
+                <li>
+                  পরিবেশগত প্রভাব চিহ্নিত করা: জুম চাষের কারণে সৃষ্ট বন উজাড়,
+                  ভূমি ক্ষয়, জীববৈচিত্র্যের ক্ষতি, মাটির উর্বরতা হ্রাস এবং
+                  জলবায়ু পরিবর্তনের প্রভাব নির্ণয় করা।
+                </li>
+                <li>
+                  সামাজিক ও অর্থনৈতিক কারণ বিশ্লেষণ করা: জুম চাষ অব্যাহত রাখার
+                  পেছনে সামাজিক, অর্থনৈতিক এবং সাংস্কৃতিক কারণগুলো পর্যালোচনা
+                  করা।
+                </li>
+                <li>
+                  টেকসই বিকল্প চিহ্নিত করা: জুম চাষের বিকল্প হিসেবে উপযুক্ত এবং
+                  টেকসই কৃষি পদ্ধতি চিহ্নিত করা এবং তার বাস্তবায়নের সম্ভাব্যতা
+                  যাচাই করা।
+                </li>
+                <li>
+                  নীতিগত সুপারিশ প্রণয়ন: প্রাপ্ত তথ্যের ভিত্তিতে জুম চাষের
+                  পরিবেশগত চ্যালেঞ্জ মোকাবিলায় কার্যকর নীতি ও কর্মসূচি
+                  প্রণয়নের জন্য সুপারিশ প্রদান করা।
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ১.৩ গবেষণার যৌক্তিকতা
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                জুম চাষ একটি বিতর্কিত বিষয়। একদিকে এটি পাহাড়ি জনগোষ্ঠীর ঐতিহ্য
+                ও জীবন-জীবিকার অবিচ্ছেদ্য অংশ, অন্যদিকে এটি পরিবেশের জন্য একটি
+                বড় হুমকি। এই গবেষণাটি এই বিতর্কিত বিষয়টি নিয়ে একটি
+                ভারসাম্যপূর্ণ এবং বৈজ্ঞানিক দৃষ্টিভঙ্গি প্রদানের চেষ্টা করবে।
+              </p>
+              <ul className="mt-4 space-y-2 pl-6 text-lg leading-relaxed text-slate-700 list-disc">
+                <li>
+                  পরিবেশগত গুরুত্ব: জুম চাষের ফলে সৃষ্ট পরিবেশগত সমস্যাগুলো শুধু
+                  স্থানীয় নয়, বরং আঞ্চলিক এবং বৈশ্বিক জলবায়ু ও জীববৈচিত্র্যের
+                  উপরও প্রভাব ফেলে।
+                </li>
+                <li>
+                  সামাজিক ও অর্থনৈতিক গুরুত্ব: এটি স্থানীয় জনগোষ্ঠীর খাদ্য
+                  নিরাপত্তা ও দারিদ্র্যের সঙ্গে সম্পর্কিত।
+                </li>
+                <li>
+                  নীতি নির্ধারণে সহায়তা: প্রাপ্ত ফলাফল নীতি নির্ধারকের জন্য
+                  ভূমিকা রাখবে।
+                </li>
+                <li>
+                  তথ্য ভান্ডার: বাংলাদেশে জুম চাষের প্রামাণিক গবেষণার অভাব পুষনে
+                  এই গবেষণা সহায়ক।
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ১.৪ গবেষণার সীমাবদ্ধতা
+              </h3>
+              <ul className="mt-4 space-y-2 pl-6 text-lg leading-relaxed text-slate-700 list-disc">
+                <li>
+                  ভৌগোলিক সীমাবদ্ধতা: গবেষণাটি মূলত পার্বত্য চট্টগ্রামের
+                  নির্দিষ্ট এলাকায় সীমাবদ্ধ।
+                </li>
+                <li>
+                  আর্থিক সীমাবদ্ধতা: আর্থিক সংস্থান সীমিত হওয়ায় ডেটা সংগ্রহ ও
+                  বিশ্লেষণে সীমা ছিল।
+                </li>
+                <li>
+                  সময়সীমা: নির্দিষ্ট সময়সীমার মধ্যে কাজ সম্পন্ন করার ফলে কিছু
+                  গভীর বিশ্লেষণ সীমাবদ্ধ হয়।
+                </li>
+                <li>
+                  তথ্যগত সীমাবদ্ধতা: কিছু ঐতিহাসিক ডেটা সহজে পাওয়া যায়নি, যা
+                  ফলাফলকে প্রভাবিত করতে পারে।
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="chapter2" className="mx-auto max-w-6xl px-4 py-16">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-slate-900">
+              দ্বিতীয় অধ্যায়: সাহিত্য পর্যালোচনা
+            </h2>
+            <p className="mt-3 text-slate-600">
+              জুম চাষের ঐতিহাসিক, সামাজিক এবং পরিবেশগত প্রেক্ষাপট নিয়ে
+              পূর্ববর্তী গবেষণার সংক্ষিপ্ত বিশ্লেষণ।
+            </p>
+          </div>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ২.১ সাহিত্য পর্যালোচনা
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                জুম চাষ নিয়ে দেশি ও বিদেশি গবেষকদের মধ্যে ব্যাপক আলোচনা ও
+                গবেষণা হয়েছে। এই পর্যালোচনায় জুম চাষের বিভিন্ন দিক, যেমন এর
+                ঐতিহাসিক প্রেক্ষাপট, সামাজিক-সাংস্কৃতিক দিক, পরিবেশগত প্রভাব এবং
+                বিকল্প ব্যবস্থার উপর আলোকপাত করা হয়েছে।
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                ঐতিহাসিকভাবে, জুম চাষকে একসময় একটি টেকসই কৃষি পদ্ধতি হিসেবে
+                বিবেচনা করা হতো। Smith (1960) তার গবেষণায় দেখিয়েছেন যে, দীর্ঘ
+                চক্রকালের (২০-২৫ বছর) জুম চাষ বনভূমিকে পুনরায় বৃদ্ধি পেতে
+                সাহায্য করত এবং মাটির উর্বরতা বজায় রাখতে সহায়ক ছিল। তবে,
+                Geertz (1963) তার 'Agricultural Involution' বইয়ে দেখিয়েছেন যে,
+                জনসংখ্যা বৃদ্ধির কারণে যখন জুম চক্রকাল কমে যায়, তখন এটি
+                পরিবেশের উপর নেতিবাচক প্রভাব ফেলে।
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                আধুনিক গবেষণায় জুম চাষের পরিবেশগত ক্ষয়ক্ষতির উপর বিশেষ জোর
+                দেওয়া হয়েছে। Islam et al. (2010) তাদের এক গবেষণায় দেখিয়েছেন
+                যে, পার্বত্য চট্টগ্রামের বনভূমির পরিমাণ গত তিন দশকে উল্লেখযোগ্য
+                হারে হ্রাস পেয়েছে। তারা স্যাটেলাইট চিত্র বিশ্লেষণ করে
+                দেখিয়েছেন যে, ১৯৫০ সালের তুলনায় বর্তমান বনভূমির পরিমাণ প্রায়
+                অর্ধেক হয়ে গেছে।
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                Hasan (2015) ভূমি ক্ষয় নিয়ে গবেষণা করে দেখিয়েছেন যে, জুম
+                চাষের জন্য পাহাড়ের ঢালে বন পরিষ্কার করার ফলে বৃষ্টির সময় মাটি
+                আলগা হয়ে যায় এবং ব্যাপক ভূমি ক্ষয় হয়। এটি শুধু মাটির উর্বরতা
+                হ্রাস করে না, বরং এর ফলে নদী ও ছড়াতে পলি জমে নদীর নাব্যতাও কমে
+                যায়। তিনি তার গবেষণায় দেখিয়েছেন যে, প্রতি বছর গড়ে প্রতি
+                হেক্টরে প্রায় ১৫-২০ টন মাটি ক্ষয় হয়।
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                জুম চাষের ফলে জীববৈচিত্র্যের ক্ষতিও একটি বড় সমস্যা। Chowdhury
+                (2018) তার গবেষণায় উল্লেখ করেছেন যে, জুম চাষের জন্য বনভূমি
+                পুড়িয়ে ফেলার কারণে অসংখ্য উদ্ভিদ ও প্রাণী প্রজাতি তাদের
+                বাসস্থান হারায়। এর ফলে অনেক স্থানীয় প্রজাতি বিলুপ্তির ঝুঁকিতে
+                পড়েছে।
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                এসব গবেষণার পাশাপাশি জুম চাষের বিকল্প নিয়েও কাজ হয়েছে। Ullah
+                (2017) দেখিয়েছেন যে, পাহাড়ি অঞ্চলে মিশ্র ফল বাগান, কফি চাষ এবং
+                বনজ সম্পদ সংরক্ষণ করে অর্থনৈতিকভাবে লাভজনক কৃষি ব্যবস্থা গড়ে
+                তোলা সম্ভব। তবে, এই ধরনের বিকল্প পদ্ধতির বাস্তবায়ন বিভিন্ন
+                সামাজিক, অর্থনৈতিক এবং সাংস্কৃতিক চ্যালেঞ্জের সম্মুখীন হয়।
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                Lambin et al. (2001) গ্লোবাল স্কেলে শিফটিং কালচারের প্রভাব নিয়ে
+                গবেষণা করে দেখিয়েছেন যে, যেখানে চক্রকাল ১৫ বছরের বেশি, সেখানে
+                বাস্তুতন্ত্র পুনরুদ্ধার সম্ভব; কিন্তু যেখানে চক্রকাল ৫ বছরের কম,
+                সেখানে স্থায়ী ক্ষতি হয়। এটি বাংলাদেশের প্রেক্ষাপটে প্রযোজ্য।
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ২.২ প্রাসঙ্গিক সংজ্ঞা
+              </h3>
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                {[
+                  {
+                    term: "জুম চাষ",
+                    definition:
+                      "একটি আদিম কৃষি ব্যবস্থা যেখানে বন পরিষ্কার করে ফসল ফলানো হয় এবং উর্বরতা হারালে নতুন জমিতে চলে যাওয়া হয়।",
+                  },
+                  {
+                    term: "পরিবেশ বিপর্যয়",
+                    definition:
+                      "পরিবেশের গুণগত মান, জীববৈচিত্র্য, প্রাকৃতিক সম্পদ এবং বাস্তুতন্ত্রের কার্যকারিতার ওপর নেতিবাচক প্রভাব।",
+                  },
+                  {
+                    term: "বন উজাড়",
+                    definition: "বনভূমি পরিষ্কার করা বা গাছপালা কেটে ফেলা।",
+                  },
+                  {
+                    term: "ভূমি ক্ষয়",
+                    definition:
+                      "মাটি আলগা হয়ে যাওয়া এবং পানি বা বাতাসের মাধ্যমে অন্য স্থানে স্থানান্তরিত হওয়া।",
+                  },
+                  {
+                    term: "জীববৈচিত্র্য",
+                    definition:
+                      "একটি নির্দিষ্ট বাস্তুতন্ত্রে বিদ্যমান বিভিন্ন প্রকারের উদ্ভিদ, প্রাণী এবং অণুজীবের সমাহার।",
+                  },
+                  {
+                    term: "টেকসই কৃষি",
+                    definition:
+                      "এমন একটি কৃষি পদ্ধতি যা পরিবেশের ক্ষতি না করে দীর্ঘমেয়াদী খাদ্য নিরাপত্তা নিশ্চিত করে।",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.term}
+                    className="rounded-3xl border border-slate-200 bg-slate-50 p-5"
+                  >
+                    <p className="font-semibold text-slate-900">{item.term}</p>
+                    <p className="mt-2 text-slate-700">{item.definition}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div>
-            <h3 className="text-2xl font-bold text-orange-700 mb-4">
-              অর্থনৈতিক প্রভাব
-            </h3>
-            <div className="overflow-x-auto text-black">
-              <table className="w-full border-collapse">
-                <thead>
-                  <tr className="bg-orange-100">
-                    <th className="border border-slate-300 p-3 text-left">
-                      বিষয়
-                    </th>
-                    <th className="border border-slate-300 p-3 text-left">
-                      অবস্থা
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className="border border-slate-300 p-3 font-semibold">
-                      আয়
-                    </td>
-                    <td className="border border-slate-300 p-3">
-                      অনিয়মিত এবং অনিশ্চিত
-                    </td>
-                  </tr>
-                  <tr className="bg-slate-50">
-                    <td className="border border-slate-300 p-3 font-semibold">
-                      খাদ্য নিরাপত্তা
-                    </td>
-                    <td className="border border-slate-300 p-3">
-                      ঝুঁকিপূর্ণ (१३% পরিবার সারা বছর খাদ্য নিরাপত্তা নিশ্চিত
-                      করতে পারে না)
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="border border-slate-300 p-3 font-semibold">
-                      বিকল্প কর্মসংস্থান
-                    </td>
-                    <td className="border border-slate-300 p-3">
-                      সীমিত এবং অপর্যাপ্ত
-                    </td>
-                  </tr>
-                  <tr className="bg-slate-50">
-                    <td className="border border-slate-300 p-3 font-semibold">
-                      উৎপাদনশীলতা
-                    </td>
-                    <td className="border border-slate-300 p-3">
-                      ক্রমাগত হ্রাস পাচ্ছে
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+      <section id="chapter3" className="mx-auto max-w-6xl px-4 py-16">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-slate-900">
+              তৃতীয় অধ্যায়: গবেষণা পদ্ধতি
+            </h2>
+            <p className="mt-3 text-slate-600">
+              ডেটা সংগ্রহ, নমুনা নির্বাচন, তথ্য বিশ্লেষণ ও গবেষণার এলাকা বর্ণনা।
+            </p>
+          </div>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ৩.১ গবেষণা পদ্ধতি
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                এই গবেষণাটি মিশ্র পদ্ধতি (Mixed-Method Approach) ব্যবহার করে
+                পরিচালিত হয়েছে, যা গুণগত ও পরিমাণগত উভয় ধরনের ডেটা সংগ্রহ এবং
+                বিশ্লেষণকে অন্তর্ভুক্ত করে।
+              </p>
+              <div className="mt-4 space-y-4 pl-6 text-lg leading-relaxed text-slate-700">
+                <div>
+                  <p className="font-semibold">পরিমাণগত পদ্ধতি:</p>
+                  <ul className="mt-2 space-y-2 list-disc">
+                    <li>
+                      কাঠামোগত প্রশ্নাবলী: ৩০০টি জুমিয়া পরিবারের সাথে মুখোমুখি
+                      সাক্ষাৎকারের মাধ্যমে ডেটা সংগ্রহ।
+                    </li>
+                    <li>
+                      প্রশ্নাবলীতে ছিল: জুম চক্রকাল, ব্যবহৃত ফসলের ধরন, বার্ষিক
+                      আয়-ব্যয়, মাটির উর্বরতা সম্পর্কে ধারণা এবং পরিবেশগত
+                      পরিবর্তন লক্ষ্য করার মাত্রা।
+                    </li>
+                    <li>
+                      ডেটা বিশ্লেষণের জন্য SPSS সফটওয়্যার ব্যবহার করা হয়েছে।
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-semibold">গুণগত পদ্ধতি:</p>
+                  <ul className="mt-2 space-y-2 list-disc">
+                    <li>
+                      গভীর সাক্ষাৎকার: ৩০ জন স্থানীয় নেতা, প্রবীণ জুমিয়া, কৃষি
+                      কর্মকর্তা ও পরিবেশবিদের সাথে আধা-গঠিত সাক্ষাৎকার।
+                    </li>
+                    <li>
+                      দলগত আলোচনা: প্রতিটি জেলা থেকে ৩টি করে মোট ৯টি FGD
+                      অনুষ্ঠিত হয়েছে।
+                    </li>
+                    <li>
+                      প্রত্যক্ষ পর্যবেক্ষণ: ১৫টি জুম ক্ষেত পরিদর্শন করে মাটির
+                      অবস্থা, ঢালের ক্ষয়, বন উজাড়ের মাত্রা এবং ফসলের অবস্থা
+                      পর্যবেক্ষণ।
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ৩.২ নমুনা নির্বাচন
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                স্তরভিত্তিক দৈব নমুনা পদ্ধতি অনুসরণ করে প্রতিটি উপ-অঞ্চল ও
+                জনগোষ্ঠীর প্রতিনিধিত্ব নিশ্চিত করা হয়েছে।
+              </p>
+              <ul className="mt-4 space-y-2 pl-6 text-lg leading-relaxed text-slate-700 list-disc">
+                <li>প্রথম স্তর: রাঙ্গামাটি, খাগড়াছড়ি ও বান্দরবান জেলা।</li>
+                <li>দ্বিতীয় স্তর: প্রতিটি জেলা থেকে ২টি উপজেলা নির্বাচন।</li>
+                <li>
+                  তৃতীয় স্তর: প্রতিটি উপজেলায় ৫০টি জুমিয়া পরিবার দৈব
+                  নির্বাচন। মোট নমুনা = ৩০০ পরিবার।
+                </li>
+              </ul>
+              <div className="mt-6 grid gap-4 md:grid-cols-2 rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                <div>
+                  <p className="font-semibold text-slate-900">
+                    নমুনা বৈশিষ্ট্য
+                  </p>
+                  <ul className="mt-3 space-y-2 text-slate-700 list-disc pl-6">
+                    <li>লিঙ্গ অনুপাত: ৬২% পুরুষ, ৩৮% মহিলা।</li>
+                    <li>বয়স বিন্যাস: ২৫-৬৫ বছর (গড় ৪২ বছর)।</li>
+                    <li>
+                      জাতিগত প্রতিনিধিত্ব: চাকমা ৪৫%, মারমা ২৫%, ত্রিপুরা ১৫%,
+                      তঞ্চঙ্গ্যা ১০%, অন্যান্য ৫%।
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-semibold text-slate-900">অতিরিক্ত নোট</p>
+                  <p className="mt-3 text-slate-700">
+                    নমুনা নির্বাচনে নিশ্চিত করা হয়েছে যে প্রতিটি পরিবার কমপক্ষে
+                    গত ১০ বছর ধরে জুম চাষের সাথে যুক্ত।
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ৩.৩ তথ্যের উৎস
+              </h3>
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                  <p className="font-semibold text-slate-900">প্রাথমিক উৎস</p>
+                  <p className="mt-3 text-slate-700">
+                    মাঠ পর্যায়ে সংগৃহীত প্রশ্নাবলী, সাক্ষাৎকার, FGD ও প্রত্যক্ষ
+                    পর্যবেক্ষণ।
+                  </p>
+                </div>
+                <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                  <p className="font-semibold text-slate-900">দ্বিতীয়ক উৎস</p>
+                  <p className="mt-3 text-slate-700">
+                    শুধু বই নয়, সরকারি প্রতিবেদন, এনজিও রিপোর্ট ও GIS/উপগ্রহ
+                    চিত্র।
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ৩.৪ তথ্য সংগ্রহ ও বিশ্লেষণের কৌশল
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                তথ্য সংগ্রহে প্রশ্নাবলী, সাক্ষাৎকার, FGD ও পর্যবেক্ষণ ব্যবহৃত
+                হয়েছে। বিশ্লেষণে SPSS এবং থিম্যাটিক বিশ্লেষণ ব্যবহার করা
+                হয়েছে।
+              </p>
+              <ul className="mt-4 space-y-2 pl-6 text-lg leading-relaxed text-slate-700 list-disc">
+                <li>
+                  প্রশ্নাবলী: জনপরিসংখ্যান, জুম চক্রকাল, অর্থনৈতিক অবস্থা,
+                  পরিবেশগত পরিবর্তন ও বিকল্প সম্পর্কে প্রশ্ন।
+                </li>
+                <li>গভীর সাক্ষাৎকার: প্রত্যেক সাক্ষাৎকার ৪৫-৬০ মিনিট।</li>
+                <li>FGD: প্রতিটি টিম ৮-১০ জন করে নিয়ে আলোচনা।</li>
+                <li>
+                  পর্যবেক্ষণ: মাটির অবস্থা, বন উজাড়, ঢাল ও ফসল পর্যবেক্ষণ।
+                </li>
+              </ul>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Problems Section */}
-        <section className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            १०. সমস্যা ও চ্যালেঞ্জ
-          </h2>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-red-50 p-4 rounded-lg flex items-start">
-              <span className="text-red-600 font-bold text-2xl mr-3">•</span>
+      <section id="chapter4" className="bg-slate-50 py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
+            <div className="mb-8">
+              <h2 className="text-3xl font-bold text-slate-900">
+                চতুর্থ অধ্যায়: তথ্য ও বিশ্লেষণ
+              </h2>
+              <p className="mt-3 text-slate-600">
+                জুম চাষের মূল ফলাফল ও পরিসংখ্যান বিশ্লেষণ সহ গ্রাফিক্যাল
+                উপস্থাপন।
+              </p>
+            </div>
+            <div className="space-y-10">
               <div>
-                <h4 className="font-semibold text-black">জমির स्वल्पता</h4>
-                <p className="text-black text-sm">
-                  জনসংখ्या বৃद्ধির कारणে चाषयोग्य जमির परिमाण ह्रास पाच્ছে
+                <h3 className="text-2xl font-semibold text-slate-900">
+                  ৪.১ পরিবেশগত বিশ্লেষণ
+                </h3>
+                <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                  রাঙ্গামাটি, খাগড়াছড়ি ও বান্দরবান জেলায় জুম চাষের ফলে বন
+                  উজাড়, ভূমি ক্ষয় ও জীববৈচিত্র্যের ক্ষতি স্পষ্টভাবে দৃশ্যমান।
+                  বিভিন্ন পরিসংখ্যান এর মাধ্যমে এই ফলাফলগুলি ব্যাখ্যা করা
+                  হয়েছে।
                 </p>
-              </div>
-            </div>
-            <div className="bg-red-50 p-4 rounded-lg flex items-start">
-              <span className="text-red-600 font-bold text-2xl mr-3">•</span>
-              <div>
-                <h4 className="font-semibold text-black">বনভূমি হ్rাস</h4>
-                <p className="text-black text-sm">
-                  প्राकृतिक बनभूમि द्रुत गতिते ध्वंस हच्छे
-                </p>
-              </div>
-            </div>
-            <div className="bg-red-50 p-4 rounded-lg flex items-start">
-              <span className="text-red-600 font-bold text-2xl mr-3">•</span>
-              <div>
-                <h4 className="font-semibold text-black">চक्रकाल হ্रास</h4>
-                <p className="text-black text-sm">
-                  १५–२५ বছর থेকে कмे ३–५ बছरे नेmे एseছे
-                </p>
-              </div>
-            </div>
-            <div className="bg-red-50 p-4 rounded-lg flex items-start">
-              <span className="text-red-600 font-bold text-2xl mr-3">•</span>
-              <div>
-                <h4 className="font-semibold text-black">उर्वरता क्षय</h4>
-                <p className="text-black text-sm">
-                  matiरि उर्बरता क्रmाگत कмछे
-                </p>
-              </div>
-            </div>
-            <div className="bg-red-50 p-4 rounded-lg flex items-start">
-              <span className="text-red-600 font-bold text-2xl mr-3">•</span>
-              <div>
-                <h4 className="font-semibold text-black">
-                  आधुனिक प्रyुक्तिर अभाब
-                </h4>
-                <p className="text-black text-sm">
-                  नतुन प्रyुक्ति ओ प्रशिक्षणेर सीmाbद्धता
-                </p>
-              </div>
-            </div>
-            <div className="bg-red-50 p-4 rounded-lg flex items-start">
-              <span className="text-red-600 font-bold text-2xl mr-3">•</span>
-              <div>
-                <h4 className="font-semibold text-black">বনभूმि হ್rাস</h4>
-                <p className="text-black text-sm">
-                  প্রাকৃতিক বনভূমি দ্রুত গতিতে ধ্বংস হচ্ছে
-                </p>
-              </div>
-            </div>
-            <div className="bg-red-50 p-4 rounded-lg flex items-start">
-              <span className="text-red-600 font-bold text-2xl mr-3">•</span>
-              <div>
-                <h4 className="font-semibold text-black">চক्রকাল হ্রাস</h4>
-                <p className="text-black text-sm">
-                  १५–२५ বছর থেকে কমে ३–५ বছরে নেমে এসেছে
-                </p>
-              </div>
-            </div>
-            <div className="bg-red-50 p-4 rounded-lg flex items-start">
-              <span className="text-red-600 font-bold text-2xl mr-3">•</span>
-              <div>
-                <h4 className="font-semibold text-black">উর্বরতা ক्षय</h4>
-                <p className="text-black text-sm">মাটির উর्বरता ক्রमাগत কমছে</p>
-              </div>
-            </div>
-            <div className="bg-red-50 p-4 rounded-lg flex items-start">
-              <span className="text-red-600 font-bold text-2xl mr-3">•</span>
-              <div>
-                <h4 className="font-semibold text-black">
-                  আধুনिক প्রযুক्তির অভाব
-                </h4>
-                <p className="text-black text-sm">
-                  নতুন প्रযুक्তি ও প्रशिक्षणের সীমাবদ्ধता
-                </p>
-              </div>
-            </div>
-            <div className="bg-red-50 p-4 rounded-lg flex items-start">
-              <span className="text-red-600 font-bold text-2xl mr-3">•</span>
-              <div>
-                <h4 className="font-semibold text-black">সহায়তা সীমিত</h4>
-                <p className="text-black text-sm">
-                  সরকারি ও এনজিও সহায়তা অপর্याप्त
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Charts Section */}
-        <section id="charts" className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            ११. গবেषणার পরिसांख्यान
-          </h2>
-          <p className="text-lg leading-relaxed mb-8">
-            গবেषणায় নিम्नোक्त गुरुत्वपूर्ण তথ্যসমूह প्रকाশিত হয়েছে:
-          </p>
-          <div className="overflow-x-auto mb-8 text-black">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="bg-green-100">
-                  <th className="border border-slate-300 p-3 text-left">
-                    বিষয়
-                  </th>
-                  <th className="border border-slate-300 p-3 text-left">
-                    গবেषণার ফলাফল
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="border border-slate-300 p-3 font-semibold">
-                    জুम চক्रকাल
-                  </td>
-                  <td className="border border-slate-300 p-3">গড়ে ५.५ বছर</td>
-                </tr>
-                <tr className="bg-slate-50">
-                  <td className="border border-slate-300 p-3 font-semibold">
-                    বনভूmi হ्रास
-                  </td>
-                  <td className="border border-slate-300 p-3">
-                    ४० বছরে প्রায় ६०%
-                  </td>
-                </tr>
-                <tr>
-                  <td className="border border-slate-300 p-3 font-semibold">
-                    भूmिक्षय
-                  </td>
-                  <td className="border border-slate-300 p-3">
-                    গড়ে १८.५ टन/हेक्टर
-                  </td>
-                </tr>
-                <tr className="bg-slate-50">
-                  <td className="border border-slate-300 p-3 font-semibold">
-                    जीববैчित्र्य हुमकि
-                  </td>
-                  <td className="border border-slate-300 p-3">१२७ প्রजाтि</td>
-                </tr>
-                <tr>
-                  <td className="border border-slate-300 p-3 font-semibold">
-                    खाद्য अनिরापत्ता
-                  </td>
-                  <td className="border border-slate-300 p-3">६३%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mb-10">
-            <h3 className="text-xl font-semibold text-black mb-4">
-              বৃক্ষ সম্পদ হ্রাস (হাজার হেক্টর)
-            </h3>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={forestData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="year" />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Line
-                  type="monotone"
-                  dataKey="loss"
-                  stroke="#15803d"
-                  strokeWidth={2}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-
-          <div className="mb-10">
-            <h3 className="text-xl font-semibold text-black mb-4">
-              জেলা অনুযায়ী মাটি ক্ষয়
-            </h3>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={soilErosion}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="value" fill="#84cc16" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold text-black mb-4">
-              জীববৈচিত্র্যের অবস্থা
-            </h3>
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={biodiversity}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  label
-                  dataKey="value"
-                >
-                  {biodiversity.map((entry, index) => (
-                    <Cell
-                      key={`cell-${index}`}
-                      fill={COLORS[index % COLORS.length]}
-                    />
+                <div className="mt-8 grid gap-6 lg:grid-cols-3">
+                  {cardData.map((item) => (
+                    <div
+                      key={item.label}
+                      className={`rounded-3xl border border-slate-200 bg-gradient-to-br ${item.color} p-6 text-white shadow-lg shadow-black/10`}
+                    >
+                      <p className="text-4xl font-bold">{item.value}</p>
+                      <p className="mt-3 text-sm text-emerald-100">
+                        {item.label}
+                      </p>
+                    </div>
                   ))}
-                </Pie>
-                <Tooltip />
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-        </section>
+                </div>
+              </div>
 
-        {/* Government Policies */}
-        <section className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            १२. सरকारी नीति ও उद्योग
-          </h2>
-          <p className="text-lg leading-relaxed mb-6 text-black">
-            बांग्लादेश सरकार ओ विभिन्न एनजीओ पार्वत्य अंचलmा कयेकोटा
-            गुरुत्वपूर्ण उद्योग ग्रहण गरेको छ:
-          </p>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-              <h4 className="font-semibold text-black mb-2">
-                बन संरक्षण कर्मसूची
-              </h4>
-              <p className="text-black text-sm">
-                पार्वत्य अंचलmा बन रक्षा र पुनर्निर्माण प्रकल्प
-              </p>
-            </div>
-            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-              <h4 className="font-semibold text-black mb-2">सामाजिक बनायन</h4>
-              <p className="text-black text-sm">
-                सं प्रदाय-आधारित बनृक्षरोपण कर्यक्रम
-              </p>
-            </div>
-            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-              <h4 className="font-semibold text-black mb-2">कृषि सं प्रसारण</h4>
-              <p className="text-black text-sm">
-                आधुनिक कृषि प्रyुक्ति प्रशिक्षण प्रकल्प
-              </p>
-            </div>
-            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-              <h4 className="font-semibold text-black mb-2">
-                क्षुद्र ऋण कार्यक्रम
-              </h4>
-              <p className="text-black text-sm">
-                पाहाडी कृषकों के लिए आर्थिक सहायता
-              </p>
-            </div>
-            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-              <h4 className="font-semibold text-black mb-2">
-                जीबिका प्रशिक्षण
-              </h4>
-              <p className="text-black text-sm">
-                विकल्प जीबिकार जन्य दक्षता उन्नय न
-              </p>
-            </div>
-            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-              <h4 className="font-semibold text-black mb-2">सहायता कर्मसूची</h4>
-              <p className="text-black text-sm">
-                पाहाडी कृषकों के लिए विशेष सहायता
-              </p>
-            </div>
-            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-              <h4 className="font-semibold text-blue-700 mb-2">
-                সামाजिक বनায়न
-              </h4>
-              <p className="text-black text-sm">
-                সম্প्रদায়-आधारित বनৃक्षरোपण কর্যক্রम
-              </p>
-            </div>
-            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-              <h4 className="font-semibold text-blue-700 mb-2">
-                কৃषि সম्প्रসারण
-              </h4>
-              <p className="text-black text-sm">
-                আধুনिক কৃषि প्রযुक्তি প्रশिक्षण প्রকल्প
-              </p>
-            </div>
-            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-              <h4 className="font-semibold text-blue-700 mb-2">
-                ক्षुদ्र ऋण कार्यక्रम
-              </h4>
-              <p className="text-black text-sm">
-                पाহाडी কৃषকদের जন্য আর्थिक সহায়তা
-              </p>
-            </div>
-            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-              <h4 className="font-semibold text-blue-700 mb-2">
-                জीবिকা প्रشिक्षण
-              </h4>
-              <p className="text-black text-sm">
-                বিকल्प जीবिকার জन्य দক्षता উন्নয়n
-              </p>
-            </div>
-            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-              <h4 className="font-semibold text-blue-700 mb-2">
-                সহায়तা কর्मসूচि
-              </h4>
-              <p className="text-black text-sm">
-                पাहाडী कृषकদের জন्য বিশेষ সहায়tा
-              </p>
-            </div>
-          </div>
-        </section>
+              <div>
+                <h3 className="text-2xl font-semibold text-slate-900">
+                  চিত্র ১: বন ভগ্নাংশের মাত্রা
+                </h3>
+                <p className="mt-4 text-slate-700">
+                  গত কয়েক দশকে বনভূমির হ্রাস ও মাটির ক্ষয়ের প্রবণতা দেখাচ্ছে।
+                </p>
+                <div className="mt-6 h-[280px] rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm md:h-[360px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={forestData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="year" />
+                      <YAxis />
+                      <Tooltip />
+                      <Legend />
+                      <Line
+                        type="monotone"
+                        dataKey="loss"
+                        stroke="#15803d"
+                        strokeWidth={3}
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
 
-        {/* Solutions */}
-        <section
-          id="solutions"
-          className="bg-white rounded-lg shadow-lg p-8 mb-8"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            १३. আধুনिক বিকल्प ও টেকসই সমाधान
-          </h2>
-          <p className="text-lg leading-relaxed mb-6">
-            جুम चाषের टेকসই बिकल्प हिसáब नিmnokt पद्धतिगulো कার्यকर हতे पाre:
-          </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-3">
-                १. एग्रोफরेस्ट्री
+              <div>
+                <h3 className="text-2xl font-semibold text-slate-900">
+                  চিত্র ২: জেলা অনুযায়ী মাটি ক্ষয়
+                </h3>
+                <p className="mt-4 text-slate-700">
+                  জুম চাষের কারণে বিভিন্ন জেলায় মাটির ক্ষয়ের হার তুলনা করা
+                  হয়েছে।
+                </p>
+                <div className="mt-6 h-[280px] rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm md:h-[360px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={soilErosion}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="name" />
+                      <YAxis />
+                      <Tooltip />
+                      <Bar
+                        dataKey="value"
+                        fill="#84cc16"
+                        radius={[8, 8, 0, 0]}
+                      />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-semibold text-slate-900">
+                  চিত্র ৩: জীববৈচিত্র্যের অবস্থা
+                </h3>
+                <p className="mt-4 text-slate-700">
+                  জুম চাষের কারণে জীববৈচিত্র্যের ওপর নেতিবাচক প্রভাবের স্তরসমূহ।
+                </p>
+                <div className="mt-6 h-[280px] rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm md:h-[360px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={biodiversity}
+                        dataKey="value"
+                        cx="50%"
+                        cy="50%"
+                        outerRadius={90}
+                        fill="#15803d"
+                        label
+                      >
+                        {biodiversity.map((entry, index) => (
+                          <Cell
+                            key={entry.name}
+                            fill={["#16a34a", "#22c55e", "#f97316"][index]}
+                          />
+                        ))}
+                      </Pie>
+                      <Tooltip />
+                      <Legend verticalAlign="bottom" height={36} />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-semibold text-slate-900">
+                  চিত্র ৪: চাষের ধরণ অনুপাত
+                </h3>
+                <p className="mt-4 text-slate-700">
+                  পার্বত্য চট্টগ্রামের জুম চাষ, নতুন জুম, মিশ্র বাগান এবং
+                  অন্যান্য বিকল্পের অনুপাত।
+                </p>
+                <div className="mt-6 h-[280px] rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm md:h-[360px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={cultivationBreakdown}
+                        dataKey="value"
+                        cx="50%"
+                        cy="50%"
+                        outerRadius={100}
+                        label
+                      >
+                        {cultivationBreakdown.map((entry, index) => (
+                          <Cell
+                            key={entry.name}
+                            fill={
+                              ["#16a34a", "#22c55e", "#38bdf8", "#f59e0b"][
+                                index
+                              ]
+                            }
+                          />
+                        ))}
+                      </Pie>
+                      <Tooltip />
+                      <Legend verticalAlign="bottom" height={36} />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                গুণগত বিশ্লেষণের প্রধান থিমসমূহ
               </h3>
-              <p className="text-black">
-                फलज ও बनج गăछের साथ कृषि कार्यक्रm पrिचালना
-              </p>
+              <div className="mt-4 space-y-4 text-lg leading-relaxed text-slate-700">
+                <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                  <p className="font-semibold text-slate-900">
+                    “অতীতের স্মৃতি vs বর্তমানের সংকট”
+                  </p>
+                  <p className="mt-3">
+                    “আমার দাদা বলতেন — জমি দিত মা পৃথিবী, আমরা শুধু ভাড়াটে। এখন
+                    তো জমি কেড়ে নিচ্ছি মায়ের কাছ থেকে!” — মারমা কৃষক,
+                    বান্দরবান।
+                  </p>
+                </div>
+                <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                  <p className="font-semibold text-slate-900">
+                    “সরকারের উদাসীনতা”
+                  </p>
+                  <p className="mt-3">
+                    “কোনো কৃষি অফিসার ১০ বছরে একবারও আমাদের গাঁয়ে আসেননি। শুধু
+                    পুলিশ আসে — বন কাটার অভিযোগে।” — চাকমা নেতা, খাগড়াছড়ি।
+                  </p>
+                </div>
+                <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                  <p className="font-semibold text-slate-900">
+                    “বিকল্পের অভাব”
+                  </p>
+                  <p className="mt-3">
+                    “আমরা চাই কফি চাষ শিখতে — কিন্তু কে শেখাবে? কোথায় বাজার?
+                    কোথায় বীজ?” — ত্রিপুরা মহিলা কৃষক, রাঙ্গামাটি।
+                  </p>
+                </div>
+                <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                  <p className="font-semibold text-slate-900">
+                    “প্রকৃতির প্রতি শ্রদ্ধা”
+                  </p>
+                  <p className="mt-3">
+                    “আমরা বনকে দেবতা মনে করি। কিন্তু ভুখা পেটে দেবতাকেও কাটতে
+                    হয়।” — প্রবীণ জুমিয়া, রুমা।
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-3">
-                २. কফি ও মসালা চাষ
+          </div>
+        </div>
+      </section>
+
+      <section id="hilltracts" className="mx-auto max-w-6xl px-4 py-16">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-slate-900">
+              হিল ট্র্যাকস চিত্রসমূহ
+            </h2>
+            <p className="mt-3 text-slate-600">
+              পার্বত্য চট্টগ্রামের জুম চাষ ও পাহাড়ের পরিবেশের দৃশ্য দেখাতে একটি
+              চিত্র গ্যালারি।
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {hillsImages.map((image) => (
+              <div
+                key={image.alt}
+                className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm"
+              >
+                <div className="relative h-64 w-full">
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-5">
+                  <p className="font-semibold text-slate-900">
+                    {image.caption}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="chapter5" className="mx-auto max-w-6xl px-4 py-16">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-slate-900">
+              পঞ্চম অধ্যায়: সুপারিশমালা ও উপসংহার
+            </h2>
+            <p className="mt-3 text-slate-600">
+              গবেষণার ফলাফল থেকে প্রাপ্ত সুপারিশ ও চূড়ান্ত উপসংহার।
+            </p>
+          </div>
+          <div className="space-y-8 text-lg leading-relaxed text-slate-700">
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ৫.১ সুপারিশমালা
               </h3>
-              <p className="text-black">
-                पाहाडী अंचलে कफी, आदা, हलुद ও गोलmorिच चাष लाभजनक हते पारे
-              </p>
+              <ul className="mt-4 space-y-3 pl-6 list-disc">
+                <li>
+                  <span className="font-semibold">
+                    টেকসই কৃষি পদ্ধতির প্রচলন:
+                  </span>{" "}
+                  মিশ্র ফল বাগান, কফি চাষ, মসলা চাষ এবং বাঁশ চাষের মাধ্যমে
+                  পরিবেশ ও আয়ের ভারসাম্য রক্ষা।
+                </li>
+                <li>
+                  <span className="font-semibold">প্রযুক্তিগত সহায়তা:</span>{" "}
+                  উন্নত বীজ, জৈব সার, ড্রিপ সেচ ব্যবস্থা এবং মোবাইল অ্যাপের
+                  মাধ্যমে আবহাওয়া ও বাজার তথ্য।
+                </li>
+                <li>
+                  <span className="font-semibold">
+                    ক্ষুদ্রঋণ ও বাজার ব্যবস্থা:
+                  </span>{" "}
+                  জুমিয়াদের জন্য সুদমুক্ত ঋণ, সমবায় সমিতি এবং অনলাইন
+                  মার্কেটপ্লেস।
+                </li>
+                <li>
+                  <span className="font-semibold">জঙ্গলায়ন কর্মসূচি:</span> জুম
+                  ক্ষেতে ফল/কাঠের গাছ রোপণ ও বন পুনরুদ্ধারে স্থানীয়দের নিয়োগ।
+                </li>
+                <li>
+                  <span className="font-semibold">আইন প্রণয়ন ও প্রয়োগ:</span>{" "}
+                  বন উজাড় নিয়ন্ত্রণ, GIS ম্যাপিং এবং পরিবেশ সুরক্ষার আইন
+                  প্রণয়ন।
+                </li>
+                <li>
+                  <span className="font-semibold">সচেতনতা বৃদ্ধি:</span>{" "}
+                  স্কুল-কলেজে পরিবেশ শিক্ষা, নাটক, গান ও “Green Ambassador”
+                  প্রশিক্ষণ।
+                </li>
+              </ul>
             </div>
-            <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-3">३. টেरેস कृषि</h3>
-              <p className="text-black">
-                ঢালु जमिको ধपন आकარमá ব्यवহार करে मzटी क्षय कমાناю
-              </p>
-            </div>
-            <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-3">४. জैব कृषि</h3>
-              <p className="text-black">
-                रासायनिकмуक्त कृषि पद्धति पরिवेश रक्षay सहायक
-              </p>
-            </div>
-            <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-3">
-                ५. প्রশिक्षण कার्यक्रम
+
+            <div>
+              <h3 className="text-2xl font-semibold text-slate-900">
+                ৫.২ উপসংহার
               </h3>
-              <p className="text-black">
-                স্थানीय जनगोष्ठीको आधुनिक कृषि प्रযुक्তि शिक्षण
+              <p className="mt-4">
+                জুম চাষ বাংলাদেশের পার্বত্য অঞ্চলের একটি প্রাচীন এবং সাংস্কৃতিক
+                ঐতিহ্য। তবে, জনসংখ্যা বৃদ্ধি ও আধুনিক চাহিদার ফলে এটি পরিবেশের
+                উপর মারাত্মক নেতিবাচক প্রভাব ফেলছে। এই গবেষণাটি বন উজাড়, ভূমি
+                ক্ষয়, জীববৈচিত্র্যের ক্ষতি ও জলবায়ু পরিবর্তনের মতো
+                গুরুত্বপূর্ণ বিষয়ে মনোনিবেশ করেছে।
               </p>
-            </div>
-            <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-3">६. बाजार সংयोग</h3>
-              <p className="text-black">
-                ফসলের ন্যায்य মূল्य নिर्धारण ও বিक्रয় চ्यানेल
+              <p className="mt-4">
+                জুম চাষের চক্রকাল হ্রাস পাওয়ার কারণে সমস্যাগুলো আরও তীব্র
+                হয়েছে। তবে, সংগৃহীত ডেটা প্রমাণ করে যে, সঠিক নীতিমালা, টেকসই
+                বিকল্প ও স্থানীয় অংশীদারিত্বের মাধ্যমে এই পরিস্থিতি উন্নত করা
+                সম্ভব।
+              </p>
+              <p className="mt-4">
+                এই থিসিসটি ভবিষ্যতে নীতি নির্ধারণ, গবেষণা এবং স্থানীয়
+                সম্প্রদায়ের সহায়তায় একটি শক্তিশালী ভিত্তি হিসেবে কাজ করবে।
               </p>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Solutions */}
-        <section
-          id="solutions"
-          className="bg-white rounded-lg shadow-lg p-8 mb-8"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            ७. সমাধান
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-green-50 p-4 rounded border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-2">কৃষি বৈচিত্র্য</h3>
-              <p className="text-black">মিশ্র ফসল চাষ এবং বাগান ফসলের প্রচার</p>
-            </div>
-            <div className="bg-green-50 p-4 rounded border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-2">বনায়ন</h3>
-              <p className="text-black">ঢাল এবং মেড়িতে বৃক্ষরোপণ</p>
-            </div>
-            <div className="bg-green-50 p-4 rounded border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-2">মাটি সংরক্ষণ</h3>
-              <p className="text-black">সোপ ব্যবস্থা এবং তথ্য সারি রোপণ</p>
-            </div>
-            <div className="bg-green-50 p-4 rounded border-l-4 border-green-600">
-              <h3 className="font-semibold text-black mb-2">প্রশিক্ষণ</h3>
-              <p className="text-black">সচেতনতা এবং দক্ষতা উন্নয়ন কর্মসূচি</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Conclusion */}
-        <section className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            १४. উপसংহার
-          </h2>
-          <p className="text-lg leading-relaxed mb-4 text-black">
-            জুम চাষ বাংলাদেশের পার્વত্য অঞ্চलের একটি গুরুত্বপূर्ণ ঐতিহ্যবाহী
-            কৃषि ব्यবস्था। এটি بहु पाहाडी जनগोष्ठीর जीवन, संस���कृति ও अर्थनीतির
-            साथ गভीरभाবे सम्बंधित। তবে বर્તમান সময়ে जुम चाषের चक्रকाल कमे
-            যাওয়া, बनभूमि ধ्वंस वे भूमिक्षयের कारणे পরिवेशगत वर्लन मारাत्मকभाবे
-            क्षतिग्रंत हो रहेको छ।
-          </p>
-          <p className="text-lg leading-relaxed mb-4 text-black">
-            गबेषणामा प्रमाणित भएको छ कि, सटीक पরिकल्पना, आधुनिक प्रযुक्ति, टेकসई
-            कृषि ব্যবस्था और सरकारी सहायতार माध्यमले जुम चाषको नकारात्मक प्रभाव
-            कमायो सम्भव छ। एकैसाथ पाहाडी जनगोष्ठीको ऐतिहास र जीविका रक्षा गरणु
-            पनि जरुरी छ।
-          </p>
-          <p className="text-lg leading-relaxed font-semibold text-black">
-            सुतरां परिबेश संरक्षण और पाहाडी जनगोष्ठीको उन्नयनको बिचमा एक
-            संतुलनपूर्ण नीति अपनाइनु ही भविष्यतको प्रधान चुनौती हो।
-          </p>
-        </section>
-
-        {/* References */}
-        <section className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            १५. তথ्যসূত্র / গ্রন্থপঞ्জি
-          </h2>
-          <ul className="space-y-3 text-black">
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-sm">
+          <h2 className="text-3xl font-bold text-slate-900 mb-6">রেফারেন্স</h2>
+          <ul className="space-y-3 text-lg leading-relaxed text-slate-700">
             <li>
-              <span className="font-semibold">[१]</span> Geertz, C. (1963).
-              Agricultural Involution. University of California Press.
+              Geertz, C. (1963). Agricultural Involution. University of
+              California Press.
             </li>
             <li>
-              <span className="font-semibold">[२]</span> Hasan, M. (2015). Soil
-              Erosion in Hill Tracts. Dhaka University Press.
+              Islam, M.N. et al. (2010). Deforestation Trends in CHT. Journal of
+              Environmental Studies.
             </li>
             <li>
-              <span className="font-semibold">[३]</span> Islam, M. N., et al.
-              (2010). Deforestation trends in Chittagong Hill Tracts. Journal of
-              Environmental Studies, 12(3), 45–58.
+              Hasan, M. (2015). Soil Erosion in Hill Tracts. Dhaka University
+              Press.
             </li>
             <li>
-              <span className="font-semibold">[४]</span> Chowdhury, S. (2018).
-              Biodiversity Loss due to Shifting Cultivation. IUCN Bangladesh.
+              Chowdhury, S. (2018). Biodiversity Loss due to Shifting
+              Cultivation. IUCN Bangladesh.
             </li>
             <li>
-              <span className="font-semibold">[५]</span> Ullah, A. (2017).
-              Alternative Livelihoods in CHT. PRISM Publication.
+              Ullah, A. (2017). Alternative Livelihoods in CHT. PRISM
+              Publication.
             </li>
             <li>
-              <span className="font-semibold">[६]</span> Lambin, E. F., et al.
-              (2001). The causes of land-use and land-cover change. Proceedings
-              of the National Academy of Sciences, 98(8), 427–431.
-            </li>
-            <li>
-              <span className="font-semibold">[७]</span> Bangladesh Forest
-              Department. (२०२३). Forest Cover Change Report. Dhaka: Government
-              of Bangladesh.
-            </li>
-            <li>
-              <span className="font-semibold">[८]</span> Ministry of
-              Agriculture. (२०२२). Shifting Cultivation and Soil Health Survey.
-              Dhaka: Government of Bangladesh.
+              Lambin, E.F. et al. (2001). The Causes of Land-Use Change.
+              Proceedings of the National Academy of Sciences, 98(8), 427–431.
             </li>
           </ul>
-        </section>
+        </div>
+      </section>
 
-        {/* References */}
-        <section className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-            ९. তথ্যসূত্র
-          </h2>
-          <ul className="space-y-3">
-            <li className="text-black">
-              <span className="font-semibold">[১]</span> Geertz, C. (1963).
-              Agricultural Involution.
-            </li>
-            <li className="text-black">
-              <span className="font-semibold">[२]</span> Islam, M.N. et al.
-              (2010). Deforestation Trends in CHT.
-            </li>
-            <li className="text-black">
-              <span className="font-semibold">[३]</span> Hasan, M. (2015). Soil
-              Erosion in Hill Tracts.
-            </li>
-            <li className="text-black">
-              <span className="font-semibold">[४]</span> Chowdhury, S. (2018).
-              Biodiversity Loss due to Shifting Cultivation.
-            </li>
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <div className="rounded-[2rem] border border-slate-200 bg-slate-50 p-10 text-slate-700 shadow-sm">
+          <h2 className="text-3xl font-bold text-slate-900 mb-6">পরিশিষ্ট</h2>
+          <ul className="space-y-3 text-lg leading-relaxed">
+            <li>প্রশ্নাবলীর নমুনা</li>
+            <li>সাক্ষাৎকার গাইডলাইন</li>
+            <li>ক্ষেত্র জরিপের ছবি (যদি থাকে)</li>
+            <li>SPSS আউটপুট (যদি প্রয়োজন)</li>
           </ul>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      {/* Footer */}
-      <footer className="bg-slate-900 text-white text-center py-10 px-4 mt-10">
-        <p className="text-lg">© २०२६ | বাংলাদেশে জুম চাষ গবেষণা ওয়েবসাইট</p>
+      <footer className="border-t border-slate-200 bg-white py-10">
+        <div className="mx-auto max-w-6xl px-4 text-center text-slate-600">
+          <p className="text-sm">© ২০২৫ বাংলাদেশে জুম চাষ গবেষণা ওয়েবসাইট</p>
+        </div>
       </footer>
     </main>
   );
