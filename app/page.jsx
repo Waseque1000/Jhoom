@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   LineChart,
   Line,
@@ -99,7 +100,37 @@ const cardData = [
 export default function Page() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [language, setLanguage] = useState("bn");
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const isEnglish = language === "en";
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = ["abstract", "chapter1", "chapter2", "chapter3", "chapter4", "jhum", "politics", "hilltracts", "chapter5"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection("#" + entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
+    );
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   const navLinks = [
     { href: "#abstract", bn: "সারসংক্ষেপ", en: "Abstract" },
@@ -108,8 +139,12 @@ export default function Page() {
     { href: "#chapter3", bn: "অধ্যায় ৩", en: "Chapter 3" },
     { href: "#chapter4", bn: "অধ্যায় ৪", en: "Chapter 4" },
     { href: "#jhum", bn: "জুম চাষ পরিচিতি", en: "Jhum Cultivation" },
+    { href: "#politics", bn: "রাজনৈতিক প্রেক্ষাপট", en: "Political Context" },
     { href: "#hilltracts", bn: "হিল ট্র্যাকস ছবি", en: "Hill Tracts Images" },
     { href: "#chapter5", bn: "অধ্যায় ৫", en: "Chapter 5" },
+    { href: "/rangamati", bn: "রাঙ্গামাটি", en: "Rangamati" },
+    { href: "/khagrachhari", bn: "খাগড়াছড়ি", en: "Khagrachhari" },
+    { href: "/bandarban", bn: "বান্দরবান", en: "Bandarban" },
   ];
 
   const hero = {
@@ -180,160 +215,355 @@ export default function Page() {
 
   return (
     <main className="bg-slate-100 text-slate-900">
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl shadow-sm">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-          <a href="#intro" className="flex items-center gap-3 text-emerald-900">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-200/30">
+      {/* ── Premium Navbar ── */}
+      <header
+        className={`sticky top-0 z-50 transition-all duration-500 ease-out ${
+          scrolled
+            ? "bg-white/80 backdrop-blur-2xl shadow-lg shadow-emerald-900/5 border-b border-emerald-100/60"
+            : "bg-white/50 backdrop-blur-md border-b border-transparent"
+        }`}
+      >
+        {/* Animated gradient accent line at top */}
+        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 opacity-90" />
+
+        <div className={`mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 transition-all duration-500 ${
+          scrolled ? "py-1.5" : "py-2"
+        }`}>
+          {/* ── Logo ── */}
+          <a
+            href="#intro"
+            className="group flex items-center gap-3 text-emerald-900 transition-transform duration-300 hover:scale-[1.02]"
+            aria-label={isEnglish ? "Go to top" : "উপরে যান"}
+          >
+            <div className={`relative flex items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold shadow-lg shadow-emerald-500/25 transition-all duration-500 group-hover:shadow-emerald-500/40 group-hover:from-emerald-400 group-hover:to-teal-500 ${
+              scrolled ? "h-9 w-9 text-sm" : "h-11 w-11 text-base"
+            }`}>
               জ
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/20 to-transparent" />
             </div>
-            <div>
-              <p className="text-sm font-semibold">হিল ট্র্যাক পরিবেশ থিসিস</p>
-              <p className="text-xs text-slate-500">
-                পাহাড়, বন ও জুম চাষের বিশ্লেষণ
+            <div className="hidden sm:block">
+              <p className={`font-bold tracking-tight bg-gradient-to-r from-emerald-800 to-teal-700 bg-clip-text text-transparent transition-all duration-500 ${
+                scrolled ? "text-sm" : "text-[15px]"
+              }`}>
+                {isEnglish ? "Hill Tracts Thesis" : "হিল ট্র্যাক থিসিস"}
+              </p>
+              <p className={`text-emerald-600/70 transition-all duration-500 overflow-hidden ${
+                scrolled ? "text-[10px] max-h-0 opacity-0" : "text-xs max-h-5 opacity-100"
+              }`}>
+                {isEnglish ? "Environment & Sustainability" : "পরিবেশ ও টেকসই উন্নয়ন"}
               </p>
             </div>
           </a>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 md:hidden"
-              onClick={() => setMobileNavOpen((open) => !open)}
-              aria-expanded={mobileNavOpen}
-              aria-label={isEnglish ? "Open menu" : "মেনু খুলুন"}
-            >
-              {isEnglish ? "Menu" : "মেনু"}
-            </button>
-            <button
-              type="button"
-              className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              onClick={() => setLanguage(isEnglish ? "bn" : "en")}
-            >
-              {isEnglish ? "বাংলা" : "English"}
-            </button>
-          </div>
-
-          <nav className="hidden flex-wrap items-center gap-6 text-sm font-medium text-slate-700 md:flex">
-            {navLinks.map((link) => (
+          {/* ── Desktop Navigation ── */}
+          <nav className="hidden lg:flex items-center" aria-label={isEnglish ? "Main navigation" : "প্রধান ন্যাভিগেশন"}>
+            <div className="flex items-center gap-1 rounded-full bg-slate-100/80 px-1.5 py-1 border border-slate-200/60">
+              
+              {/* Abstract */}
               <a
-                key={link.href}
-                href={link.href}
-                className="transition hover:text-emerald-700"
+                href="#abstract"
+                className={`relative px-4 py-1.5 text-[13px] font-medium rounded-full transition-all duration-300 ${
+                  activeSection === "#abstract"
+                    ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/20"
+                    : "text-slate-600 hover:text-emerald-700 hover:bg-white/80"
+                }`}
               >
-                {isEnglish ? link.en : link.bn}
+                {isEnglish ? "Abstract" : "সারসংক্ষেপ"}
               </a>
-            ))}
+
+              {/* Jhum Cultivation */}
+              <a
+                href="#jhum"
+                className={`relative px-4 py-1.5 text-[13px] font-medium rounded-full transition-all duration-300 ${
+                  activeSection === "#jhum"
+                    ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/20"
+                    : "text-slate-600 hover:text-emerald-700 hover:bg-white/80"
+                }`}
+              >
+                {isEnglish ? "Jhum Cultivation" : "জুম চাষ"}
+              </a>
+
+              {/* Politics */}
+              <a
+                href="#politics"
+                className={`relative px-4 py-1.5 text-[13px] font-medium rounded-full transition-all duration-300 ${
+                  activeSection === "#politics"
+                    ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/20"
+                    : "text-slate-600 hover:text-emerald-700 hover:bg-white/80"
+                }`}
+              >
+                {isEnglish ? "Politics" : "রাজনীতি"}
+              </a>
+
+              {/* Districts Dropdown */}
+              <div className="group relative">
+                <button
+                  type="button"
+                  className={`flex items-center gap-1.5 px-4 py-1.5 text-[13px] font-medium rounded-full transition-all duration-300 text-slate-600 hover:text-emerald-700 hover:bg-white/80`}
+                >
+                  {isEnglish ? "Districts" : "জেলাসমূহ"}
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:rotate-180">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                
+                {/* Dropdown Menu */}
+                <div className="absolute left-1/2 top-full mt-2 w-48 -translate-x-1/2 rounded-2xl border border-emerald-100/60 bg-white/95 p-2 opacity-0 shadow-xl shadow-emerald-900/5 backdrop-blur-xl transition-all duration-300 invisible group-hover:visible group-hover:opacity-100 group-hover:-translate-y-1 z-50">
+                  <Link href="/rangamati" className="block rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200 text-slate-600 hover:bg-slate-50 hover:text-emerald-600">
+                    {isEnglish ? "Rangamati" : "রাঙ্গামাটি"}
+                  </Link>
+                  <Link href="/khagrachhari" className="block rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200 text-slate-600 hover:bg-slate-50 hover:text-emerald-600">
+                    {isEnglish ? "Khagrachhari" : "খাগড়াছড়ি"}
+                  </Link>
+                  <Link href="/bandarban" className="block rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200 text-slate-600 hover:bg-slate-50 hover:text-emerald-600">
+                    {isEnglish ? "Bandarban" : "বান্দরবান"}
+                  </Link>
+                </div>
+              </div>
+
+              {/* Chapters Dropdown */}
+              <div className="group relative">
+                <button
+                  type="button"
+                  className={`flex items-center gap-1.5 px-4 py-1.5 text-[13px] font-medium rounded-full transition-all duration-300 ${
+                    ["#chapter1", "#chapter2", "#chapter3", "#chapter4", "#chapter5"].includes(activeSection)
+                      ? "bg-emerald-100/80 text-emerald-800"
+                      : "text-slate-600 hover:text-emerald-700 hover:bg-white/80"
+                  }`}
+                >
+                  {isEnglish ? "Chapters" : "অধ্যায়সমূহ"}
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:rotate-180">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                
+                {/* Dropdown Menu */}
+                <div className="absolute left-1/2 top-full mt-2 w-48 -translate-x-1/2 rounded-2xl border border-emerald-100/60 bg-white/95 p-2 opacity-0 shadow-xl shadow-emerald-900/5 backdrop-blur-xl transition-all duration-300 invisible group-hover:visible group-hover:opacity-100 group-hover:-translate-y-1 z-50">
+                  {navLinks.filter(l => l.href.startsWith("#chapter")).map((link) => {
+                    const isActive = activeSection === link.href;
+                    return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        className={`block rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200 ${
+                          isActive
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "text-slate-600 hover:bg-slate-50 hover:text-emerald-600"
+                        }`}
+                      >
+                        {isEnglish ? link.en : link.bn}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Gallery */}
+              <a
+                href="#hilltracts"
+                className={`relative px-4 py-1.5 text-[13px] font-medium rounded-full transition-all duration-300 ${
+                  activeSection === "#hilltracts"
+                    ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/20"
+                    : "text-slate-600 hover:text-emerald-700 hover:bg-white/80"
+                }`}
+              >
+                {isEnglish ? "Gallery" : "গ্যালারি"}
+              </a>
+
+            </div>
           </nav>
 
-          <a
-            href="#chapter5"
-            className="hidden rounded-full bg-emerald-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 md:inline-flex"
-          >
-            {isEnglish ? "Full Thesis" : "সম্পূর্ণ থিসিস"}
-          </a>
+          {/* ── Right Actions ── */}
+          <div className="flex items-center gap-2">
+            {/* Language Toggle */}
+            <button
+              type="button"
+              className="group relative overflow-hidden rounded-full border border-emerald-200/60 bg-emerald-50/50 px-4 py-2 text-xs font-semibold text-emerald-700 transition-all duration-300 hover:bg-emerald-100/80 hover:border-emerald-300/60 hover:shadow-sm"
+              onClick={() => setLanguage(isEnglish ? "bn" : "en")}
+              aria-label={isEnglish ? "Switch to Bengali" : "Switch to English"}
+            >
+              <span className="relative z-10 flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:rotate-180">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                {isEnglish ? "বাংলা" : "English"}
+              </span>
+            </button>
+
+            {/* Full Thesis CTA */}
+            <a
+              href="#chapter5"
+              className="hidden md:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 px-5 py-2 text-xs font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:shadow-emerald-500/40 hover:from-emerald-500 hover:to-teal-400 hover:scale-[1.03] active:scale-[0.98]"
+            >
+              {isEnglish ? "Full Thesis" : "সম্পূর্ণ থিসিস"}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17l9.2-9.2M17 17V8H8" />
+              </svg>
+            </a>
+
+            {/* Mobile Hamburger */}
+            <button
+              type="button"
+              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/60 bg-white/70 text-slate-600 transition-all duration-300 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 lg:hidden"
+              onClick={() => setMobileNavOpen((open) => !open)}
+              aria-expanded={mobileNavOpen}
+              aria-label={isEnglish ? "Toggle menu" : "মেনু টগল করুন"}
+            >
+              <div className="flex flex-col items-center justify-center gap-[5px] w-5">
+                <span className={`block h-[2px] w-full rounded-full bg-current transition-all duration-300 origin-center ${
+                  mobileNavOpen ? "rotate-45 translate-y-[7px]" : ""
+                }`} />
+                <span className={`block h-[2px] w-full rounded-full bg-current transition-all duration-300 ${
+                  mobileNavOpen ? "opacity-0 scale-0" : "opacity-100"
+                }`} />
+                <span className={`block h-[2px] w-full rounded-full bg-current transition-all duration-300 origin-center ${
+                  mobileNavOpen ? "-rotate-45 -translate-y-[7px]" : ""
+                }`} />
+              </div>
+            </button>
+          </div>
         </div>
 
+        {/* ── Mobile Navigation Drawer ── */}
         <div
-          className={`md:hidden ${mobileNavOpen ? "block" : "hidden"} border-t border-slate-200 bg-white/95 px-4 pb-4`}
+          className={`lg:hidden overflow-hidden transition-all duration-500 ease-out ${
+            mobileNavOpen
+              ? "max-h-[500px] opacity-100"
+              : "max-h-0 opacity-0"
+          }`}
         >
-          <div className="flex flex-col gap-2 py-3 text-sm font-medium text-slate-700">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileNavOpen(false)}
-                className="block rounded-2xl px-4 py-3 transition hover:bg-slate-100 hover:text-emerald-700"
-              >
-                {isEnglish ? link.en : link.bn}
-              </a>
-            ))}
+          <div className="border-t border-emerald-100/60 bg-gradient-to-b from-white/95 to-emerald-50/30 backdrop-blur-2xl">
+            <nav className="mx-auto max-w-7xl px-4 py-4" aria-label={isEnglish ? "Mobile navigation" : "মোবাইল ন্যাভিগেশন"}>
+              <div className="grid gap-1">
+                {navLinks.map((link, index) => {
+                  const isActive = activeSection === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileNavOpen(false)}
+                      className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-all duration-300 ${
+                        isActive
+                          ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/20"
+                          : "text-slate-700 hover:bg-emerald-50 hover:text-emerald-700"
+                      }`}
+                      style={{ transitionDelay: mobileNavOpen ? `${index * 40}ms` : "0ms" }}
+                    >
+                      <span className={`flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold ${
+                        isActive ? "bg-white/25 text-white" : "bg-emerald-100/60 text-emerald-600"
+                      }`}>
+                        {index + 1}
+                      </span>
+                      {isEnglish ? link.en : link.bn}
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="mt-4 pt-4 border-t border-emerald-100/40">
+                <a
+                  href="#chapter5"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/20 transition-all duration-300 hover:shadow-emerald-500/40"
+                >
+                  {isEnglish ? "View Full Thesis" : "সম্পূর্ণ থিসিস দেখুন"}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17l9.2-9.2M17 17V8H8" />
+                  </svg>
+                </a>
+              </div>
+            </nav>
           </div>
         </div>
       </header>
 
-      <section className="relative overflow-hidden bg-emerald-950 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(167,243,208,0.2),transparent_25%),radial-gradient(circle_at_20%_80%,_rgba(16,185,129,0.18),transparent_18%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 py-24 sm:py-32">
-          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
-            <div>
-              <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-sm font-semibold uppercase tracking-[0.2em] text-emerald-200">
+      <section className="relative overflow-hidden bg-[#021f15] text-white">
+        {/* Ambient premium background gradients */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(16,185,129,0.15),transparent_40%),radial-gradient(ellipse_at_bottom_left,_rgba(20,184,166,0.1),transparent_40%)]" />
+        <div className="absolute top-0 w-full h-px bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
+        
+        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+          <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] items-center">
+            {/* Left Content */}
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-[13px] font-semibold uppercase tracking-[0.2em] text-emerald-300 backdrop-blur-sm shadow-inner shadow-emerald-500/10">
                 {isEnglish
                   ? "Jhum Cultivation & Environmental Crisis"
                   : "জুম চাষ ও পরিবেশ বিপর্যয়"}
               </span>
-              <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-8 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.15]">
                 {hero.title}
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-emerald-100 sm:text-xl">
+              <p className="mt-8 text-lg leading-relaxed text-emerald-50/70 sm:text-xl">
                 {hero.subtitle1}
               </p>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-emerald-100 sm:text-xl">
+              <p className="mt-6 text-lg leading-relaxed text-emerald-50/70 sm:text-xl">
                 {hero.subtitle2}
               </p>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-emerald-100 sm:text-xl">
-                {isEnglish
-                  ? "This thesis combines local culture, forest preservation and environmental regulation into practical policy recommendations."
-                  : "অধ্যয়নে স্থানীয় জনগোষ্ঠীর জীবনধারা, বনভূমি সংরক্ষণ এবং পরিবেশবিধি অনুসরণের সমন্বয় নিয়ে নীতিগত সুপারিশ দেয়া হয়েছে।"}
-              </p>
-              <div className="mt-10 flex flex-wrap gap-4">
+              
+              <div className="mt-10 flex flex-wrap items-center gap-5">
                 <a
                   href="#abstract"
-                  className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-950 shadow-lg shadow-black/10 transition hover:bg-slate-100"
+                  className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-emerald-500 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_0_40px_-10px_rgba(16,185,129,0.5)] transition-all duration-300 hover:scale-105 hover:bg-emerald-400 hover:shadow-[0_0_60px_-15px_rgba(16,185,129,0.7)]"
                 >
-                  {hero.buttonPrimary}
+                  <span className="relative z-10">{hero.buttonPrimary}</span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-teal-400/0 via-teal-400/30 to-teal-400/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </a>
                 <a
                   href="#chapter1"
-                  className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                  className="inline-flex items-center justify-center rounded-full border border-emerald-200/20 bg-emerald-900/20 px-8 py-3.5 text-sm font-semibold text-emerald-50 backdrop-blur-md transition-all duration-300 hover:bg-emerald-800/40 hover:border-emerald-200/40"
                 >
                   {hero.buttonSecondary}
                 </a>
               </div>
             </div>
 
-            <div className="rounded-[2rem] border border-white/10 bg-white/5 p-8 shadow-2xl shadow-black/20 backdrop-blur-xl">
-              <div className="space-y-5">
-                <div className="rounded-3xl bg-emerald-900/80 p-6">
-                  <p className="text-sm uppercase tracking-[0.18em] text-emerald-200">
-                    {text.researchTitle}
-                  </p>
-                  <p className="mt-3 text-xl font-semibold text-white">
-                    জুম চাষ ও পরিবেশ বিপর্যয়: একটি গভীরতর বিশ্লেষণ ও টেকসই
-                    উন্নয়নের রূপরেখা
-                  </p>
-                </div>
-                <div className="grid gap-4">
-                  <div className="rounded-3xl border border-white/10 bg-white/10 p-5">
-                    <p className="text-sm uppercase tracking-[0.15em] text-emerald-200">
-                      গবেষক
-                    </p>
-                    <p className="mt-2 text-lg font-semibold text-white">
-                      Waseque Arafat
-                    </p>
+            {/* Right Content - Premium Glass Card */}
+            <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
+              <div className="absolute -inset-0.5 rounded-[2.5rem] bg-gradient-to-b from-emerald-500/20 to-transparent opacity-50 blur-xl" />
+              <div className="relative rounded-[2rem] border border-white/10 bg-white/5 p-8 sm:p-10 shadow-2xl shadow-black/40 backdrop-blur-2xl">
+                <div className="space-y-6">
+                  {/* Highlighted Title Card */}
+                  <div className="relative overflow-hidden rounded-3xl bg-emerald-900/40 p-6 border border-emerald-500/20">
+                    <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent" />
+                    <div className="relative">
+                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
+                        {text.researchTitle}
+                      </p>
+                      <p className="mt-4 text-xl font-bold leading-snug text-white sm:text-2xl">
+                        জুম চাষ ও পরিবেশ বিপর্যয়: একটি গভীরতর বিশ্লেষণ ও টেকসই
+                        উন্নয়নের রূপরেখা
+                      </p>
+                    </div>
                   </div>
-                  <div className="rounded-3xl border border-white/10 bg-white/10 p-5">
-                    <p className="text-sm uppercase tracking-[0.15em] text-emerald-200">
-                      বিভাগ / প্রতিষ্ঠান
-                    </p>
-                    <p className="mt-2 text-lg font-semibold text-white">
-                      Department of Sociology, Dhaka College
-                    </p>
-                  </div>
-                  <div className="rounded-3xl border border-white/10 bg-white/10 p-5">
-                    <p className="text-sm uppercase tracking-[0.15em] text-emerald-200">
-                      তত্ত্বাবধায়ক
-                    </p>
-                    <p className="mt-2 text-lg font-semibold text-white">
-                      ড. রিয়া আক্তার
-                    </p>
-                  </div>
-                  <div className="rounded-3xl border border-white/10 bg-white/10 p-5">
-                    <p className="text-sm uppercase tracking-[0.15em] text-emerald-200">
-                      তারিখ
-                    </p>
-                    <p className="mt-2 text-lg font-semibold text-white">
-                      ২২ জুলাই, ২০২৫
-                    </p>
+                  
+                  {/* Info Grid */}
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="group rounded-2xl border border-white/5 bg-white/[0.03] p-5 transition-all hover:bg-white/[0.06] hover:border-emerald-500/30">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-500/80 group-hover:text-emerald-400 transition-colors">
+                        গবেষক
+                      </p>
+                      <p className="mt-2.5 text-[15px] font-medium text-emerald-50">
+                        Waseque Arafat
+                      </p>
+                    </div>
+                    <div className="group rounded-2xl border border-white/5 bg-white/[0.03] p-5 transition-all hover:bg-white/[0.06] hover:border-emerald-500/30">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-500/80 group-hover:text-emerald-400 transition-colors">
+                        তত্ত্বাবধায়ক
+                      </p>
+                      <p className="mt-2.5 text-[15px] font-medium text-emerald-50">
+                        ড. রিয়া আক্তার
+                      </p>
+                    </div>
+                    <div className="group sm:col-span-2 rounded-2xl border border-white/5 bg-white/[0.03] p-5 transition-all hover:bg-white/[0.06] hover:border-emerald-500/30">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-500/80 group-hover:text-emerald-400 transition-colors">
+                        বিভাগ / প্রতিষ্ঠান
+                      </p>
+                      <p className="mt-2.5 text-[15px] font-medium text-emerald-50">
+                        Department of Sociology, Dhaka College
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -523,6 +753,17 @@ export default function Page() {
                   সংস্কৃতি জনপ্রিয়।
                 </li>
               </ul>
+              <div className="mt-6">
+                <Link
+                  href="/rangamati"
+                  className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100 hover:text-emerald-800"
+                >
+                  {isEnglish ? "Read More about Rangamati" : "রাঙ্গামাটি সম্পর্কে বিস্তারিত জানুন"}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </Link>
+              </div>
             </div>
 
             <div>
@@ -551,6 +792,21 @@ export default function Page() {
                   সুপরিচিত।
                 </li>
               </ul>
+            </div>
+
+            <div id="politics" className="mt-12 border-t border-slate-200 pt-10 scroll-m-24">
+              <h3 className="text-2xl font-semibold text-slate-900">
+                পার্বত্য চট্টগ্রামের রাজনৈতিক প্রেক্ষাপট (Political Context)
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                পার্বত্য চট্টগ্রাম বাংলাদেশের দক্ষিণ-পূর্বাঞ্চলে অবস্থিত একটি কৌশলগত ও রাজনৈতিকভাবে গুরুত্বপূর্ণ অঞ্চল। ব্রিটিশ আমল থেকেই এই অঞ্চলটির জন্য বিশেষ শাসনব্যবস্থা প্রচলিত ছিল, যা ১৯০০ সালের পার্বত্য চট্টগ্রাম রেগুলেশন (Chittagong Hill Tracts Regulation, 1900) দ্বারা পরিচালিত হতো। স্বাধীনতা-পরবর্তী সময়ে এই অঞ্চলে রাজনৈতিক অস্থিরতা দেখা দেয়, যা প্রায় দুই দশক ধরে চলে।
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                ১৯৯৭ সালের ২ ডিসেম্বর বাংলাদেশ সরকার এবং পার্বত্য চট্টগ্রাম জনসংহতি সমিতির (PCJSS) মধ্যে ঐতিহাসিক <strong className="font-semibold text-slate-900">পার্বত্য চট্টগ্রাম শান্তি চুক্তি (Chittagong Hill Tracts Peace Accord)</strong> স্বাক্ষরিত হয়। এই চুক্তির মাধ্যমে দীর্ঘদিনের সশস্ত্র সংঘাতের অবসান ঘটে এবং পাহাড়ি জনগোষ্ঠীর অধিকার রক্ষার্থে পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ (CHT Regional Council) এবং পৃথক পার্বত্য চট্টগ্রাম বিষয়ক মন্ত্রণালয় (Ministry of Chittagong Hill Tracts Affairs) গঠন করা হয়।
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                বর্তমান সময়ে এই রাজনৈতিক কাঠামোর অধীনে পাহাড়ি জনগোষ্ঠীর আর্থ-সামাজিক উন্নয়ন, ভূমি অধিকার সংরক্ষণ এবং ঐতিহ্যবাহী জুম চাষসহ অন্যান্য কৃষিকাজের অধিকার রক্ষার প্রচেষ্টা চলমান। তবে ভূমি অধিকার এবং চুক্তির পূর্ণাঙ্গ বাস্তবায়ন নিয়ে এখনো কিছু রাজনৈতিক বিতর্ক ও চ্যালেঞ্জ বিদ্যমান রয়েছে, যা এই অঞ্চলের সামগ্রিক পরিবেশ ও জীবনযাত্রাকে প্রভাবিত করে।
+              </p>
             </div>
           </div>
         </div>
@@ -609,9 +865,61 @@ export default function Page() {
                 করতে হয়।”
               </p>
 
+              <div className="mt-8 rounded-3xl border border-emerald-100 bg-emerald-50/50 p-6 shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-4 opacity-10">
+                  <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <h3 className="text-2xl font-semibold text-emerald-900 relative z-10">
+                  ১.১.১ পার্বত্য চট্টগ্রামের রাজনৈতিক প্রেক্ষাপট ও জুম চাষ
+                </h3>
+                <p className="mt-4 text-lg leading-relaxed text-slate-700 relative z-10">
+                  বাংলাদেশের পার্বত্য চট্টগ্রামের (CHT) রাজনৈতিক প্রেক্ষাপট জুম চাষ এবং এই অঞ্চলের পরিবেশগত ও সামাজিক কাঠামোর উপর একটি গভীর প্রভাব ফেলে।
+                </p>
+                
+                <div className="mt-6 space-y-6 relative z-10">
+                  <div>
+                    <h4 className="text-lg font-bold text-emerald-800 flex items-center gap-2">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-200 text-emerald-900 text-sm">১</span> 
+                      ১৯৯৭ সালের শান্তি চুক্তি এবং এর বাস্তবায়ন
+                    </h4>
+                    <p className="mt-2 text-slate-700 leading-relaxed pl-8">
+                      <strong>পটভূমি:</strong> ১৯৯৭ সালের পার্বত্য চট্টগ্রাম শান্তি চুক্তি বাংলাদেশ সরকার এবং <em className="text-slate-800 font-medium">পার্বত্য চট্টগ্রাম জনসংহতি সমিতি (PCJSS)</em>-এর মধ্যে স্বাক্ষরিত একটি ঐতিহাসিক চুক্তি, যা দুই দশক ধরে চলা সশস্ত্র বিদ্রোহের অবসান ঘটিয়েছিল।<br/>
+                      <strong>বর্তমান অবস্থা:</strong> আঞ্চলিক সমস্যা সমাধানের প্রধান ভিত্তি হলো এই চুক্তি, তবে এর বাস্তবায়ন নিয়ে ব্যাপক বিতর্ক রয়েছে। আদিবাসী গোষ্ঠীগুলোর অভিযোগ যে চুক্তির মূল ধারাগুলো—যেমন ভূমি বিরোধের নিষ্পত্তি, অস্থায়ী সেনা ক্যাম্প প্রত্যাহার এবং স্থানীয় সরকার কাঠামোগুলোকে প্রকৃত ক্ষমতা হস্তান্তর—এখনও অনেকাংশেই অবাস্তবায়িত রয়ে গেছে।<br/>
+                      <strong>রাজনৈতিক উত্তেজনা:</strong> চুক্তির ধীর গতির বাস্তবায়নের কারণে আদিবাসী জুম্ম জনগোষ্ঠীর মধ্যে অসন্তোষ এবং মাঝে মাঝেই রাজনৈতিক অস্থিরতা দেখা দেয়।
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-lg font-bold text-emerald-800 flex items-center gap-2">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-200 text-emerald-900 text-sm">২</span> 
+                      প্রধান রাজনৈতিক দল ও গোষ্ঠীসমূহ
+                    </h4>
+                    <p className="mt-2 text-slate-700 leading-relaxed pl-8">
+                      <strong>পিসিজেএসএস (PCJSS):</strong> এটি সেই মূল সংগঠন যারা সশস্ত্র আন্দোলনে নেতৃত্ব দিয়েছিল। তারা এখনও এই অঞ্চলে একটি বড় রাজনৈতিক শক্তি এবং শান্তি চুক্তির পূর্ণ বাস্তবায়নের দাবিতে সোচ্চার।<br/>
+                      <strong>ইউপিডিএফ (UPDF):</strong> ১৯৯৭ সালের চুক্তির বিরোধিতাকারী নেতাদের নিয়ে এই দলটি গঠিত হয়। তারা এই অঞ্চলের "পূর্ণ স্বায়ত্তশাসন" দাবি করে আসছে।<br/>
+                      <strong>আঞ্চলিক মেরুকরণ:</strong> এই গোষ্ঠীগুলোর এবং তাদের বিভিন্ন শাখা দলের মধ্যকার দ্বন্দ্ব রাঙ্গামাটি, খাগড়াছড়ি এবং বান্দরবানের সামাজিক পরিবেশকে গভীরভাবে প্রভাবিত করে।
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-lg font-bold text-emerald-800 flex items-center gap-2">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-200 text-emerald-900 text-sm">৩</span> 
+                      মূল রাজনৈতিক ও সামাজিক সমস্যাসমূহ
+                    </h4>
+                    <p className="mt-2 text-slate-700 leading-relaxed pl-8">
+                      <strong>ভূমির অধিকার (জুম চাষের জন্য অত্যন্ত গুরুত্বপূর্ণ):</strong> ভূমির মালিকানা নিয়ে বিরোধ এবং সমতল ভূমি থেকে আসা সেটলারদের কারণে ভূমি দখল—এই অঞ্চলের সবচেয়ে সংবেদনশীল বিষয়। এটি জুম চাষীদের সরাসরি প্রভাবিত করে, কারণ তাদের ঐতিহ্যবাহী এবং যৌথ বনভূমির পরিমাণ দিন দিন কমে যাচ্ছে।<br/>
+                      <strong>জনতাত্ত্বিক পরিবর্তন ও পরিচয়:</strong> আশির দশক থেকে ব্যাপক হারে অভিবাসনের ফলে জনসংখ্যা কাঠামোতে বড় ধরনের পরিবর্তন এসেছে। এর ফলে আদিবাসী গোষ্ঠীগুলো তাদের নিজস্ব সাংস্কৃতিক পরিচয় হারানোর আশঙ্কা করে।<br/>
+                      <strong>শাসনব্যবস্থা ও সম্পদ ব্যবস্থাপনা:</strong> স্থানীয় আঞ্চলিক পরিষদগুলোর প্রকৃত ক্ষমতা কতটুকু, তা নিয়ে কেন্দ্রীয় সরকারের সাথে দীর্ঘস্থায়ী বিতর্ক রয়েছে, বিশেষ করে বন, ভূমি এবং প্রাকৃতিক সম্পদের ব্যবস্থাপনার ক্ষেত্রে।
+                    </p>
+                  </div>
+                </div>
+              </div>
+
               <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-6">
                 <h3 className="text-2xl font-semibold text-slate-900">
-                  ১.১.১ জুম চাষের অর্থ ও প্রেক্ষাপট
+                  ১.১.২ জুম চাষের অর্থ ও প্রেক্ষাপট
                 </h3>
                 <p className="mt-4 text-lg leading-relaxed text-slate-700">
                   জুম চাষ (Shifting Cultivation) বা ঝুম চাষ হল পাহাড়ি এলাকায়
@@ -634,7 +942,7 @@ export default function Page() {
 
               <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-6">
                 <h3 className="text-2xl font-semibold text-slate-900">
-                  ১.১.২ জুম চাষের ধাপসমূহ
+                  ১.১.৩ জুম চাষের ধাপসমূহ
                 </h3>
                 <ol className="mt-4 space-y-3 pl-6 text-lg leading-relaxed text-slate-700 list-decimal">
                   <li>
@@ -664,7 +972,7 @@ export default function Page() {
 
               <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-6">
                 <h3 className="text-2xl font-semibold text-slate-900">
-                  ১.১.৩ সুবিধা ও অসুবিধা
+                  ১.১.৪ সুবিধা ও অসুবিধা
                 </h3>
                 <p className="mt-4 text-lg leading-relaxed text-slate-700">
                   জুম চাষের বিশাল সুবিধা হল একই সাথে বৈচিত্র্যময় ফসল উৎপাদন করা
