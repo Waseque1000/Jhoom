@@ -1,0 +1,796 @@
+{
+ "ethnicity": [
+  {
+   "upazila": "Sadar",
+   "unions": [
+    {
+     "name": "Bandarban Paurashava",
+     "values": {
+      "bengali": 42453,
+      "marma": 7272,
+      "mro": 400,
+      "tripura": 981,
+      "others": 3944
+     }
+    },
+    {
+     "name": "Bandarban",
+     "values": {
+      "bengali": 4465,
+      "marma": 2803,
+      "mro": 35,
+      "tripura": 276,
+      "others": 2593
+     }
+    },
+    {
+     "name": "Jamchhari",
+     "values": {
+      "bengali": 1224,
+      "marma": 4493,
+      "mro": 50,
+      "tripura": 2,
+      "others": 933
+     }
+    },
+    {
+     "name": "Kuhalong",
+     "values": {
+      "bengali": 4055,
+      "marma": 6567,
+      "mro": 102,
+      "tripura": 211,
+      "others": 2338
+     }
+    },
+    {
+     "name": "Rajbila",
+     "values": {
+      "bengali": 1890,
+      "marma": 3655,
+      "mro": 18,
+      "tripura": 110,
+      "others": 787
+     }
+    },
+    {
+     "name": "Sualak",
+     "values": {
+      "bengali": 7590,
+      "marma": 1828,
+      "mro": 1931,
+      "tripura": 31,
+      "others": 1987
+     }
+    },
+    {
+     "name": "Tankabati",
+     "values": {
+      "bengali": 1615,
+      "marma": 10,
+      "mro": 4744,
+      "tripura": 160,
+      "others": 143
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Lama",
+   "unions": [
+    {
+     "name": "Lama Paurashava",
+     "values": {
+      "bengali": 19717,
+      "marma": 2638,
+      "mro": 151,
+      "tripura": 74,
+      "others": 75
+     }
+    },
+    {
+     "name": "Aziznagar",
+     "values": {
+      "bengali": 11183,
+      "marma": 492,
+      "mro": 173,
+      "tripura": 345,
+      "others": 16
+     }
+    },
+    {
+     "name": "Faitang",
+     "values": {
+      "bengali": 12124,
+      "marma": 2216,
+      "mro": 56,
+      "tripura": 323,
+      "others": 15
+     }
+    },
+    {
+     "name": "Fansiakhali",
+     "values": {
+      "bengali": 31512,
+      "marma": 2395,
+      "mro": 1201,
+      "tripura": 1079,
+      "others": 22
+     }
+    },
+    {
+     "name": "Gajalia",
+     "values": {
+      "bengali": 4497,
+      "marma": 4453,
+      "mro": 2885,
+      "tripura": 1887,
+      "others": 156
+     }
+    },
+    {
+     "name": "Lama",
+     "values": {
+      "bengali": 7064,
+      "marma": 605,
+      "mro": 1685,
+      "tripura": 739,
+      "others": 6
+     }
+    },
+    {
+     "name": "Rupshipara",
+     "values": {
+      "bengali": 9168,
+      "marma": 2551,
+      "mro": 2492,
+      "tripura": 270,
+      "others": 15
+     }
+    },
+    {
+     "name": "Sarai",
+     "values": {
+      "bengali": 10667,
+      "marma": 469,
+      "mro": 2138,
+      "tripura": 1028,
+      "others": 561
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Alikadam",
+   "unions": [
+    {
+     "name": "Alikadam",
+     "values": {
+      "bengali": 18181,
+      "marma": 623,
+      "mro": 2473,
+      "tripura": 1370,
+      "others": 861
+     }
+    },
+    {
+     "name": "Chaikkhyong",
+     "values": {
+      "bengali": 13203,
+      "marma": 1735,
+      "mro": 2150,
+      "tripura": 770,
+      "others": 264
+     }
+    },
+    {
+     "name": "Kurukpata",
+     "values": {
+      "bengali": 301,
+      "marma": 73,
+      "mro": 8906,
+      "tripura": 1277,
+      "others": 649
+     }
+    },
+    {
+     "name": "Nayapara",
+     "values": {
+      "bengali": 7021,
+      "marma": 1416,
+      "mro": 1639,
+      "tripura": 35,
+      "others": 862
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Naikhongchhari",
+   "unions": [
+    {
+     "name": "Baishari",
+     "values": {
+      "bengali": 15533,
+      "marma": 1138,
+      "mro": 722,
+      "tripura": 33,
+      "others": 910
+     }
+    },
+    {
+     "name": "Dochhari",
+     "values": {
+      "bengali": 7469,
+      "marma": 167,
+      "mro": 1601,
+      "tripura": 149,
+      "others": 262
+     }
+    },
+    {
+     "name": "Ghumdhum",
+     "values": {
+      "bengali": 15342,
+      "marma": 133,
+      "mro": 6,
+      "tripura": 0,
+      "others": 2227
+     }
+    },
+    {
+     "name": "Naikhongchhari",
+     "values": {
+      "bengali": 21558,
+      "marma": 591,
+      "mro": 6,
+      "tripura": 5,
+      "others": 1183
+     }
+    },
+    {
+     "name": "Sonaichhari",
+     "values": {
+      "bengali": 5939,
+      "marma": 2679,
+      "mro": 21,
+      "tripura": 15,
+      "others": 788
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Rowangchhari",
+   "unions": [
+    {
+     "name": "Alekhhyong",
+     "values": {
+      "bengali": 608,
+      "marma": 2387,
+      "mro": 0,
+      "tripura": 764,
+      "others": 2252
+     }
+    },
+    {
+     "name": "Nowapatang",
+     "values": {
+      "bengali": 106,
+      "marma": 2640,
+      "mro": 0,
+      "tripura": 520,
+      "others": 1283
+     }
+    },
+    {
+     "name": "Rowangchhari",
+     "values": {
+      "bengali": 810,
+      "marma": 4195,
+      "mro": 2,
+      "tripura": 402,
+      "others": 3276
+     }
+    },
+    {
+     "name": "Tarachha",
+     "values": {
+      "bengali": 1389,
+      "marma": 4499,
+      "mro": 1683,
+      "tripura": 457,
+      "others": 453
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Ruma",
+   "unions": [
+    {
+     "name": "Ghalangya",
+     "values": {
+      "bengali": 32,
+      "marma": 1067,
+      "mro": 4379,
+      "tripura": 864,
+      "others": 269
+     }
+    },
+    {
+     "name": "Paindu",
+     "values": {
+      "bengali": 136,
+      "marma": 3584,
+      "mro": 0,
+      "tripura": 0,
+      "others": 2268
+     }
+    },
+    {
+     "name": "Remakri Pransa",
+     "values": {
+      "bengali": 476,
+      "marma": 24,
+      "mro": 1359,
+      "tripura": 1215,
+      "others": 2246
+     }
+    },
+    {
+     "name": "Ruma",
+     "values": {
+      "bengali": 3591,
+      "marma": 4442,
+      "mro": 1419,
+      "tripura": 834,
+      "others": 3349
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Thanchi",
+   "unions": [
+    {
+     "name": "Balipara",
+     "values": {
+      "bengali": 825,
+      "marma": 1729,
+      "mro": 2289,
+      "tripura": 1475,
+      "others": 1815
+     }
+    },
+    {
+     "name": "Remakri",
+     "values": {
+      "bengali": 462,
+      "marma": 1378,
+      "mro": 1069,
+      "tripura": 1357,
+      "others": 1041
+     }
+    },
+    {
+     "name": "Thanchi",
+     "values": {
+      "bengali": 1445,
+      "marma": 2470,
+      "mro": 1018,
+      "tripura": 1443,
+      "others": 3459
+     }
+    },
+    {
+     "name": "Tindu",
+     "values": {
+      "bengali": 98,
+      "marma": 808,
+      "mro": 266,
+      "tripura": 1618,
+      "others": 2476
+     }
+    }
+   ]
+  }
+ ],
+ "religion": [
+  {
+   "upazila": "Sadar",
+   "unions": [
+    {
+     "name": "Bandarban Paurashava",
+     "values": {
+      "muslim": 32445,
+      "buddhist": 12315,
+      "christian": 1879,
+      "hindu": 7673,
+      "others": 134
+     }
+    },
+    {
+     "name": "Sadar",
+     "values": {
+      "muslim": 4099,
+      "buddhist": 4743,
+      "christian": 1067,
+      "hindu": 249,
+      "others": 14
+     }
+    },
+    {
+     "name": "Jamchhari",
+     "values": {
+      "muslim": 414,
+      "buddhist": 6021,
+      "christian": 44,
+      "hindu": 223,
+      "others": 0
+     }
+    },
+    {
+     "name": "Kuhalong",
+     "values": {
+      "muslim": 3650,
+      "buddhist": 9116,
+      "christian": 302,
+      "hindu": 196,
+      "others": 9
+     }
+    },
+    {
+     "name": "Rajbila",
+     "values": {
+      "muslim": 1825,
+      "buddhist": 4481,
+      "christian": 117,
+      "hindu": 37,
+      "others": 0
+     }
+    },
+    {
+     "name": "Sualok",
+     "values": {
+      "muslim": 7268,
+      "buddhist": 2976,
+      "christian": 1390,
+      "hindu": null,
+      "others": 1439
+     }
+    },
+    {
+     "name": "Tankabati",
+     "values": {
+      "muslim": 1142,
+      "buddhist": 884,
+      "christian": 1674,
+      "hindu": 49,
+      "others": 2523
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Lama",
+   "unions": [
+    {
+     "name": "Lama Paurashava",
+     "values": {
+      "muslim": 17720,
+      "buddhist": 3078,
+      "christian": 202,
+      "hindu": 1615,
+      "others": 11
+     }
+    },
+    {
+     "name": "Aziznagar",
+     "values": {
+      "muslim": 11430,
+      "buddhist": 665,
+      "christian": 371,
+      "hindu": 223,
+      "others": 12
+     }
+    },
+    {
+     "name": "Faitong",
+     "values": {
+      "muslim": 11830,
+      "buddhist": 2349,
+      "christian": 334,
+      "hindu": 215,
+      "others": 16
+     }
+    },
+    {
+     "name": "Fansiakhali",
+     "values": {
+      "muslim": 33218,
+      "buddhist": 2746,
+      "christian": 1760,
+      "hindu": 814,
+      "others": 681
+     }
+    },
+    {
+     "name": "Gajalia",
+     "values": {
+      "muslim": 4321,
+      "buddhist": 6155,
+      "christian": 2720,
+      "hindu": 78,
+      "others": 604
+     }
+    },
+    {
+     "name": "Lama",
+     "values": {
+      "muslim": 6116,
+      "buddhist": 2213,
+      "christian": 994,
+      "hindu": 735,
+      "others": 62
+     }
+    },
+    {
+     "name": "Rupshipara",
+     "values": {
+      "muslim": 8295,
+      "buddhist": 4968,
+      "christian": 439,
+      "hindu": 18,
+      "others": 806
+     }
+    },
+    {
+     "name": "Sarai",
+     "values": {
+      "muslim": 12140,
+      "buddhist": 1699,
+      "christian": 1905,
+      "hindu": 379,
+      "others": 732
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Alikadam",
+   "unions": [
+    {
+     "name": "Alikadam",
+     "values": {
+      "muslim": 14420,
+      "buddhist": 3436,
+      "christian": 1530,
+      "hindu": 616,
+      "others": 959
+     }
+    },
+    {
+     "name": "Chaikkhyong",
+     "values": {
+      "muslim": 11732,
+      "buddhist": 5016,
+      "christian": 1049,
+      "hindu": 152,
+      "others": 17
+     }
+    },
+    {
+     "name": "Kurukpata",
+     "values": {
+      "muslim": 243,
+      "buddhist": 7492,
+      "christian": 1531,
+      "hindu": 12,
+      "others": 1938
+     }
+    },
+    {
+     "name": "Nayapara",
+     "values": {
+      "muslim": 6527,
+      "buddhist": 3541,
+      "christian": 43,
+      "hindu": 456,
+      "others": 406
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Naikhongchhari",
+   "unions": [
+    {
+     "name": "Baishari",
+     "values": {
+      "muslim": 14931,
+      "buddhist": 3058,
+      "christian": 180,
+      "hindu": 166,
+      "others": 1
+     }
+    },
+    {
+     "name": "Docchari",
+     "values": {
+      "muslim": 7419,
+      "buddhist": 2065,
+      "christian": 154,
+      "hindu": 5,
+      "others": 4
+     }
+    },
+    {
+     "name": "Ghumdhum",
+     "values": {
+      "muslim": 13530,
+      "buddhist": 4017,
+      "christian": 3,
+      "hindu": 156,
+      "others": 1
+     }
+    },
+    {
+     "name": "Naikhongchhari",
+     "values": {
+      "muslim": 21073,
+      "buddhist": 2039,
+      "christian": 11,
+      "hindu": 211,
+      "others": 9
+     }
+    },
+    {
+     "name": "Sonaichhari",
+     "values": {
+      "muslim": 3754,
+      "buddhist": 3662,
+      "christian": 25,
+      "hindu": 1,
+      "others": 0
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Rowangchhari",
+   "unions": [
+    {
+     "name": "Alekhkhyong",
+     "values": {
+      "muslim": 371,
+      "buddhist": 4558,
+      "christian": 1008,
+      "hindu": 75,
+      "others": 0
+     }
+    },
+    {
+     "name": "Nowapatang",
+     "values": {
+      "muslim": 83,
+      "buddhist": 3687,
+      "christian": 774,
+      "hindu": 10,
+      "others": 0
+     }
+    },
+    {
+     "name": "Rowangchhari",
+     "values": {
+      "muslim": 426,
+      "buddhist": 5859,
+      "christian": 2305,
+      "hindu": 94,
+      "others": 1
+     }
+    },
+    {
+     "name": "Tarachha",
+     "values": {
+      "muslim": 1301,
+      "buddhist": 4829,
+      "christian": 857,
+      "hindu": 31,
+      "others": 1653
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Ruma",
+   "unions": [
+    {
+     "name": "Ghalangya",
+     "values": {
+      "muslim": 20,
+      "buddhist": 1528,
+      "christian": 1680,
+      "hindu": 8,
+      "others": 5375
+     }
+    },
+    {
+     "name": "Paindu",
+     "values": {
+      "muslim": 74,
+      "buddhist": 3842,
+      "christian": 2056,
+      "hindu": 2,
+      "others": 0
+     }
+    },
+    {
+     "name": "Remakri Pransa",
+     "values": {
+      "muslim": 60,
+      "buddhist": 117,
+      "christian": 3592,
+      "hindu": 12,
+      "others": 1248
+     }
+    },
+    {
+     "name": "Ruma",
+     "values": {
+      "muslim": 2247,
+      "buddhist": 6484,
+      "christian": 4530,
+      "hindu": 534,
+      "others": 840
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Thanchi",
+   "unions": [
+    {
+     "name": "Balipara",
+     "values": {
+      "muslim": 810,
+      "buddhist": 3783,
+      "christian": 1541,
+      "hindu": 244,
+      "others": 119
+     }
+    },
+    {
+     "name": "Remakri",
+     "values": {
+      "muslim": 450,
+      "buddhist": 3280,
+      "christian": 2940,
+      "hindu": 22,
+      "others": 1458
+     }
+    },
+    {
+     "name": "Thanchi",
+     "values": {
+      "muslim": 1273,
+      "buddhist": 4081,
+      "christian": 2636,
+      "hindu": 195,
+      "others": 1650
+     }
+    },
+    {
+     "name": "Tindu",
+     "values": {
+      "muslim": 89,
+      "buddhist": 1470,
+      "christian": 3195,
+      "hindu": 2,
+      "others": 610
+     }
+    }
+   ]
+  }
+ ]
+}
