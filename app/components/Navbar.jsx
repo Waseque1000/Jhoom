@@ -83,8 +83,18 @@ export default function Navbar({
         setDistrictsOpen(false);
       }
     };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setDistrictsOpen(false);
+        setMobileNavOpen(false);
+      }
+    };
     document.addEventListener("mousedown", onOutsideClick);
-    return () => document.removeEventListener("mousedown", onOutsideClick);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onOutsideClick);
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, []);
 
   const isDistrictActive = DISTRICTS.some((d) => d.href === activePage);
@@ -97,21 +107,21 @@ export default function Navbar({
           : "border-b border-stone-200/70 bg-white/95 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
         {/* ── Left: Clean Brand Identity ── */}
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-3 text-stone-900"
+          className="group flex min-w-0 shrink items-center gap-2.5 text-stone-900 sm:shrink-0 sm:gap-3"
           aria-label={isEnglish ? "Jhoom CHT Monograph Home" : "জুম গবেষণা মূল পাতা"}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-950 font-display text-lg font-bold text-amber-300 shadow-xs transition-transform duration-200 group-hover:scale-105">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-950 font-display text-lg font-bold text-amber-300 shadow-xs transition-transform duration-200 group-hover:scale-105">
             জ
           </span>
-          <div className="leading-tight">
-            <span className="font-display block text-[17px] font-semibold tracking-tight text-stone-900">
+          <div className="min-w-0 leading-tight">
+            <span className="font-display block truncate text-[15.5px] font-semibold tracking-tight text-stone-900 sm:text-[17px]">
               {isEnglish ? "Jhoom" : "জুম গবেষণা"}
             </span>
-            <span className="hidden text-[11px] font-medium text-stone-500 sm:block">
+            <span className="hidden truncate text-[11px] font-medium text-stone-500 sm:block">
               {isEnglish ? "Chittagong Hill Tracts" : "পার্বত্য চট্টগ্রাম আর্কাইভ"}
             </span>
           </div>
@@ -237,7 +247,7 @@ export default function Navbar({
                     : "bg-emerald-100 text-emerald-900"
                 }`}
               >
-                17
+                18
               </span>
             </Link>
           </div>
@@ -334,7 +344,7 @@ export default function Navbar({
 
       {/* ── Mobile Slide Drawer ── */}
       {mobileNavOpen && (
-        <div className="border-t border-stone-200 bg-white px-4 py-5 shadow-xl lg:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-stone-200 bg-white px-4 py-5 shadow-xl lg:hidden">
           <nav className="mx-auto max-w-7xl space-y-5">
             <div className="grid gap-1">
               {[

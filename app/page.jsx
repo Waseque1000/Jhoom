@@ -258,35 +258,35 @@ export default function Page() {
 
       {/* ══ Editorial Monograph Hero ══ */}
       <section className="topo-pattern relative overflow-hidden border-b border-emerald-900 bg-emerald-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+          <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Editorial Column */}
             <div className="lg:col-span-7">
-              <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-emerald-700/80 bg-emerald-900/70 px-3.5 py-1.5">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                <span className="font-mono-folio text-[11px] font-medium uppercase tracking-widest text-emerald-100">
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-700/80 bg-emerald-900/70 px-3 py-1.5 sm:gap-2.5 sm:px-3.5">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+                <span className="font-mono-folio text-[10.5px] font-medium uppercase tracking-wider text-emerald-100 sm:text-[11px] sm:tracking-widest">
                   {isEnglish
                     ? "Sociology Monograph · Dhaka College · 2024"
                     : "সমাজবিজ্ঞান গবেষণা থিসিস · ঢাকা কলেজ · ২০২৪"}
                 </span>
               </div>
 
-              <h1 className="font-display mt-6 text-4xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
+              <h1 className="font-display mt-5 text-3xl font-semibold leading-[1.18] tracking-tight text-white sm:mt-6 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.15]">
                 {isEnglish
                   ? "Jhum Cultivation & Environmental Change in the Chittagong Hill Tracts"
                   : "পার্বত্য চট্টগ্রামে জুম চাষ ও পরিবেশগত পরিবর্তন"}
               </h1>
 
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-emerald-50/90 sm:text-xl">
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-emerald-50/90 sm:mt-6 sm:text-lg lg:text-xl">
                 {isEnglish
                   ? "A field-based sociological and political-ecology investigation of shifting cultivation, customary land alienation, the 1960–62 Kaptai Dam displacement, and community-led agroecological futures."
                   : "বাংলাদেশের পার্বত্য চট্টগ্রামে স্থানান্তরিত জুম কৃষি, প্রথাগত ভূমি অধিকার, ১৯৬০–৬২ সালের কাপ্তাই বাঁধের বাস্তুচ্যুতি ও রাজনৈতিক বাস্তুবিদ্যা নিয়ে একটি মাঠপর্যায়ের সমাজতাত্ত্বিক গবেষণা।"}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                 <a
                   href="#abstract"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-6 py-3.5 text-sm font-semibold text-emerald-950 shadow-lg transition hover:bg-emerald-300"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-6 py-3.5 text-sm font-semibold text-emerald-950 shadow-lg transition hover:bg-emerald-300 sm:w-auto"
                 >
                   <span>
                     {isEnglish ? "Read Full Thesis" : "সম্পূর্ণ থিসিস পড়ুন"}
@@ -295,7 +295,7 @@ export default function Page() {
                 </a>
                 <Link
                   href="/research"
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-700 bg-emerald-900/70 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-700 bg-emerald-900/70 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-emerald-800 sm:w-auto"
                 >
                   <span>
                     {isEnglish
@@ -407,7 +407,7 @@ export default function Page() {
           </div>
 
           {/* Bottom Empirical Strip */}
-          <div className="mt-12 grid grid-cols-2 gap-4 border-t border-emerald-800/80 pt-8 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-3 border-t border-emerald-800/80 pt-7 sm:mt-12 sm:gap-4 sm:pt-8 lg:grid-cols-4">
             {[
               {
                 num: "৩–৫ বছর",
@@ -438,7 +438,7 @@ export default function Page() {
                 key={stat.labelEn}
                 className="rounded-xl border border-emerald-800/80 bg-emerald-900/50 px-4 py-3.5"
               >
-                <p className="font-display text-2xl font-semibold text-amber-300 sm:text-3xl">
+                <p className="font-display text-xl font-semibold text-amber-300 sm:text-2xl lg:text-3xl">
                   {isEnglish ? stat.enNum : stat.num}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-emerald-100">
@@ -495,12 +495,12 @@ export default function Page() {
               {/* Companion Archive Card */}
               <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs">
                 <p className="font-mono-folio text-[10px] font-semibold uppercase tracking-widest text-emerald-800">
-                  Companion Archive
+                  {isEnglish ? "Companion Archive" : "সহযোগী জ্ঞানভাণ্ডার"}
                 </p>
                 <p className="font-display mt-1 text-base font-semibold text-stone-900">
                   {isEnglish
-                    ? "17 Sourced Chapters"
-                    : "১৭টি তথ্যভিত্তিক অধ্যায়"}
+                    ? "18 Sourced Documents"
+                    : "১৮টি তথ্যভিত্তিক গবেষণা নথি"}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-stone-600">
                   {isEnglish
@@ -519,16 +519,38 @@ export default function Page() {
           </aside>
 
           {/* ── Right Flowing Monograph Stream ── */}
-          <main className="min-w-0 space-y-20">
+          <main className="min-w-0 space-y-14 sm:space-y-20">
+            {/* Mobile & Tablet Sticky Quick-Jump Section Bar */}
+            <div className="sticky top-16 z-30 -mx-4 border-y border-stone-200 bg-white/95 px-4 py-2.5 shadow-2xs backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
+              <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
+                {TOC_ITEMS.map((item) => {
+                  const active = activeSection === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                        active
+                          ? "border-emerald-900 bg-emerald-950 text-white"
+                          : "border-stone-200 bg-stone-50 text-stone-700 hover:border-emerald-600"
+                      }`}
+                    >
+                      {isEnglish ? item.en : item.bn}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* ══ 00 · ABSTRACT ══ */}
             <section id="abstract" className="scroll-mt-24">
-              <div className="rounded-2xl border border-stone-200 bg-white p-7 shadow-xs sm:p-11">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-stone-200 pb-5">
+              <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs sm:p-8 lg:p-11">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-stone-200 pb-4 sm:pb-5">
                   <div>
                     <p className="font-mono-folio text-xs font-semibold uppercase tracking-widest text-emerald-800">
                       00 · {isEnglish ? "Abstract" : "সারসংক্ষেপ"}
                     </p>
-                    <h2 className="font-display mt-1 text-3xl font-semibold text-stone-900 sm:text-4xl">
+                    <h2 className="font-display mt-1 text-2xl font-semibold text-stone-900 sm:text-3xl lg:text-4xl">
                       {isEnglish ? "Thesis Summary" : "থিসিস সংক্ষিপ্ত বিবরণ"}
                     </h2>
                   </div>
@@ -670,7 +692,7 @@ export default function Page() {
                 </p>
               </div>
 
-              <div className="grid gap-5 lg:grid-cols-3">
+              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {/* Khagrachhari */}
                 <article className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs transition hover:border-emerald-600">
                   <div>
@@ -1198,7 +1220,7 @@ export default function Page() {
               {/* Charts Row 1: Forest Trend & Soil Erosion */}
               <div className="grid gap-6 lg:grid-cols-2">
                 {/* Chart 1 */}
-                <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs">
+                <div className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono-folio text-[11px] font-semibold text-amber-800">
                       FIG. 4.1 · ILLUSTRATIVE
@@ -1242,7 +1264,7 @@ export default function Page() {
                 </div>
 
                 {/* Chart 2 */}
-                <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs">
+                <div className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono-folio text-[11px] font-semibold text-emerald-800">
                       FIG. 4.2 · PRIMARY FIELD DATA
@@ -1259,7 +1281,7 @@ export default function Page() {
                   </p>
                   <div className="mt-5 h-[250px]">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={soilErosion} barSize={44}>
+                      <BarChart data={soilErosion} maxBarSize={44}>
                         <CartesianGrid stroke="#e7e5e4" strokeDasharray="3 3" vertical={false} />
                         <XAxis dataKey="name" tick={{ fill: "#44403c", fontSize: 12 }} />
                         <YAxis unit=" t" tick={{ fill: "#57534e", fontSize: 12 }} />
@@ -1281,7 +1303,7 @@ export default function Page() {
               {/* Charts Row 2: Biodiversity & Cultivation Breakdown */}
               <div className="grid gap-6 lg:grid-cols-2">
                 {/* Chart 3 */}
-                <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs">
+                <div className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
                   <span className="font-mono-folio text-[11px] font-semibold text-emerald-800">
                     FIG. 4.3 · HOUSEHOLD SURVEY (n = 300)
                   </span>
@@ -1335,7 +1357,7 @@ export default function Page() {
                 </div>
 
                 {/* Chart 4 */}
-                <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs">
+                <div className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
                   <span className="font-mono-folio text-[11px] font-semibold text-emerald-800">
                     FIG. 4.4 · HOUSEHOLD SURVEY (n = 300)
                   </span>
@@ -1587,7 +1609,7 @@ export default function Page() {
                     href="/research/17-bibliography"
                     className="font-mono-folio text-xs font-semibold text-emerald-800 hover:text-emerald-950 hover:underline"
                   >
-                    Master Bibliography →
+                    {isEnglish ? "Master Bibliography →" : "পূর্ণাঙ্গ গ্রন্থপঞ্জি →"}
                   </Link>
                 </div>
 

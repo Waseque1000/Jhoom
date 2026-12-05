@@ -239,32 +239,34 @@ export default function DistrictProfile({ district: d }) {
                   </span>
                 )}
               </div>
-              <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+              <h1 className="font-display mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
                 {d.bn}
               </h1>
-              <p className="mt-4 text-lg leading-relaxed text-emerald-50/90">
+              <p className="mt-3 text-base leading-relaxed text-emerald-50/90 sm:mt-4 sm:text-lg">
                 {d.tagline}
               </p>
-              <div className="mt-7 flex flex-wrap gap-3 text-sm">
+              <div className="mt-6 flex flex-col gap-2.5 text-sm sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">
                 <Link
                   href={`/research/${d.researchSlug}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 font-semibold text-emerald-950 transition hover:bg-emerald-300"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 font-semibold text-emerald-950 transition hover:bg-emerald-300 sm:w-auto"
                 >
                   <span>সম্পূর্ণ গবেষণা অধ্যায় পড়ুন</span>
                   <span aria-hidden="true">→</span>
                 </Link>
-                <a
-                  href="#gallery"
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-700 bg-emerald-900/70 px-5 py-2.5 font-semibold text-white transition hover:bg-emerald-800"
-                >
-                  আলোকচিত্র গ্যালারি
-                </a>
-                <a
-                  href="#sources"
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-700/80 bg-transparent px-5 py-2.5 font-semibold text-emerald-100 transition hover:bg-emerald-900/60"
-                >
-                  তথ্যসূত্র
-                </a>
+                <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+                  <a
+                    href="#gallery"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-700 bg-emerald-900/70 px-4 py-2.5 font-semibold text-white transition hover:bg-emerald-800 sm:px-5"
+                  >
+                    আলোকচিত্র গ্যালারি
+                  </a>
+                  <a
+                    href="#sources"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-700/80 bg-transparent px-4 py-2.5 font-semibold text-emerald-100 transition hover:bg-emerald-900/60 sm:px-5"
+                  >
+                    তথ্যসূত্র
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -354,7 +356,7 @@ export default function DistrictProfile({ district: d }) {
                 {d.gallery.length}টি নির্বাচিত দৃশ্যপট
               </span>
             </div>
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {d.gallery.map((img, idx) => (
                 <Reveal key={img.title} delay={idx * 70}>
                   <figure className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs transition hover:border-emerald-600 hover:shadow-md">
@@ -431,11 +433,40 @@ export default function DistrictProfile({ district: d }) {
           </aside>
 
           <div className="min-w-0 space-y-8">
+            {/* Mobile & Tablet Horizontal Quick-Jump Bar */}
+            <div className="-mx-4 border-y border-stone-200 bg-white/95 px-4 py-2.5 sm:-mx-6 sm:px-6 lg:hidden">
+              <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
+                {d.sections.map((s) => (
+                  <a
+                    key={s.id}
+                    href={`#${s.id}`}
+                    className="shrink-0 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:border-emerald-600 hover:text-emerald-950"
+                  >
+                    {s.bn}
+                  </a>
+                ))}
+                {d.unions && (
+                  <a
+                    href="#unions"
+                    className="shrink-0 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:border-emerald-600 hover:text-emerald-950"
+                  >
+                    ইউনিয়ন সারণি
+                  </a>
+                )}
+                <a
+                  href="#sources"
+                  className="shrink-0 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:border-emerald-600 hover:text-emerald-950"
+                >
+                  তথ্যসূত্র
+                </a>
+              </div>
+            </div>
+
             {d.sections.map((s, idx) => (
               <article
                 key={s.id}
                 id={s.id}
-                className="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs sm:p-9"
+                className="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs sm:p-8 lg:p-9"
               >
                 <div className="flex items-center justify-between gap-2 border-b border-stone-200 pb-4">
                   <div>
@@ -477,7 +508,7 @@ export default function DistrictProfile({ district: d }) {
             )}
 
             <section id="sources" className="scroll-mt-24">
-              <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs sm:p-9">
+              <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs sm:p-8 lg:p-9">
                 <h2 className="font-display text-2xl font-semibold text-stone-900">
                   তথ্যসূত্র ও দলিলপত্র
                 </h2>

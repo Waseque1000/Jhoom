@@ -6,14 +6,63 @@ import Link from "next/link";
 const MAX_RESULTS = 40;
 
 const SUGGESTIONS = [
-  "Kaptai",
-  "Jhum fallow",
-  "Peace Accord",
-  "Chakma",
-  "Marma",
-  "Literacy",
-  "Saka Haphong",
+  { query: "কাপ্তাই", label: "কাপ্তাই বাঁধ (Kaptai)" },
+  { query: "জুম", label: "জুম পতিত চক্র (Jhum fallow)" },
+  { query: "শান্তিচুক্তি", label: "শান্তিচুক্তি (Peace Accord)" },
+  { query: "চাকমা", label: "চাকমা (Chakma)" },
+  { query: "মারমা", label: "মারমা (Marma)" },
+  { query: "সাজেক", label: "সাজেক (Sajek)" },
+  { query: "সাকা হাফং", label: "সাকা হাফং (Saka Haphong)" },
 ];
+
+// Maps common Bangla CHT terms to their English equivalents in research/*.md
+const BANGLA_ALIASES = {
+  "কাপ্তাই": ["kaptai", "hydroelectric"],
+  "বাঁধ": ["dam", "kaptai"],
+  "জুম": ["jhum", "swidden", "fallow"],
+  "পতিত": ["fallow"],
+  "শান্তিচুক্তি": ["peace accord", "accord", "pcjss"],
+  "শান্তি": ["peace accord", "shanti"],
+  "চাকমা": ["chakma"],
+  "মারমা": ["marma"],
+  "ত্রিপুরা": ["tripura", "kokborok"],
+  "ম্রো": ["mro", "mru"],
+  "তঞ্চঙ্গ্যা": ["tanchangya"],
+  "বম": ["bawm"],
+  "পাংখোয়া": ["pangkhua"],
+  "খুমি": ["khumi"],
+  "খিয়াং": ["khyang"],
+  "চাক": ["chak"],
+  "লুসাই": ["lushai"],
+  "রাঙামাটি": ["rangamati"],
+  "রাঙ্গামাটি": ["rangamati"],
+  "বান্দরবান": ["bandarban"],
+  "খাগড়াছড়ি": ["khagrachhari"],
+  "সাজেক": ["sajek"],
+  "বগালেক": ["boga lake", "bagakain"],
+  "নাফাখুম": ["nafakhum"],
+  "আলুটিলা": ["alutila"],
+  "স্বর্ণমন্দির": ["golden temple", "buddha dhatu"],
+  "সাকা": ["saka haphong"],
+  "হাফং": ["saka haphong"],
+  "কেওক্রাডং": ["keokradong"],
+  "ভূমি": ["land", "commission", "tenure"],
+  "সাক্ষরতা": ["literacy"],
+  "শিক্ষা": ["education", "literacy"],
+  "পর্যটন": ["tourism"],
+  "বিবিএস": ["bbs", "census"],
+  "জনশুমারি": ["census"],
+  "ধর্ম": ["religion", "buddhist", "christian"],
+  "বনভান্তে": ["bana bhante", "rajban"],
+  "রাজবন": ["rajban"],
+  "বোমাং": ["bohmong"],
+  "মং": ["mong"],
+};
+
+function expandTermGroup(term) {
+  const aliases = BANGLA_ALIASES[term] || [];
+  return Array.from(new Set([term, ...aliases]));
+}
 
 function normalise(s) {
   return s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
@@ -76,40 +125,57 @@ export default function ResearchSearch() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const terms = useMemo(
-    () =>
-      normalise(query)
-        .split(/\s+/)
-        .filter((t) => t.length > 1),
-    [query]
+  const termGroups = useMemo(() => {
+    const rawTerms = normalise(query)
+      .split(/\s+/)
+      .filter((t) => t.length > 1);
+    return rawTerms.map(expandTermGroup);
+  }, [query]);
+
+  const flatHighlightTerms = useMemo(
+    () => Array.from(new Set(termGroups.flat())),
+    [termGroups]
   );
 
   const results = useMemo(() => {
-    if (!index || !terms.length) return [];
+    if (!index || !termGroups.length) return [];
     const scored = [];
     for (const entry of index) {
-      const heading = normalise(entry.heading);
-      const body = normalise(entry.text);
+      const docTitle = normalise(entry.doc || "");
+      const heading = normalise(entry.heading || "");
+      const body = normalise(entry.text || "");
       let score = 0;
       let all = true;
-      for (const t of terms) {
-        const inHeading = heading.includes(t);
-        const hits = body.split(t).length - 1;
-        if (!inHeading && !hits) {
+      for (const group of termGroups) {
+        let groupMatched = false;
+        let groupScore = 0;
+        for (const variant of group) {
+          const inDoc = docTitle.includes(variant);
+          const inHeading = heading.includes(variant);
+          const hits = body.split(variant).length - 1;
+          if (inDoc || inHeading || hits > 0) {
+            groupMatched = true;
+            groupScore = Math.max(
+              groupScore,
+              (inDoc ? 6 : 0) + (inHeading ? 10 : 0) + Math.min(hits, 8)
+            );
+          }
+        }
+        if (!groupMatched) {
           all = false;
           break;
         }
-        score += (inHeading ? 10 : 0) + Math.min(hits, 8);
+        score += groupScore;
       }
       if (all) scored.push({ entry, score });
     }
     return scored.sort((a, b) => b.score - a.score).slice(0, MAX_RESULTS);
-  }, [index, terms]);
+  }, [index, termGroups]);
 
   return (
     <div>
       <label htmlFor="kb-search" className="sr-only">
-        Search the knowledge base
+        গবেষণা জ্ঞানভাণ্ডার অনুসন্ধান করুন
       </label>
       <div className="relative">
         <svg
@@ -136,18 +202,18 @@ export default function ResearchSearch() {
             load();
             setQuery(e.target.value);
           }}
-          placeholder="Search 17 chapters: Kaptai, Marma, jhum fallow, Peace Accord, literacy…"
-          className="w-full rounded-xl border border-stone-300 bg-stone-50 py-3.5 pl-11 pr-14 text-base text-stone-900 outline-none transition placeholder:text-stone-500 focus:border-emerald-700 focus:bg-white focus:ring-4 focus:ring-emerald-700/10"
+          placeholder="বাংলা বা ইংরেজিতে খুঁজুন: কাপ্তাই, চাকমা, জুম, শান্তিচুক্তি, Sajek, Marma…"
+          className="w-full rounded-xl border border-stone-300 bg-stone-50 py-3.5 pl-11 pr-16 text-base text-stone-900 outline-none transition placeholder:text-stone-500 focus:border-emerald-700 focus:bg-white focus:ring-4 focus:ring-emerald-700/10"
           autoComplete="off"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery("")}
-            aria-label="Clear search"
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md bg-stone-200 px-2 py-1 font-mono-folio text-xs font-semibold text-stone-700 hover:bg-stone-300 hover:text-stone-900"
+            aria-label="অনুসন্ধান মুছুন"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md bg-stone-200 px-2.5 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-300 hover:text-stone-900"
           >
-            CLEAR
+            মুছুন
           </button>
         )}
       </div>
@@ -155,20 +221,20 @@ export default function ResearchSearch() {
       {/* Quick topic chips when query is empty */}
       {!query && (
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 font-mono-folio text-[10px] font-semibold uppercase tracking-wider text-stone-500">
-            Try:
+          <span className="mr-1 text-xs font-semibold text-stone-500">
+            জনপ্রিয় বিষয়:
           </span>
-          {SUGGESTIONS.map((term) => (
+          {SUGGESTIONS.map((item) => (
             <button
-              key={term}
+              key={item.query}
               type="button"
               onClick={() => {
                 load();
-                setQuery(term);
+                setQuery(item.query);
               }}
-              className="rounded-lg border border-stone-200 bg-stone-100 px-2.5 py-1 font-mono-folio text-xs text-stone-700 transition hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-900"
+              className="rounded-lg border border-stone-200 bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700 transition hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-900"
             >
-              {term}
+              {item.label}
             </button>
           ))}
         </div>
@@ -176,21 +242,21 @@ export default function ResearchSearch() {
 
       {error && (
         <p className="mt-3 text-sm font-medium text-rose-700">
-          The search index could not be loaded.
+          অনুসন্ধান সূচক লোড করা যায়নি।
         </p>
       )}
 
-      {terms.length > 0 && index && (
+      {termGroups.length > 0 && index && (
         <div className="mt-5">
           <p
-            className="font-mono-folio mb-3 text-xs font-semibold uppercase tracking-wider text-stone-600"
+            className="mb-3 text-xs font-semibold text-stone-600"
             aria-live="polite"
           >
             {results.length === 0
-              ? "No matching sections found."
+              ? "কোনো প্রাসঙ্গিক অনুচ্ছেদ পাওয়া যায়নি।"
               : `${results.length}${
                   results.length === MAX_RESULTS ? "+" : ""
-                } matching section${results.length === 1 ? "" : "s"}`}
+                }টি প্রাসঙ্গিক অনুচ্ছেদ পাওয়া গেছে`}
           </p>
           <ul className="space-y-2.5">
             {results.map(({ entry }) => (
@@ -201,14 +267,14 @@ export default function ResearchSearch() {
                   }`}
                   className="block rounded-xl border border-stone-200 bg-stone-50 p-4 transition hover:border-emerald-600 hover:bg-white hover:shadow-xs"
                 >
-                  <p className="font-mono-folio text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
+                  <p className="text-xs font-semibold text-emerald-800">
                     {entry.doc}
                   </p>
                   <p className="font-display mt-1 text-lg font-semibold text-stone-900">
-                    <Highlight text={entry.heading} terms={terms} />
+                    <Highlight text={entry.heading} terms={flatHighlightTerms} />
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-stone-700">
-                    <Highlight text={snippet(entry.text, terms)} terms={terms} />
+                    <Highlight text={snippet(entry.text, flatHighlightTerms)} terms={flatHighlightTerms} />
                   </p>
                 </Link>
               </li>

@@ -142,9 +142,9 @@ export default function ChtDataObservatory({ isEnglish = false }) {
     setCheckedItems((prev) => ({ ...prev, [idx]: !prev[idx] }));
 
   return (
-    <div className="space-y-20">
+    <div className="space-y-14 sm:space-y-20">
       {/* ══ SECTION A · GEOGRAPHIC MAP, 26 UPAZILAS & DATA AUDIT ══ */}
-      <section id="geography-map" className="scroll-mt-24 space-y-8">
+      <section id="geography-map" className="scroll-mt-24 space-y-6 sm:space-y-8">
         <Reveal>
           <div className="border-b border-stone-200 pb-4">
             <p className="font-mono-folio text-xs font-semibold uppercase tracking-widest text-emerald-800">
@@ -152,7 +152,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                 ? "REGIONAL DATABASE (1900–2026) · VERIFIED 5 DEC 2026"
                 : "পার্বত্য চট্টগ্রাম গবেষণা ভাণ্ডার (১৯০০–২০২৬) · তথ্য হালনাগাদ: ৫ ডিসেম্বর ২০২৬"}
             </p>
-            <h2 className="font-display mt-1 text-3xl font-semibold text-stone-900 sm:text-4xl">
+            <h2 className="font-display mt-1 text-2xl font-semibold text-stone-900 sm:text-3xl lg:text-4xl">
               {isEnglish
                 ? "Geographic Orientation, 26 Upazilas & Data Audit"
                 : "ভৌগোলিক অবস্থান, ২৬টি উপজেলা ও তথ্য-নিরীক্ষা"}
@@ -168,15 +168,15 @@ export default function ChtDataObservatory({ isEnglish = false }) {
         {/* Landscape Banner Photo */}
         <Reveal>
           <figure className="group relative overflow-hidden rounded-2xl border border-stone-200 bg-emerald-950 shadow-sm">
-            <div className="relative h-60 w-full sm:h-80">
+            <div className="relative min-h-[260px] w-full sm:h-80">
               <Image
                 src="/cht-misty-hills.jpg"
                 alt="পার্বত্য চট্টগ্রামের কুয়াশাচ্ছন্ন পাহাড়শ্রেণি ও উপত্যকা"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/35 to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div className="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/45 to-transparent" />
+              <div className="relative z-10 flex min-h-[260px] flex-col justify-end gap-3 p-4 sm:absolute sm:bottom-5 sm:left-5 sm:right-5 sm:min-h-0 sm:flex-row sm:items-end sm:justify-between sm:p-0">
                 <div>
                   <span className="inline-block rounded bg-emerald-400 px-2.5 py-0.5 font-mono-folio text-[10px] font-bold uppercase tracking-wider text-emerald-950">
                     ১৩,২৯৫ বর্গকিমি · ২৬টি উপজেলা · ১১টি স্বীকৃত ক্ষুদ্র নৃগোষ্ঠী
@@ -292,7 +292,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Fig 1: District Bar Chart */}
           <Reveal delay={40}>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs">
+            <div className="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono-folio text-[11px] font-semibold text-emerald-800">
@@ -335,10 +335,10 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                 </p>
               </div>
 
-              <div className="mt-5 h-[265px]">
+              <div className="mt-5 h-[230px] sm:h-[265px]">
                 <ResponsiveContainer width="100%" height="100%">
                   {districtChartMode === "total" ? (
-                    <BarChart data={DISTRICT_POPULATION_2022} barSize={50}>
+                    <BarChart data={DISTRICT_POPULATION_2022} maxBarSize={50}>
                       <CartesianGrid stroke="#e7e5e4" strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey={isEnglish ? "district" : "bn"} tick={{ fill: "#44403c", fontSize: 12 }} />
                       <YAxis tickFormatter={(v) => `${Math.round(v / 1000)}k`} tick={{ fill: "#57534e", fontSize: 12 }} />
@@ -350,7 +350,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                       </Bar>
                     </BarChart>
                   ) : (
-                    <BarChart data={DISTRICT_POPULATION_2022} barSize={28}>
+                    <BarChart data={DISTRICT_POPULATION_2022} maxBarSize={28}>
                       <CartesianGrid stroke="#e7e5e4" strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey={isEnglish ? "district" : "bn"} tick={{ fill: "#44403c", fontSize: 12 }} />
                       <YAxis unit="%" domain={[0, 70]} tick={{ fill: "#57534e", fontSize: 12 }} />
@@ -367,7 +367,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
 
           {/* Fig 2: Historical Population Growth 1901–2022 */}
           <Reveal delay={100}>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs">
+            <div className="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
               <div>
                 <span className="font-mono-folio text-[11px] font-semibold text-emerald-800">
                   চিত্র ২ · ঐতিহাসিক রেখাচিত্র (১৯০১–২০২২)
@@ -415,7 +415,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Fig 3: Indigenous Community Pie Chart */}
           <Reveal delay={40}>
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs">
+            <div className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
               <span className="font-mono-folio text-[11px] font-semibold text-emerald-800">
                 চিত্র ৩ · পাই চার্ট (বিবিএস থিম্যাটিক রিপোর্ট ২০২২)
               </span>
@@ -474,7 +474,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
 
           {/* Fig 4: Religious Composition Pie Chart + Exact Breakdown */}
           <Reveal delay={100}>
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs">
+            <div className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
               <span className="font-mono-folio text-[11px] font-semibold text-emerald-800">
                 চিত্র ৪ · পাই চার্ট (বিবিএস ২০২২ — আঞ্চলিক মোট)
               </span>
@@ -546,9 +546,9 @@ export default function ChtDataObservatory({ isEnglish = false }) {
             <p className="mt-1 text-xs text-stone-600">
               রাঙামাটি (২,৭৬,০৪৮) ও খাগড়াছড়িতে (১,৭৫,১৬৫) চাকমা সর্বাধিক; বান্দরবানে মারমা প্রধান (৮৪,১৭০) এবং খাগড়াছড়িতে দেশের বৃহত্তম ত্রিপুরা জনবসতি (৯৮,৫০০)।
             </p>
-            <div className="mt-5 h-[260px]">
+            <div className="mt-5 h-[235px] sm:h-[260px]">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={MAJOR_COMMUNITIES_BY_DISTRICT} barSize={28}>
+                <BarChart data={MAJOR_COMMUNITIES_BY_DISTRICT} maxBarSize={28}>
                   <CartesianGrid stroke="#e7e5e4" strokeDasharray="3 3" vertical={false} />
                   <XAxis dataKey={isEnglish ? "community" : "bn"} tick={{ fill: "#1c1917", fontSize: 13, fontWeight: 600 }} />
                   <YAxis tickFormatter={(v) => `${Math.round(v / 1000)}k`} tick={{ fill: "#57534e", fontSize: 12 }} />
@@ -582,10 +582,11 @@ export default function ChtDataObservatory({ isEnglish = false }) {
           </div>
         </Reveal>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        {/* Row 1: Balanced 2-Column Literacy Chart + Scorecard */}
+        <div className="grid gap-6 lg:grid-cols-2 lg:items-stretch">
           {/* Fig 6: Literacy Grouped Bar Chart */}
           <Reveal delay={40}>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs">
+            <div className="flex h-full min-w-0 flex-col rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono-folio text-[11px] font-semibold text-emerald-800">
@@ -619,12 +620,17 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                 <h3 className="font-display mt-2 text-xl font-semibold text-stone-900">
                   জেলাভিত্তিক সাক্ষরতার হার (২০২২)
                 </h3>
+                <p className="mt-1 text-xs text-stone-600">
+                  {literacyChartMode === "sex"
+                    ? "তিন জেলাতেই পুরুষের তুলনায় নারীর সাক্ষরতা ১০–১৩ শতাংশ কম।"
+                    : "তিন জেলাতেই শহরাঞ্চলে সাক্ষরতা ৭৫%+ হলেও বান্দরবানের গ্রামীণ হার মাত্র ৫৪.৯৯%।"}
+                </p>
               </div>
 
-              <div className="mt-5 h-[260px]">
+              <div className="mt-5 h-[255px] flex-1 sm:min-h-[260px]">
                 <ResponsiveContainer width="100%" height="100%">
                   {literacyChartMode === "sex" ? (
-                    <BarChart data={DISTRICT_POPULATION_2022} barSize={24}>
+                    <BarChart data={DISTRICT_POPULATION_2022} maxBarSize={24}>
                       <CartesianGrid stroke="#e7e5e4" strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey="bn" tick={{ fill: "#44403c", fontSize: 12 }} />
                       <YAxis unit="%" domain={[0, 90]} tick={{ fill: "#57534e", fontSize: 12 }} />
@@ -635,7 +641,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                       <Bar dataKey="literacyFemale" name="নারী (%)" fill="#d97706" radius={[5, 5, 0, 0]} isAnimationActive />
                     </BarChart>
                   ) : (
-                    <BarChart data={DISTRICT_POPULATION_2022} barSize={28}>
+                    <BarChart data={DISTRICT_POPULATION_2022} maxBarSize={28}>
                       <CartesianGrid stroke="#e7e5e4" strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey="bn" tick={{ fill: "#44403c", fontSize: 12 }} />
                       <YAxis unit="%" domain={[0, 90]} tick={{ fill: "#57534e", fontSize: 12 }} />
@@ -647,73 +653,175 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                   )}
                 </ResponsiveContainer>
               </div>
+
+              {/* Key Insights Strip */}
+              <div className="mt-4 grid grid-cols-3 gap-2 border-t border-stone-100 pt-3.5 text-center">
+                <div className="rounded-lg bg-stone-50 px-2 py-2">
+                  <p className="text-[10px] font-medium text-stone-500">সর্বোচ্চ মোট</p>
+                  <p className="font-mono-folio text-xs font-bold text-emerald-900">৭১.৮০%</p>
+                  <p className="text-[10px] text-stone-600">খাগড়াছড়ি</p>
+                </div>
+                <div className="rounded-lg bg-amber-50/80 px-2 py-2">
+                  <p className="text-[10px] font-medium text-amber-900">সর্বনিম্ন গ্রামীণ</p>
+                  <p className="font-mono-folio text-xs font-bold text-amber-950">৫৪.৯৯%</p>
+                  <p className="text-[10px] text-amber-800">বান্দরবান</p>
+                </div>
+                <div className="rounded-lg bg-emerald-50/70 px-2 py-2">
+                  <p className="text-[10px] font-medium text-emerald-800">আঞ্চলিক গড়</p>
+                  <p className="font-mono-folio text-xs font-bold text-emerald-950">৬৯.৬০%</p>
+                  <p className="text-[10px] text-emerald-800">তিন জেলা</p>
+                </div>
+              </div>
             </div>
           </Reveal>
 
-          {/* Table 4: Exact Literacy Matrix + Household Services Bars */}
+          {/* Table 4: Literacy Visual Scorecard (Zero-Scrollbar Design) */}
           <Reveal delay={100}>
-            <div className="flex h-full flex-col justify-between space-y-5">
-              {/* Literacy Table */}
-              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs">
-                <div className="border-b border-stone-200 bg-stone-50 px-5 py-3">
-                  <p className="font-mono-folio text-[11px] font-semibold uppercase tracking-widest text-emerald-800">
-                    সারণি ৪ · সাক্ষরতার হার (৭+ বছর, বিবিএস ২০২২)
-                  </p>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-xs sm:text-sm">
-                    <thead>
-                      <tr className="border-b border-stone-200 bg-stone-50 text-stone-700">
-                        <th className="px-4 py-2.5">জেলা</th>
-                        <th className="px-3 py-2.5 text-right">মোট</th>
-                        <th className="px-3 py-2.5 text-right">পুরুষ</th>
-                        <th className="px-3 py-2.5 text-right">নারী</th>
-                        <th className="px-3 py-2.5 text-right">গ্রাম</th>
-                        <th className="px-3 py-2.5 text-right">শহর</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-800">
-                      {DISTRICT_POPULATION_2022.map((d) => (
-                        <tr key={d.district} className="hover:bg-stone-50">
-                          <td className="px-4 py-2.5 font-semibold text-stone-900">{d.bn}</td>
-                          <td className="px-3 py-2.5 text-right font-mono-folio font-semibold text-emerald-800">{d.literacyAll.toFixed(2)}%</td>
-                          <td className="px-3 py-2.5 text-right font-mono-folio">{d.literacyMale.toFixed(2)}%</td>
-                          <td className="px-3 py-2.5 text-right font-mono-folio">{d.literacyFemale.toFixed(2)}%</td>
-                          <td className="px-3 py-2.5 text-right font-mono-folio">{d.literacyRural.toFixed(2)}%</td>
-                          <td className="px-3 py-2.5 text-right font-mono-folio">{d.literacyUrban.toFixed(2)}%</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 bg-stone-50 px-5 py-3">
+                <p className="font-mono-folio text-[11px] font-semibold uppercase tracking-widest text-emerald-800">
+                  সারণি ৪ · সাক্ষরতার হার (৭+ বছর, বিবিএস ২০২২)
+                </p>
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono-folio text-[10px] font-semibold text-emerald-900">
+                  গড় ৬৯.৬০%
+                </span>
               </div>
 
-              {/* Household Services Visual Bars */}
-              <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs">
-                <p className="font-mono-folio text-[11px] font-semibold uppercase tracking-widest text-emerald-800">
-                  সারণি ৫ · পার্বত্য চট্টগ্রামে খানা ও যোগাযোগ সূচক (২০২২)
-                </p>
-                <ul className="mt-4 space-y-3">
-                  {HOUSEHOLD_SERVICES_2022.map((h) => (
-                    <li key={h.labelEn}>
-                      <div className="flex items-baseline justify-between gap-2 text-xs">
-                        <span className="font-semibold text-stone-900">{h.labelBn}</span>
-                        <span className="font-mono-folio font-bold text-emerald-800">{h.pct.toFixed(2)}%</span>
+              <div className="flex flex-1 flex-col justify-between divide-y divide-stone-100 p-4 sm:p-5">
+                {DISTRICT_POPULATION_2022.map((d) => {
+                  const lowRural = d.literacyRural < 60;
+                  return (
+                    <div
+                      key={d.district}
+                      className="py-3.5 first:pt-0 last:pb-0"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="h-2.5 w-2.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: d.color }}
+                          />
+                          <span className="font-display text-base font-semibold text-stone-900">
+                            {d.bn}
+                          </span>
+                        </div>
+                        <span className="rounded-full bg-emerald-950 px-2.5 py-0.5 font-mono-folio text-xs font-semibold tabular-nums text-amber-300">
+                          মোট {d.literacyAll.toFixed(2)}%
+                        </span>
                       </div>
-                      <div className="mt-1 h-2 overflow-hidden rounded-full bg-stone-100">
+
+                      {/* Overall Literacy Bar */}
+                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-100">
                         <div
-                          className="h-full rounded-full bg-emerald-700 transition-all duration-700"
-                          style={{ width: `${h.pct}%` }}
+                          className="h-full rounded-full transition-all duration-700"
+                          style={{
+                            width: `${d.literacyAll}%`,
+                            backgroundColor: d.color,
+                          }}
                         />
                       </div>
-                      <p className="mt-0.5 text-[11px] text-stone-600">{h.noteBn}</p>
-                    </li>
-                  ))}
-                </ul>
+
+                      {/* 4-Metric Compact Grid (Never Overflows) */}
+                      <dl className="mt-2.5 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                        <div className="rounded-lg border border-stone-200/80 bg-stone-50 px-2.5 py-1.5">
+                          <dt className="text-[10px] font-medium text-stone-500">পুরুষ</dt>
+                          <dd className="font-mono-folio text-xs font-semibold tabular-nums text-stone-900">
+                            {d.literacyMale.toFixed(2)}%
+                          </dd>
+                        </div>
+                        <div className="rounded-lg border border-stone-200/80 bg-stone-50 px-2.5 py-1.5">
+                          <dt className="text-[10px] font-medium text-stone-500">নারী</dt>
+                          <dd className="font-mono-folio text-xs font-semibold tabular-nums text-stone-900">
+                            {d.literacyFemale.toFixed(2)}%
+                          </dd>
+                        </div>
+                        <div
+                          className={`rounded-lg border px-2.5 py-1.5 ${
+                            lowRural
+                              ? "border-amber-200 bg-amber-50/80"
+                              : "border-stone-200/80 bg-stone-50"
+                          }`}
+                        >
+                          <dt
+                            className={`text-[10px] font-medium ${
+                              lowRural ? "text-amber-900" : "text-stone-500"
+                            }`}
+                          >
+                            গ্রাম
+                          </dt>
+                          <dd
+                            className={`font-mono-folio text-xs font-semibold tabular-nums ${
+                              lowRural ? "text-amber-950" : "text-stone-900"
+                            }`}
+                          >
+                            {d.literacyRural.toFixed(2)}%
+                          </dd>
+                        </div>
+                        <div className="rounded-lg border border-emerald-200/70 bg-emerald-50/60 px-2.5 py-1.5">
+                          <dt className="text-[10px] font-medium text-emerald-800">শহর</dt>
+                          <dd className="font-mono-folio text-xs font-semibold tabular-nums text-emerald-950">
+                            {d.literacyUrban.toFixed(2)}%
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </Reveal>
         </div>
+
+        {/* Row 2: Full-Width Household Services & Connectivity Grid (Table 5) */}
+        <Reveal>
+          <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 bg-stone-50 px-5 py-3.5 sm:px-6">
+              <div>
+                <p className="font-mono-folio text-[11px] font-semibold uppercase tracking-widest text-emerald-800">
+                  সারণি ৫ · পার্বত্য চট্টগ্রামে খানা, জ্বালানি ও যোগাযোগ সূচক (বিবিএস ২০২২)
+                </p>
+                <h3 className="font-display mt-0.5 text-lg font-semibold text-stone-900 sm:text-xl">
+                  বসতঘর, পানীয় জল, স্যানিটেশন, বিদ্যুৎ ও ডিজিটাল সংযোগ
+                </h3>
+              </div>
+              <span className="font-mono-folio text-[11px] text-stone-500">
+                ৭টি মৌলিক অবকাঠামো সূচক
+              </span>
+            </div>
+
+            <div className="grid gap-3.5 p-4 sm:grid-cols-2 sm:p-6">
+              {HOUSEHOLD_SERVICES_2022.map((h) => (
+                <div
+                  key={h.labelEn}
+                  className="rounded-xl border border-stone-200/80 bg-stone-50/70 p-3.5 transition hover:border-emerald-300 hover:bg-white"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className="inline-block rounded bg-emerald-100 px-1.5 py-0.5 font-mono-folio text-[10px] font-semibold text-emerald-900">
+                        {h.groupBn}
+                      </span>
+                      <p className="mt-1 text-sm font-semibold text-stone-900">
+                        {h.labelBn}
+                      </p>
+                    </div>
+                    <span className="font-mono-folio text-base font-bold tabular-nums text-emerald-800">
+                      {h.pct.toFixed(2)}%
+                    </span>
+                  </div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-stone-200/80">
+                    <div
+                      className="h-full rounded-full bg-emerald-700 transition-all duration-700"
+                      style={{ width: `${h.pct}%` }}
+                    />
+                  </div>
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-stone-600">
+                    {h.noteBn}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* ══ SECTION D · 2026 DAE JHUM CONTRACTION & 1998–2018 LANDSAT LAND COVER ══ */}
@@ -732,7 +840,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Fig 7: Jhum Area Change 2020-21 to 2025-26 */}
           <Reveal delay={40}>
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs">
+            <div className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
               <span className="font-mono-folio text-[11px] font-semibold text-emerald-800">
                 চিত্র ৭ · জুম আবাদ এলাকা হ্রাস (২০২০–২১ বনাম ২০২৫–২৬)
               </span>
@@ -744,7 +852,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
               </p>
               <div className="mt-5 h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={JHUM_AREA_TREND} barSize={36}>
+                  <BarChart data={JHUM_AREA_TREND} maxBarSize={36}>
                     <CartesianGrid stroke="#e7e5e4" strokeDasharray="3 3" vertical={false} />
                     <XAxis dataKey="districtBn" tick={{ fill: "#44403c", fontSize: 13, fontWeight: 600 }} />
                     <YAxis tick={{ fill: "#57534e", fontSize: 12 }} />
@@ -760,7 +868,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
 
           {/* Fig 8: Landsat Land-Cover Stacked Bar Chart (1998–2018) */}
           <Reveal delay={100}>
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs">
+            <div className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
               <span className="font-mono-folio text-[11px] font-semibold text-emerald-800">
                 চিত্র ৮ · স্ট্যাকড বার চার্ট (চাকমা প্রমুখ ২০২৩, ল্যান্ডস্যাট)
               </span>
@@ -772,7 +880,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
               </p>
               <div className="mt-5 h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={LAND_COVER_SERIES} barSize={56}>
+                  <BarChart data={LAND_COVER_SERIES} maxBarSize={56}>
                     <CartesianGrid stroke="#e7e5e4" strokeDasharray="3 3" vertical={false} />
                     <XAxis dataKey="year" tick={{ fill: "#44403c", fontSize: 13, fontWeight: 600 }} />
                     <YAxis tick={{ fill: "#57534e", fontSize: 12 }} />
@@ -797,7 +905,18 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                 সারণি A4 · ২০২৬ সালের কৃষি ও খাদ্যনিরাপত্তা পরিসংখ্যান (ডিএই / টিবিএস ও প্রথম আলো)
               </p>
             </div>
-            <div className="overflow-x-auto">
+            {/* Mobile Cards (Zero-Scrollbar) */}
+            <div className="divide-y divide-stone-200 md:hidden">
+              {AGRICULTURE_2026_STATS.map((row) => (
+                <div key={row.indicatorEn} className="space-y-1.5 p-4">
+                  <p className="text-sm font-semibold text-stone-900">{row.indicatorBn}</p>
+                  <p className="font-mono-folio text-xs font-semibold text-emerald-900">{row.valueBn}</p>
+                  <p className="text-[11px] leading-relaxed text-stone-600">{row.sourceBn}</p>
+                </div>
+              ))}
+            </div>
+            {/* Desktop Table */}
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-stone-200 bg-stone-100 text-xs font-semibold uppercase tracking-wider text-stone-700">
@@ -830,7 +949,20 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                 সারণি ৬ · পরিবেশগত ঝুঁকি ও গবেষণার অগ্রাধিকার
               </p>
             </div>
-            <div className="overflow-x-auto">
+            {/* Mobile Cards */}
+            <div className="divide-y divide-stone-200 md:hidden">
+              {ENVIRONMENTAL_RISKS.map((r) => (
+                <div key={r.riskEn} className="space-y-1.5 p-4">
+                  <p className="text-sm font-semibold text-stone-900">{r.riskBn}</p>
+                  <p className="text-xs leading-relaxed text-stone-700">{r.impactBn}</p>
+                  <p className="rounded-lg bg-stone-50 px-2.5 py-1.5 text-[11px] text-stone-600">
+                    <strong className="text-emerald-900">অগ্রাধিকার:</strong> {r.priorityBn}
+                  </p>
+                </div>
+              ))}
+            </div>
+            {/* Desktop Table */}
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-stone-200 bg-stone-100 text-xs font-semibold uppercase tracking-wider text-stone-700">
@@ -875,7 +1007,43 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                 সারণি ১ · তিন জেলার জনশুমারি সূচক (২০২২)
               </p>
             </div>
-            <div className="overflow-x-auto">
+            {/* Mobile Cards */}
+            <div className="divide-y divide-stone-200 md:hidden">
+              {DISTRICT_POPULATION_2022.map((row) => (
+                <div key={row.district} className="p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <Link href={row.href} className="font-display text-lg font-semibold text-emerald-950 underline decoration-emerald-300">
+                      {row.bn} →
+                    </Link>
+                    <span className="font-mono-folio text-xs font-semibold text-stone-600">{row.areaBn}</span>
+                  </div>
+                  <dl className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
+                    <div className="rounded-lg bg-stone-50 px-2.5 py-1.5">
+                      <dt className="text-[10px] text-stone-500">জনসংখ্যা ২০২২</dt>
+                      <dd className="font-mono-folio font-semibold text-stone-900">{fmt.format(row.population)}</dd>
+                    </div>
+                    <div className="rounded-lg bg-stone-50 px-2.5 py-1.5">
+                      <dt className="text-[10px] text-stone-500">খানা / ঘনত্ব</dt>
+                      <dd className="font-mono-folio font-semibold text-stone-900">{fmt.format(row.households)} · {row.density}/কিমি²</dd>
+                    </div>
+                    <div className="rounded-lg bg-emerald-50/70 px-2.5 py-1.5">
+                      <dt className="text-[10px] text-emerald-800">ক্ষুদ্র নৃগোষ্ঠী</dt>
+                      <dd className="font-mono-folio font-semibold text-emerald-950">{row.indigenousPct.toFixed(2)}%</dd>
+                    </div>
+                    <div className="rounded-lg bg-stone-50 px-2.5 py-1.5">
+                      <dt className="text-[10px] text-stone-500">বাঙালি</dt>
+                      <dd className="font-mono-folio font-semibold text-stone-900">{row.bengaliPct.toFixed(2)}%</dd>
+                    </div>
+                  </dl>
+                </div>
+              ))}
+              <div className="bg-emerald-50/70 p-4 text-xs text-emerald-950">
+                <p className="font-semibold">তিন জেলা মোট: ১৮,৪২,৮১১ জন · ১৩,২৯৫ কিমি²</p>
+                <p className="mt-0.5 font-mono-folio">ক্ষুদ্র নৃগোষ্ঠী ৪৯.৯৪% · বাঙালি ৫০.০৬% · খানা ৪,২৯,০৭৩*</p>
+              </div>
+            </div>
+            {/* Desktop Table */}
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-stone-200 bg-stone-100 text-xs font-semibold text-stone-700">
@@ -932,7 +1100,31 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                 সারণি ২ (পরিশিষ্ট A1) · ১১টি স্বীকৃত ক্ষুদ্র নৃগোষ্ঠীর জেলাভিত্তিক জনসংখ্যা (২০২২)
               </p>
             </div>
-            <div className="overflow-x-auto">
+            {/* Mobile Compact Directory */}
+            <div className="divide-y divide-stone-200 md:hidden">
+              {ELEVEN_COMMUNITIES.map((c) => (
+                <div key={c.id} className="p-3.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <p className="font-semibold text-stone-900">
+                      {c.bn} <span className="text-xs font-normal text-stone-500">({c.name})</span>
+                    </p>
+                    <span className="font-mono-folio text-xs font-bold text-emerald-900 tabular-nums">
+                      {fmt.format(c.total)}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 grid grid-cols-3 gap-1.5 text-[11px] text-stone-600">
+                    <span>রাঙামাটি: <strong className="font-mono-folio text-stone-800">{fmt.format(c.rangamati)}</strong></span>
+                    <span>বান্দরবান: <strong className="font-mono-folio text-stone-800">{fmt.format(c.bandarban)}</strong></span>
+                    <span>খাগড়াছড়ি: <strong className="font-mono-folio text-stone-800">{fmt.format(c.khagrachhari)}</strong></span>
+                  </div>
+                </div>
+              ))}
+              <div className="bg-emerald-50/70 p-3.5 text-xs font-semibold text-emerald-950">
+                ১১টি গোষ্ঠীর যোগফল: ৯,১৬,৯৬৪ (মোট ক্ষুদ্র নৃগোষ্ঠী ৯,২০,২৪৮)
+              </div>
+            </div>
+            {/* Desktop Table */}
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-stone-200 bg-stone-100 text-xs font-semibold text-stone-700">
@@ -983,7 +1175,21 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                 সারণি ৩ · তিন পার্বত্য জেলার পূর্ণাঙ্গ তুলনামূলক বিশ্লেষণ
               </p>
             </div>
-            <div className="overflow-x-auto">
+            {/* Mobile Comparison Cards */}
+            <div className="divide-y divide-stone-200 md:hidden">
+              {DISTRICT_POPULATION_2022.map((d) => (
+                <div key={d.district} className="space-y-1.5 p-4 text-xs">
+                  <p className="font-display text-base font-semibold text-emerald-950">{d.bn} · {d.circleBn}</p>
+                  <p><strong className="text-stone-700">জনসংখ্যা ও আয়তন:</strong> {fmt.format(d.population)} ({d.areaBn}, ঘনত্ব {d.density}/কিমি²)</p>
+                  <p><strong className="text-stone-700">সাক্ষরতা:</strong> {d.literacyAll}% · <strong className="text-stone-700">প্রধান গোষ্ঠী:</strong> {d.largestIndigenousBn}</p>
+                  <p><strong className="text-stone-700">ভূগোল:</strong> {d.geographyBn}</p>
+                  <p><strong className="text-stone-700">জীবিকা:</strong> {d.livelihoodBn}</p>
+                  <p><strong className="text-stone-700">প্রধান ইস্যু:</strong> {d.conflictIssueBn}</p>
+                </div>
+              ))}
+            </div>
+            {/* Desktop Table */}
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-stone-200 bg-stone-100 text-xs font-semibold text-stone-700">
@@ -1026,7 +1232,7 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                 সারণি A2 · ১৯০১–২০২২ সালের ঐতিহাসিক জনসংখ্যা ধারা (BIISS ২০২৫ ও বিবিএস ২০২২)
               </p>
             </div>
-            <div className="grid grid-cols-2 divide-y divide-stone-200 sm:grid-cols-4 lg:grid-cols-7">
+            <div className="grid grid-cols-2 divide-y divide-stone-200 sm:grid-cols-4 xl:grid-cols-7 xl:divide-y-0">
               {HISTORICAL_POPULATION_SERIES.map((h) => (
                 <div key={h.yearEn} className="border-r border-stone-200 p-3.5 last:border-r-0">
                   <p className="font-mono-folio text-xs font-bold text-emerald-800">{h.year}</p>
@@ -1057,13 +1263,13 @@ export default function ChtDataObservatory({ isEnglish = false }) {
           </div>
         </Reveal>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {FAMILY_FILTERS.map((f) => (
             <button
               key={f.id}
               type="button"
               onClick={() => setFamilyFilter(f.id)}
-              className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
                 familyFilter === f.id
                   ? "border-emerald-900 bg-emerald-900 text-white shadow-2xs"
                   : "border-stone-200 bg-white text-stone-700 hover:border-emerald-600 hover:text-emerald-900"
@@ -1227,13 +1433,13 @@ export default function ChtDataObservatory({ isEnglish = false }) {
           </Reveal>
 
           {/* District Filter Pills */}
-          <div className="flex flex-wrap gap-2">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {TOURISM_FILTERS.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 onClick={() => setTourismFilter(f.id)}
-                className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+                className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
                   tourismFilter === f.id
                     ? "border-emerald-950 bg-emerald-950 text-white shadow-2xs"
                     : "border-stone-200 bg-white text-stone-700 hover:border-emerald-600 hover:text-emerald-900"
@@ -1313,7 +1519,20 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                   সারণি ৭ · ঐতিহ্যবাহী সাপ্তাহিক হাট-বাজার, মেলা ও হস্তশিল্প (বাংলাপিডিয়া ও বিবিএস)
                 </p>
               </div>
-              <div className="overflow-x-auto">
+              {/* Mobile Cards */}
+              <div className="divide-y divide-stone-200 md:hidden">
+                {NOTED_MARKETS_CRAFTS.map((m) => (
+                  <div key={m.districtBn} className="space-y-1.5 p-4 text-xs leading-relaxed">
+                    <p className="font-display text-base font-semibold text-emerald-900">
+                      {m.districtBn} <span className="font-sans text-xs font-normal text-stone-600">({m.upazilaBn})</span>
+                    </p>
+                    <p><strong className="text-stone-900">হাট-বাজার ও মেলা:</strong> {m.marketsBn}</p>
+                    <p><strong className="text-stone-900">হস্তশিল্প:</strong> {m.craftBn}</p>
+                  </div>
+                ))}
+              </div>
+              {/* Desktop Table */}
+              <div className="hidden overflow-x-auto md:block">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-stone-200 bg-stone-100 text-xs font-semibold text-stone-700">
@@ -1401,7 +1620,18 @@ export default function ChtDataObservatory({ isEnglish = false }) {
               </div>
             </div>
 
-            <div className="mt-6 overflow-x-auto rounded-xl border border-emerald-800 bg-emerald-900/40">
+            {/* Mobile Cards */}
+            <div className="mt-5 space-y-2.5 md:hidden">
+              {ACCORD_ASSESSMENTS.map((a) => (
+                <div key={a.sourceEn} className="rounded-xl border border-emerald-800 bg-emerald-900/50 p-3.5 text-xs">
+                  <p className="font-semibold text-white">{a.sourceBn}</p>
+                  <p className="mt-1 font-medium text-amber-200">{a.claimBn}</p>
+                  <p className="mt-1 leading-relaxed text-emerald-100/90">{a.meaningBn}</p>
+                </div>
+              ))}
+            </div>
+            {/* Desktop Table */}
+            <div className="mt-6 hidden overflow-x-auto rounded-xl border border-emerald-800 bg-emerald-900/40 md:block">
               <table className="w-full border-collapse text-left text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-emerald-800 text-amber-300">
@@ -1448,13 +1678,13 @@ export default function ChtDataObservatory({ isEnglish = false }) {
         </Reveal>
 
         {/* Category Filter Pills */}
-        <div className="flex flex-wrap gap-2">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {PERSON_FILTERS.map((f) => (
             <button
               key={f.id}
               type="button"
               onClick={() => setPersonFilter(f.id)}
-              className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
                 personFilter === f.id
                   ? "border-emerald-900 bg-emerald-900 text-white shadow-2xs"
                   : "border-stone-200 bg-white text-stone-700 hover:border-emerald-600 hover:text-emerald-900"
@@ -1471,14 +1701,27 @@ export default function ChtDataObservatory({ isEnglish = false }) {
             const tone = PERSON_TONES[p.category] || PERSON_TONES.customary;
             return (
               <Reveal key={p.id} delay={(idx % 3) * 45}>
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs transition duration-300 hover:-translate-y-0.5 hover:border-emerald-600 hover:shadow-md">
+                <article className="group flex h-full flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs transition duration-300 hover:-translate-y-0.5 hover:border-emerald-600 hover:shadow-md">
                   <div>
-                    <div className="flex items-start gap-3.5">
-                      <div
-                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-display text-lg font-bold shadow-xs ${tone.avatar}`}
-                      >
-                        {p.initials}
-                      </div>
+                    <div className="flex items-start gap-4">
+                      {p.image ? (
+                        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 shadow-xs ring-2 ring-transparent transition group-hover:ring-emerald-600/30">
+                          <Image
+                            src={p.image}
+                            alt={isEnglish ? p.nameEn : p.nameBn}
+                            fill
+                            sizes="64px"
+                            className={`object-cover ${p.imagePos || "object-top"} transition-transform duration-500 group-hover:scale-105`}
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl font-display text-xl font-bold shadow-xs ${tone.avatar}`}
+                          aria-label={isEnglish ? p.nameEn : p.nameBn}
+                        >
+                          <span>{p.initials}</span>
+                        </div>
+                      )}
                       <div className="min-w-0 flex-1">
                         <span
                           className={`inline-block rounded-full border px-2 py-0.5 font-mono-folio text-[10px] font-semibold ${tone.badge}`}
@@ -1510,6 +1753,12 @@ export default function ChtDataObservatory({ isEnglish = false }) {
             );
           })}
         </div>
+
+        <p className="text-xs text-stone-500">
+          {isEnglish
+            ? "Portrait credits: Verified public-domain and Creative Commons photographs sourced from Wikimedia Commons and the Press Information Department (PID), Bangladesh. Monograms are retained where no verified free-license portrait is publicly archived."
+            : "আলোকচিত্র সূত্র: যাচাইকৃত পাবলিক ডোমেইন ও ক্রিয়েটিভ কমন্স (CC BY-SA / CC0) পোর্ট্রেটসমূহ Wikimedia Commons এবং তথ্য অধিদফতর (PID), বাংলাদেশ থেকে সংগৃহীত। যেসব ঐতিহাসিক বা বিশিষ্ট ব্যক্তিত্বের মুক্ত-লাইসেন্সযুক্ত আর্কাইভ ছবি নেই, সেখানে মনোগ্রাম রাখা হয়েছে।"}
+        </p>
       </section>
 
       {/* ══ SECTION H · FULL CHRONOLOGY, FUTURE RESEARCH AGENDA, GLOSSARY & CHECKLIST ══ */}
@@ -1528,7 +1777,18 @@ export default function ChtDataObservatory({ isEnglish = false }) {
         {/* Master 1900–2026 Chronology Table */}
         <Reveal>
           <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs">
-            <div className="overflow-x-auto">
+            {/* Mobile Timeline List */}
+            <div className="divide-y divide-stone-200 md:hidden">
+              {FULL_CHRONOLOGY.map((row) => (
+                <div key={row.date} className={`space-y-1 p-4 ${row.highlight ? "bg-amber-50/75" : ""}`}>
+                  <span className="font-mono-folio text-xs font-bold text-emerald-900">{row.bnDate}</span>
+                  <p className="text-sm font-semibold text-stone-900">{row.bnEvent}</p>
+                  <p className="text-xs leading-relaxed text-stone-700">{row.bnNote}</p>
+                </div>
+              ))}
+            </div>
+            {/* Desktop Table */}
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-stone-200 bg-stone-100 text-xs font-semibold text-stone-700">
@@ -1559,7 +1819,18 @@ export default function ChtDataObservatory({ isEnglish = false }) {
                 সারণি ৮ · ভবিষ্যৎ থিসিস-স্তরের অগ্রাধিকার গবেষণার ক্ষেত্রসমূহ
               </p>
             </div>
-            <div className="overflow-x-auto">
+            {/* Mobile Cards */}
+            <div className="divide-y divide-stone-200 md:hidden">
+              {FUTURE_RESEARCH_AGENDA.map((item) => (
+                <div key={item.topicBn} className="space-y-1.5 p-4 text-xs">
+                  <p className="text-sm font-semibold text-stone-900">{item.topicBn}</p>
+                  <p className="text-stone-700"><strong className="text-emerald-900">পদ্ধতি:</strong> {item.methodBn}</p>
+                  <p className="text-stone-600"><strong className="text-stone-800">উপাত্ত:</strong> {item.dataBn}</p>
+                </div>
+              ))}
+            </div>
+            {/* Desktop Table */}
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-stone-200 bg-stone-100 text-xs font-semibold text-stone-700">

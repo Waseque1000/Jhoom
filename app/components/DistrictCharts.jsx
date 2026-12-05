@@ -38,7 +38,7 @@ export default function DistrictCharts({ ethnicity, religion }) {
   const [view, setView] = useState("pie"); // "pie" | "bar"
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs sm:p-8">
+    <div className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6 lg:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
         <div>
           <p className="font-mono-folio text-[11px] font-semibold uppercase tracking-widest text-emerald-800">
@@ -132,8 +132,8 @@ export default function DistrictCharts({ ethnicity, religion }) {
                     <YAxis
                       type="category"
                       dataKey="label"
-                      width={118}
-                      tick={{ fill: "#1c1917", fontSize: 11 }}
+                      width={86}
+                      tick={{ fill: "#1c1917", fontSize: 10.5 }}
                     />
                     <Tooltip
                       contentStyle={tooltipStyle}

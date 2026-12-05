@@ -24,17 +24,23 @@ export default function Reveal({
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -60px 0px", threshold: 0.05 }
+      { rootMargin: "120px 0px 80px 0px", threshold: 0.01 }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+
+    // Fallback: ensure elements never stay stuck invisible after rapid anchor jumps
+    const timer = window.setTimeout(() => setVisible(true), 1200);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return (
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out will-change-transform ${
+      className={`min-w-0 transition-all duration-700 ease-out will-change-transform ${
         visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
       } ${className}`}
     >

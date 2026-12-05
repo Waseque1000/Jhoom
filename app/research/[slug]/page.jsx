@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import Markdown, { TAG_STYLES } from "../components/Markdown";
+import Markdown, { TAG_STYLES, TAG_LABELS_BN } from "../components/Markdown";
 import { getResearchDoc, getResearchFiles } from "@/lib/research";
 
 export const dynamicParams = false;
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const doc = getResearchDoc(slug);
   return {
-    title: doc ? `${doc.title} | CHT Research Knowledge Base` : "Not found",
+    title: doc ? `${doc.titleBn} | গবেষণা জ্ঞানভাণ্ডার` : "পাওয়া যায়নি",
   };
 }
 
@@ -55,34 +55,39 @@ export default async function ResearchDocPage({ params }) {
       <section className="topo-pattern relative overflow-hidden border-b border-emerald-900 bg-emerald-950 text-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <nav
-            aria-label="Breadcrumb"
-            className="font-mono-folio flex flex-wrap items-center gap-2 text-xs text-emerald-200"
+            aria-label="ব্রেডক্রাম্ব"
+            className="flex flex-wrap items-center gap-2 text-xs text-emerald-200"
           >
             <Link href="/" className="hover:text-white">
-              Monograph
+              মূল পাতা
             </Link>
             <span>/</span>
             <Link href="/research" className="hover:text-white">
-              Knowledge Base
+              গবেষণা জ্ঞানভাণ্ডার
             </Link>
             <span>/</span>
-            <span className="text-amber-300">{doc.slug}</span>
+            <span className="font-mono-folio text-amber-300">{doc.slug}</span>
           </nav>
 
-          <h1 className="font-display mt-4 max-w-4xl text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-            {doc.title}
+          <h1 className="font-display mt-4 max-w-4xl text-2xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.18]">
+            {doc.titleBn}
           </h1>
+          {doc.title !== doc.titleBn && (
+            <p className="mt-2 font-mono-folio text-xs text-emerald-200/85">
+              {doc.title}
+            </p>
+          )}
 
           <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
             <span className="font-mono-folio rounded-full border border-emerald-700 bg-emerald-900/70 px-3 py-1 text-emerald-100">
-              ~{doc.words.toLocaleString("en-US")} words
+              ≈{doc.words.toLocaleString("en-US")} শব্দ
             </span>
             {tagSummary.map(([tag, n]) => (
               <span
                 key={tag}
                 className={`font-mono-folio rounded-full border px-2.5 py-0.5 text-[11px] font-semibold leading-5 ${TAG_STYLES[`[${tag}]`]}`}
               >
-                {tag} × {n}
+                {TAG_LABELS_BN[`[${tag}]`] || tag} × {n}
               </span>
             ))}
           </div>
@@ -95,50 +100,50 @@ export default async function ResearchDocPage({ params }) {
           <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
             {/* Mobile collapsible TOC */}
             <details className="rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs lg:hidden">
-              <summary className="font-mono-folio cursor-pointer text-xs font-semibold uppercase tracking-widest text-emerald-900">
-                Chapter Contents ({toc.length})
+              <summary className="cursor-pointer text-xs font-semibold text-emerald-900">
+                অধ্যায়ের সূচিপত্র ({toc.length})
               </summary>
               <TocList toc={toc} />
             </details>
 
             {/* Desktop sticky TOC */}
             <nav
-              aria-label="Contents"
+              aria-label="অধ্যায়ের সূচিপত্র"
               className="hidden rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs lg:block"
             >
-              <p className="font-mono-folio text-[10px] font-semibold uppercase tracking-widest text-emerald-800">
-                Chapter Contents
+              <p className="text-xs font-semibold text-emerald-800">
+                অধ্যায়ের সূচিপত্র
               </p>
               <TocList toc={toc} />
               <div className="mt-5 border-t border-stone-200 pt-3">
                 <Link
                   href="/research"
-                  className="font-mono-folio text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 hover:underline"
+                  className="text-xs font-semibold text-emerald-800 hover:text-emerald-950 hover:underline"
                 >
-                  ← All 17 Chapters
+                  ← সকল অধ্যায় দেখুন
                 </Link>
               </div>
             </nav>
           </aside>
         )}
 
-        <article className="min-w-0 rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs sm:p-10 lg:p-12">
-          <Markdown>{doc.body}</Markdown>
+        <article className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-8 lg:p-12">
+          <Markdown lang="bn">{doc.body}</Markdown>
 
           <nav
             className="mt-14 grid gap-4 border-t border-stone-200 pt-8 sm:grid-cols-2"
-            aria-label="Chapter navigation"
+            aria-label="অধ্যায় পরিবর্তন"
           >
             {doc.prev ? (
               <Link
                 href={`/research/${doc.prev.slug}`}
                 className="group rounded-xl border border-stone-200 bg-stone-50 p-4 transition hover:border-emerald-600 hover:bg-white"
               >
-                <p className="font-mono-folio text-[10px] font-semibold uppercase tracking-widest text-stone-500 group-hover:text-emerald-800">
-                  ← Previous Chapter
+                <p className="text-xs font-semibold text-stone-500 group-hover:text-emerald-800">
+                  ← পূর্ববর্তী অধ্যায়
                 </p>
-                <p className="font-display mt-1 text-lg font-semibold text-stone-900">
-                  {doc.prev.title}
+                <p className="font-display mt-1 text-base font-semibold text-stone-900">
+                  {doc.prev.titleBn}
                 </p>
               </Link>
             ) : (
@@ -147,13 +152,13 @@ export default async function ResearchDocPage({ params }) {
             {doc.next && (
               <Link
                 href={`/research/${doc.next.slug}`}
-                className="group rounded-xl border border-stone-200 bg-stone-50 p-4 text-right transition hover:border-emerald-600 hover:bg-white"
+                className="group rounded-xl border border-stone-200 bg-stone-50 p-4 text-left transition hover:border-emerald-600 hover:bg-white sm:text-right"
               >
-                <p className="font-mono-folio text-[10px] font-semibold uppercase tracking-widest text-stone-500 group-hover:text-emerald-800">
-                  Next Chapter →
+                <p className="text-xs font-semibold text-stone-500 group-hover:text-emerald-800">
+                  পরবর্তী অধ্যায় →
                 </p>
-                <p className="font-display mt-1 text-lg font-semibold text-stone-900">
-                  {doc.next.title}
+                <p className="font-display mt-1 text-base font-semibold text-stone-900">
+                  {doc.next.titleBn}
                 </p>
               </Link>
             )}

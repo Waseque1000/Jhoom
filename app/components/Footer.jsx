@@ -22,8 +22,8 @@ export default function Footer({ language = "bn" }) {
     <footer className="topo-pattern mt-16 border-t border-emerald-900 bg-emerald-950 text-white">
       <div className="h-1 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400" />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 border-b border-emerald-800/80 pb-12 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid gap-8 border-b border-emerald-800/80 pb-10 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4 lg:pb-12">
           {/* Column 1: Monograph Colophon */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3">
@@ -110,7 +110,9 @@ export default function Footer({ language = "bn" }) {
                     {isEnglish ? "Rangamati Hill District" : "রাঙ্গামাটি পার্বত্য জেলা"}
                   </span>
                   <span className="block text-xs text-emerald-200/80">
-                    Chakma Circle · Pop. 647,586
+                    {isEnglish
+                      ? "Chakma Circle · Pop. 647,586"
+                      : "চাকমা সার্কেল · জনসংখ্যা ৬,৪৭,৫৮৬"}
                   </span>
                 </Link>
               </li>
@@ -120,7 +122,9 @@ export default function Footer({ language = "bn" }) {
                     {isEnglish ? "Khagrachhari Hill District" : "খাগড়াছড়ি পার্বত্য জেলা"}
                   </span>
                   <span className="block text-xs text-emerald-200/80">
-                    Mong Circle · Pop. 714,119
+                    {isEnglish
+                      ? "Mong Circle · Pop. 714,119"
+                      : "মং সার্কেল · জনসংখ্যা ৭,১৪,১১৯"}
                   </span>
                 </Link>
               </li>
@@ -130,7 +134,9 @@ export default function Footer({ language = "bn" }) {
                     {isEnglish ? "Bandarban Hill District" : "বান্দরবান পার্বত্য জেলা"}
                   </span>
                   <span className="block text-xs text-emerald-200/80">
-                    Bohmong Circle · Pop. 481,106
+                    {isEnglish
+                      ? "Bohmong Circle · Pop. 481,106"
+                      : "বোমাং সার্কেল · জনসংখ্যা ৪,৮১,১০৬"}
                   </span>
                 </Link>
               </li>
@@ -145,32 +151,32 @@ export default function Footer({ language = "bn" }) {
             <ul className="mt-4 space-y-2.5 text-sm text-emerald-100">
               <li>
                 <Link href="/research" className="font-semibold text-white transition hover:text-emerald-300">
-                  {isEnglish ? "All 17 Sourced Chapters →" : "সকল ১৭টি অধ্যায় ও সার্চ →"}
+                  {isEnglish ? "All 18 Sourced Documents →" : "সকল ১৮টি নথি ও সার্চ →"}
                 </Link>
               </li>
               <li>
                 <Link href="/research/02-history" className="transition hover:text-white hover:underline">
-                  02 · History &amp; Kaptai Dam
+                  {isEnglish ? "02 · History & Kaptai Dam" : "০২ · ইতিহাস ও কাপ্তাই বাঁধ"}
                 </Link>
               </li>
               <li>
                 <Link href="/research/03-indigenous-communities" className="transition hover:text-white hover:underline">
-                  03 · Indigenous Communities
+                  {isEnglish ? "03 · Indigenous Communities" : "০৩ · ১১টি ক্ষুদ্র নৃগোষ্ঠী"}
                 </Link>
               </li>
               <li>
                 <Link href="/research/06-agriculture" className="transition hover:text-white hover:underline">
-                  06 · Jhum &amp; Plough Agriculture
+                  {isEnglish ? "06 · Jhum & Plough Agriculture" : "০৬ · জুম ও লাঙল কৃষি"}
                 </Link>
               </li>
               <li>
                 <Link href="/research/14-statistics" className="transition hover:text-white hover:underline">
-                  14 · BBS 2022 Census Tables
+                  {isEnglish ? "14 · BBS 2022 Census Tables" : "১৪ · বিবিএস ২০২২ পরিসংখ্যান"}
                 </Link>
               </li>
               <li>
                 <Link href="/research/17-bibliography" className="transition hover:text-white hover:underline">
-                  17 · Master Bibliography
+                  {isEnglish ? "17 · Master Bibliography" : "১৭ · পূর্ণাঙ্গ তথ্যসূত্র তালিকা"}
                 </Link>
               </li>
             </ul>
@@ -190,7 +196,7 @@ export default function Footer({ language = "bn" }) {
           <button
             type="button"
             onClick={copyCitation}
-            className="shrink-0 rounded-lg bg-emerald-400 px-4 py-2 font-mono-folio text-xs font-semibold text-emerald-950 transition hover:bg-emerald-300"
+            className="w-full shrink-0 rounded-lg bg-emerald-400 px-4 py-2.5 font-mono-folio text-xs font-semibold text-emerald-950 transition hover:bg-emerald-300 sm:w-auto sm:py-2"
           >
             {copied
               ? isEnglish
@@ -202,7 +208,7 @@ export default function Footer({ language = "bn" }) {
           </button>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 text-xs text-emerald-200/80 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 text-center text-xs text-emerald-200/80 sm:flex-row sm:text-left">
           <p>
             © ২০২৪ ওয়াসেক আরাফাত · সমাজবিজ্ঞান বিভাগ, ঢাকা কলেজ (Department of
             Sociology, Dhaka College)
