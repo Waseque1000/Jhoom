@@ -341,6 +341,7 @@ export default function Navbar({
                 { href: "/", bn: "মূল পাতা", en: "Home" },
                 { href: "/#census-charts", bn: "পরিসংখ্যান ও চার্ট", en: "Data & Charts" },
                 { href: "/#communities", bn: "১১টি ক্ষুদ্র নৃগোষ্ঠী", en: "11 Communities" },
+                { href: "/#tourism-guide", bn: "১৮টি পর্যটন স্থান (বিস্তারিত)", en: "18 Tourist Spots" },
                 { href: "/#personalities", bn: "বিশিষ্ট ও জনপ্রিয় ব্যক্তিত্ব", en: "Notable People" },
                 { href: "/research", bn: "গবেষণা জ্ঞানভাণ্ডার (১৭ অধ্যায়)", en: "Research Archive (17)" },
               ].map((item) => (

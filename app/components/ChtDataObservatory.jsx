@@ -35,7 +35,9 @@ import {
   HOUSEHOLD_SERVICES_2022,
   ACCORD_ASSESSMENTS,
   ENVIRONMENTAL_RISKS,
-  TOURISM_HERITAGE_SITES,
+  DETAILED_TOURIST_SPOTS,
+  NOTED_MARKETS_CRAFTS,
+  TOURISM_ETHICS_ISSUES,
   FULL_CHRONOLOGY,
   CULTURAL_PILLARS,
   NOTABLE_PERSONALITIES,
@@ -96,12 +98,31 @@ const PERSON_TONES = {
   },
 };
 
+const TOURISM_FILTERS = [
+  { id: "ALL", bn: "সকল পর্যটন স্থান (১৮)", en: "All Spots (18)" },
+  { id: "rangamati", bn: "রাঙামাটি (৬)", en: "Rangamati (6)" },
+  { id: "bandarban", bn: "বান্দরবান (৭)", en: "Bandarban (7)" },
+  { id: "khagrachhari", bn: "খাগড়াছড়ি (৫)", en: "Khagrachhari (5)" },
+];
+
+const DISTRICT_BADGE = {
+  rangamati: "bg-emerald-100 text-emerald-900 border-emerald-200",
+  bandarban: "bg-amber-100 text-amber-950 border-amber-200",
+  khagrachhari: "bg-teal-100 text-teal-900 border-teal-200",
+};
+
 export default function ChtDataObservatory({ isEnglish = false }) {
   const [districtChartMode, setDistrictChartMode] = useState("total");
   const [literacyChartMode, setLiteracyChartMode] = useState("sex");
   const [familyFilter, setFamilyFilter] = useState("ALL");
   const [personFilter, setPersonFilter] = useState("ALL");
+  const [tourismFilter, setTourismFilter] = useState("ALL");
   const [checkedItems, setCheckedItems] = useState({});
+
+  const filteredSpots =
+    tourismFilter === "ALL"
+      ? DETAILED_TOURIST_SPOTS
+      : DETAILED_TOURIST_SPOTS.filter((s) => s.district === tourismFilter);
 
   const filteredCommunities =
     familyFilter === "ALL"
@@ -1181,36 +1202,166 @@ export default function ChtDataObservatory({ isEnglish = false }) {
           ))}
         </div>
 
-        {/* Tourism & Heritage Sites Table */}
-        <Reveal>
-          <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs">
-            <div className="border-b border-stone-200 bg-stone-50 px-6 py-4">
-              <p className="font-mono-folio text-[11px] font-semibold uppercase tracking-widest text-emerald-800">
-                সারণি ৭ · পার্বত্য চট্টগ্রামের প্রধান পর্যটন ও ঐতিহ্যবাহী স্থানসমূহ (১১টি স্থান)
-              </p>
+        {/* ══ DETAILED TOURIST SPOTS GUIDE (18 SPOTS + MARKETS + RESPONSIBLE TRAVEL) ══ */}
+        <div id="tourism-guide" className="scroll-mt-24 space-y-6 pt-4">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 pb-4">
+              <div>
+                <p className="font-mono-folio text-xs font-semibold uppercase tracking-widest text-emerald-800">
+                  বিস্তারিত পর্যটন ও ঐতিহ্য গাইড · ১৮টি প্রধান স্থান (রাঙামাটি · বান্দরবান · খাগড়াছড়ি)
+                </p>
+                <h3 className="font-display mt-1 text-2xl font-semibold text-stone-900 sm:text-3xl">
+                  পার্বত্য চট্টগ্রামের দর্শনীয় স্থানসমূহ: অবস্থান, যাতায়াত, সময় ও সতর্কতা
+                </h3>
+                <p className="mt-1.5 text-sm text-stone-600">
+                  উপজেলা, উচ্চতা/আয়তন, যাওয়ার পথ, উপযুক্ত মৌসুম, স্থানীয় জনগোষ্ঠী ও দায়িত্বশীল ভ্রমণ নির্দেশিকাসহ পূর্ণাঙ্গ তথ্য।
+                </p>
+              </div>
+              <Link
+                href="/research/13-tourism-heritage"
+                className="font-mono-folio text-xs font-semibold text-emerald-800 hover:text-emerald-950 hover:underline"
+              >
+                পূর্ণাঙ্গ গবেষণা অধ্যায় ১৩ →
+              </Link>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-stone-200 bg-stone-100 text-xs font-semibold text-stone-700">
-                    <th className="w-32 px-5 py-3">জেলা</th>
-                    <th className="w-60 px-5 py-3">স্থান / ঐতিহ্যকেন্দ্র</th>
-                    <th className="px-5 py-3">তাৎপর্য ও দায়িত্বশীল পর্যটন চ্যালেঞ্জ</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 text-stone-700">
-                  {TOURISM_HERITAGE_SITES.map((s) => (
-                    <tr key={s.siteBn} className="hover:bg-stone-50">
-                      <td className="px-5 py-3 font-semibold text-emerald-900">{s.districtBn}</td>
-                      <td className="px-5 py-3 font-semibold text-stone-900">{s.siteBn}</td>
-                      <td className="px-5 py-3 text-xs leading-relaxed sm:text-sm">{s.noteBn}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          </Reveal>
+
+          {/* District Filter Pills */}
+          <div className="flex flex-wrap gap-2">
+            {TOURISM_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setTourismFilter(f.id)}
+                className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+                  tourismFilter === f.id
+                    ? "border-emerald-950 bg-emerald-950 text-white shadow-2xs"
+                    : "border-stone-200 bg-white text-stone-700 hover:border-emerald-600 hover:text-emerald-900"
+                }`}
+              >
+                {isEnglish ? f.en : f.bn}
+              </button>
+            ))}
           </div>
-        </Reveal>
+
+          {/* 18 Detailed Tourist Spot Cards */}
+          <div className="grid gap-5 md:grid-cols-2">
+            {filteredSpots.map((spot, idx) => (
+              <Reveal key={spot.id} delay={(idx % 2) * 45}>
+                <article className="flex h-full flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs transition duration-300 hover:border-emerald-600 hover:shadow-md sm:p-6">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                            DISTRICT_BADGE[spot.district]
+                          }`}
+                        >
+                          {spot.districtBn}
+                        </span>
+                        <span className="rounded-md bg-stone-100 px-2 py-0.5 font-mono-folio text-[10px] font-medium text-stone-700">
+                          {spot.typeBn}
+                        </span>
+                      </div>
+                      <span className="font-mono-folio text-[11px] text-stone-500">
+                        {spot.upazilaBn}
+                      </span>
+                    </div>
+
+                    <h4 className="font-display mt-3 text-xl font-semibold text-stone-900">
+                      {spot.nameBn}{" "}
+                      <span className="text-sm font-normal text-stone-500">
+                        · {spot.nameEn}
+                      </span>
+                    </h4>
+
+                    <p className="mt-1 font-mono-folio text-xs font-semibold text-emerald-800">
+                      {spot.metricBn}
+                    </p>
+
+                    <p className="mt-3 text-sm leading-relaxed text-stone-700">
+                      {spot.descBn}
+                    </p>
+                  </div>
+
+                  <dl className="mt-4 space-y-2 border-t border-stone-100 pt-4 text-xs">
+                    <div className="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt className="font-semibold text-stone-900">যাতায়াত পথ:</dt>
+                      <dd className="mt-0.5 leading-relaxed text-stone-700">{spot.routeBn}</dd>
+                    </div>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      <div className="rounded-lg bg-emerald-50/70 px-3 py-2">
+                        <dt className="font-semibold text-emerald-950">উপযুক্ত সময়:</dt>
+                        <dd className="mt-0.5 leading-relaxed text-emerald-900">{spot.seasonBn}</dd>
+                      </div>
+                      <div className="rounded-lg bg-amber-50/80 px-3 py-2">
+                        <dt className="font-semibold text-amber-950">শিষ্টাচার ও সতর্কতা:</dt>
+                        <dd className="mt-0.5 leading-relaxed text-amber-900">{spot.etiquetteBn}</dd>
+                      </div>
+                    </div>
+                  </dl>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* Traditional Weekly Haats & Handicrafts Table */}
+          <Reveal>
+            <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs">
+              <div className="border-b border-stone-200 bg-stone-50 px-6 py-4">
+                <p className="font-mono-folio text-[11px] font-semibold uppercase tracking-widest text-emerald-800">
+                  সারণি ৭ · ঐতিহ্যবাহী সাপ্তাহিক হাট-বাজার, মেলা ও হস্তশিল্প (বাংলাপিডিয়া ও বিবিএস)
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-stone-200 bg-stone-100 text-xs font-semibold text-stone-700">
+                      <th className="w-28 px-5 py-3">জেলা</th>
+                      <th className="w-48 px-5 py-3">প্রধান উপজেলা</th>
+                      <th className="px-5 py-3">উল্লেখযোগ্য হাট-বাজার ও মেলা</th>
+                      <th className="px-5 py-3">স্থানীয় হস্তশিল্প ও পণ্য</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-200 text-xs leading-relaxed text-stone-700 sm:text-sm">
+                    {NOTED_MARKETS_CRAFTS.map((m) => (
+                      <tr key={m.districtBn} className="hover:bg-stone-50">
+                        <td className="px-5 py-3 font-semibold text-emerald-900">{m.districtBn}</td>
+                        <td className="px-5 py-3 font-medium text-stone-900">{m.upazilaBn}</td>
+                        <td className="px-5 py-3">{m.marketsBn}</td>
+                        <td className="px-5 py-3">{m.craftBn}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Tourism Controversies, Security & Responsible Travel */}
+          <Reveal>
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/65 p-6 sm:p-7">
+              <p className="font-mono-folio text-xs font-semibold uppercase tracking-widest text-amber-900">
+                পর্যটনের প্রভাব, ভূমি-বিতর্ক, নিরাপত্তা বিধি ও দায়িত্বশীল ভ্রমণ
+              </p>
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                {TOURISM_ETHICS_ISSUES.map((issue) => (
+                  <div key={issue.titleBn} className="rounded-xl border border-amber-200 bg-white p-4">
+                    <span className="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 font-mono-folio text-[10px] font-semibold text-amber-950">
+                      {issue.badgeBn}
+                    </span>
+                    <h4 className="font-display mt-2 text-base font-semibold text-stone-900">
+                      {issue.titleBn}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-stone-700">
+                      {issue.bodyBn}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
 
         {/* Peace Accord 1997–2026 Competing Assessments Table & Summary */}
         <Reveal>

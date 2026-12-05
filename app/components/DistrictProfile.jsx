@@ -1,15 +1,17 @@
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import DistrictCharts from "./DistrictCharts";
-import Markdown, { TAG_STYLES } from "../research/components/Markdown";
+import Reveal from "./Reveal";
+import Markdown, { TAG_STYLES, TAG_LABELS_BN } from "../research/components/Markdown";
 
 const fmt = new Intl.NumberFormat("en-US");
 
 const DISTRICT_TABS = [
-  { slug: "rangamati", en: "Rangamati", bn: "রাঙ্গামাটি", circle: "Chakma Circle" },
-  { slug: "khagrachhari", en: "Khagrachhari", bn: "খাগড়াছড়ি", circle: "Mong Circle" },
-  { slug: "bandarban", en: "Bandarban", bn: "বান্দরবান", circle: "Bohmong Circle" },
+  { slug: "rangamati", en: "Rangamati", bn: "রাঙামাটি", circle: "চাকমা সার্কেল" },
+  { slug: "khagrachhari", en: "Khagrachhari", bn: "খাগড়াছড়ি", circle: "মং সার্কেল" },
+  { slug: "bandarban", en: "Bandarban", bn: "বান্দরবান", circle: "বোমাং সার্কেল" },
 ];
 
 function Tag({ tag }) {
@@ -19,7 +21,7 @@ function Tag({ tag }) {
     <span
       className={`font-mono-folio inline-block whitespace-nowrap rounded-full border px-2 text-[10px] font-semibold normal-case tracking-normal leading-5 ${TAG_STYLES[key]}`}
     >
-      {tag}
+      {TAG_LABELS_BN[key] || tag}
     </span>
   );
 }
@@ -54,7 +56,7 @@ function ShareBars({ data, accent = "#065f46" }) {
         ))}
       </ul>
       <div className="mt-5 border-t border-stone-200 pt-3.5">
-        <Markdown className="kb-prose-sm">{data.source}</Markdown>
+        <Markdown lang="bn" className="kb-prose-sm">{data.source}</Markdown>
       </div>
     </div>
   );
@@ -98,8 +100,7 @@ function UnionTable({ title, groups, columns, officialTotal }) {
           </span>
           <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-stone-600">
             <span>
-              Union-level counts carried over from the earlier version of this
-              site
+              ওয়েবসাইটের পূর্ববর্তী সংস্করণ থেকে সংগৃহীত ইউনিয়নভিত্তিক গণনা
             </span>
             <Tag tag="Unverified" />
           </span>
@@ -113,29 +114,29 @@ function UnionTable({ title, groups, columns, officialTotal }) {
       </summary>
       <div className="border-t border-stone-200 px-4 pb-6 pt-5 sm:px-7">
         <p className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
-          The original source of these union tables is not documented, and they
-          do not reconcile with the official district total. Rows sum to{" "}
-          <strong>{fmt.format(grand)}</strong>, against the BBS 2022 enumerated
-          total of <strong>{fmt.format(officialTotal)}</strong> (
+          এই ইউনিয়ন সারণিগুলোর মূল উৎস নথিভুক্ত নেই এবং এগুলো সরকারি জেলা
+          মোটের সঙ্গে সম্পূর্ণ মেলে না। সারির যোগফল{" "}
+          <strong>{fmt.format(grand)}</strong>, যেখানে বিবিএস ২০২২-এর সরকারি
+          গণনাকৃত মোট <strong>{fmt.format(officialTotal)}</strong> (
           {diff >= 0 ? "+" : ""}
           {fmt.format(diff)}, {diff >= 0 ? "+" : ""}
-          {pct}%). Check them against the BBS 2022 <em>District Report</em>{" "}
-          before citing. The highlighted cell is the largest group in each
-          union. “—” means the value was unreadable in the source.
+          {pct}%)। উদ্ধৃত করার আগে বিবিএস ২০২২ <em>জেলা প্রতিবেদন</em> থেকে
+          যাচাই করুন। হাইলাইট করা ঘরটি সংশ্লিষ্ট ইউনিয়নের বৃহত্তম গোষ্ঠী নির্দেশ
+          করে; “—” অর্থ উৎসে মানটি অস্পষ্ট ছিল।
         </p>
         <div className="kb-prose kb-union-table">
           <div className="kb-table-wrap">
             <table className="w-full whitespace-nowrap">
               <thead>
                 <tr>
-                  <th className="text-left">Upazila</th>
-                  <th className="text-left">Union / municipality</th>
+                  <th className="text-left">উপজেলা</th>
+                  <th className="text-left">ইউনিয়ন / পৌরসভা</th>
                   {columns.map((c) => (
                     <th key={c.key} className="text-right">
                       {c.label}
                     </th>
                   ))}
-                  <th className="text-right">Total</th>
+                  <th className="text-right">মোট</th>
                 </tr>
               </thead>
               <tbody>
@@ -169,7 +170,7 @@ function UnionTable({ title, groups, columns, officialTotal }) {
               <tfoot>
                 <tr>
                   <th colSpan={2} className="text-left">
-                    Sum of rows
+                    সকল সারির যোগফল
                   </th>
                   {columns.map((c) => (
                     <th key={c.key} className="text-right tabular-nums">
@@ -201,10 +202,10 @@ export default function DistrictProfile({ district: d }) {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-800/80 pb-6">
             <div className="flex items-center gap-2 font-mono-folio text-xs text-emerald-200">
               <Link href="/" className="hover:text-white">
-                Monograph
+                মূল পাতা
               </Link>
               <span>/</span>
-              <span className="text-amber-300">District Gazetteer</span>
+              <span className="text-amber-300">জেলা প্রোফাইল</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {DISTRICT_TABS.map((tab) => {
@@ -219,38 +220,74 @@ export default function DistrictProfile({ district: d }) {
                         : "border border-emerald-800 bg-emerald-900/60 text-emerald-100 hover:bg-emerald-800 hover:text-white"
                     }`}
                   >
-                    {tab.en}
+                    {tab.bn}
                   </Link>
                 );
               })}
             </div>
           </div>
 
-          <div className="mt-8 max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-700 bg-emerald-900/70 px-3.5 py-1 text-xs font-semibold text-amber-300">
-              {d.bn}
-            </span>
-            <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-              {d.en}
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-emerald-50/90">
-              {d.tagline}
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3 text-sm">
-              <Link
-                href={`/research/${d.researchSlug}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 font-semibold text-emerald-950 transition hover:bg-emerald-300"
-              >
-                <span>Full research chapter</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-              <a
-                href="#sources"
-                className="inline-flex items-center gap-2 rounded-xl border border-emerald-700 bg-emerald-900/70 px-5 py-2.5 font-semibold text-white transition hover:bg-emerald-800"
-              >
-                Sources &amp; Citations
-              </a>
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-700 bg-emerald-900/70 px-3.5 py-1 font-mono-folio text-xs font-semibold text-amber-300">
+                  {d.en}
+                </span>
+                {d.coords && (
+                  <span className="font-mono-folio text-xs text-emerald-200/80">
+                    {d.coords}
+                  </span>
+                )}
+              </div>
+              <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+                {d.bn}
+              </h1>
+              <p className="mt-4 text-lg leading-relaxed text-emerald-50/90">
+                {d.tagline}
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3 text-sm">
+                <Link
+                  href={`/research/${d.researchSlug}`}
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 font-semibold text-emerald-950 transition hover:bg-emerald-300"
+                >
+                  <span>সম্পূর্ণ গবেষণা অধ্যায় পড়ুন</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <a
+                  href="#gallery"
+                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-700 bg-emerald-900/70 px-5 py-2.5 font-semibold text-white transition hover:bg-emerald-800"
+                >
+                  আলোকচিত্র গ্যালারি
+                </a>
+                <a
+                  href="#sources"
+                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-700/80 bg-transparent px-5 py-2.5 font-semibold text-emerald-100 transition hover:bg-emerald-900/60"
+                >
+                  তথ্যসূত্র
+                </a>
+              </div>
             </div>
+
+            {d.heroImage && (
+              <figure className="overflow-hidden rounded-2xl border border-emerald-800 bg-emerald-900/70 shadow-2xl lg:col-span-5">
+                <div className="relative h-60 w-full sm:h-72">
+                  <Image
+                    src={d.heroImage.src}
+                    alt={d.heroImage.alt}
+                    fill
+                    priority
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/20 to-transparent" />
+                  <span className="absolute left-3.5 top-3.5 rounded-md bg-emerald-950/85 px-2.5 py-1 font-mono-folio text-[10px] font-semibold text-amber-300 backdrop-blur-xs">
+                    {d.heroImage.label}
+                  </span>
+                  <figcaption className="absolute bottom-3 left-4 right-4 text-xs leading-relaxed text-emerald-50">
+                    {d.heroImage.caption}
+                  </figcaption>
+                </div>
+              </figure>
+            )}
           </div>
         </div>
       </section>
@@ -259,23 +296,23 @@ export default function DistrictProfile({ district: d }) {
         {/* Evidence Key Strip */}
         <div className="rounded-2xl border border-stone-200 bg-white p-4 text-sm leading-relaxed text-stone-700 shadow-2xs sm:px-6">
           <span className="font-mono-folio mr-2 text-xs font-semibold uppercase tracking-wider text-emerald-900">
-            Evidence Key:
+            প্রমাণ-মান নির্দেশিকা:
           </span>
-          A sourced summary from the CHT knowledge base. Tags denote strength of
-          documentation: <Tag tag="Verified" /> <Tag tag="Estimate" />{" "}
-          <Tag tag="Disputed" /> <Tag tag="Allegation" />{" "}
-          <Tag tag="Unverified" /> <Tag tag="Data gap" />. Population figures
-          are BBS 2022 enumerated counts unless noted.
+          গবেষণা জ্ঞানভাণ্ডারের জেলা অধ্যায়ের সারসংক্ষেপ। প্রতিটি তথ্যের প্রমাণের
+          শক্তি ট্যাগ দিয়ে দেখানো হয়েছে: <Tag tag="Verified" />{" "}
+          <Tag tag="Estimate" /> <Tag tag="Disputed" /> <Tag tag="Allegation" />{" "}
+          <Tag tag="Unverified" /> <Tag tag="Data gap" />। আলাদাভাবে উল্লেখ না
+          থাকলে জনসংখ্যার সকল সংখ্যা বিবিএস ২০২২-এর গণনাকৃত হিসাব।
         </div>
 
         {/* Key Facts Ledger */}
         <section>
-          <div className="mb-5 flex items-baseline justify-between border-b border-stone-200 pb-3">
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-stone-200 pb-3">
             <h2 className="font-display text-2xl font-semibold text-stone-900 sm:text-3xl">
-              Key Gazetteer Facts
+              একনজরে জেলা তথ্য
             </h2>
             <span className="font-mono-folio text-xs text-stone-600">
-              BBS 2022 &amp; Statutory Records
+              বিবিএস ২০২২ ও সরকারি নথি
             </span>
           </div>
           <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -284,7 +321,7 @@ export default function DistrictProfile({ district: d }) {
                 key={f.label}
                 className="rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs"
               >
-                <dt className="flex items-center justify-between gap-2 font-mono-folio text-[11px] font-semibold uppercase tracking-wider text-stone-600">
+                <dt className="flex items-center justify-between gap-2 text-xs font-semibold text-stone-600">
                   <span>{f.label}</span>
                   <Tag tag={f.tag} />
                 </dt>
@@ -300,6 +337,52 @@ export default function DistrictProfile({ district: d }) {
             ))}
           </dl>
         </section>
+
+        {/* District Photo Gallery */}
+        {d.gallery && d.gallery.length > 0 && (
+          <section id="gallery" className="scroll-mt-24">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-stone-200 pb-3">
+              <div>
+                <p className="font-mono-folio text-[11px] font-semibold uppercase tracking-widest text-emerald-800">
+                  ভিজ্যুয়াল আর্কাইভ · {d.bn}
+                </p>
+                <h2 className="font-display mt-0.5 text-2xl font-semibold text-stone-900 sm:text-3xl">
+                  প্রকৃতি, ঐতিহ্য ও জনজীবনের আলোকচিত্র
+                </h2>
+              </div>
+              <span className="font-mono-folio text-xs text-stone-600">
+                {d.gallery.length}টি নির্বাচিত দৃশ্যপট
+              </span>
+            </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              {d.gallery.map((img, idx) => (
+                <Reveal key={img.title} delay={idx * 70}>
+                  <figure className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs transition hover:border-emerald-600 hover:shadow-md">
+                    <div className="relative h-56 w-full overflow-hidden">
+                      <Image
+                        src={img.src}
+                        alt={img.title}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <span className="absolute left-3 top-3 rounded-md bg-emerald-950/85 px-2.5 py-0.5 font-mono-folio text-[10px] font-semibold text-amber-300 backdrop-blur-xs">
+                        {img.tag}
+                      </span>
+                    </div>
+                    <figcaption className="flex-1 p-4">
+                      <h3 className="font-display text-lg font-semibold text-stone-900">
+                        {img.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-stone-600">
+                        {img.caption}
+                      </p>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Interactive Pie & Bar Charts */}
         <section>
@@ -317,7 +400,7 @@ export default function DistrictProfile({ district: d }) {
           <aside className="hidden lg:block">
             <div className="sticky top-24">
               <p className="font-mono-folio text-[11px] font-semibold uppercase tracking-widest text-stone-500">
-                On This Page
+                এই পাতায় যা আছে
               </p>
               <nav className="mt-3 space-y-1 border-l border-stone-200">
                 {d.sections.map((s) => (
@@ -326,7 +409,7 @@ export default function DistrictProfile({ district: d }) {
                     href={`#${s.id}`}
                     className="-ml-px block border-l-2 border-transparent py-1.5 pl-3.5 text-xs font-medium text-stone-600 transition hover:border-emerald-700 hover:text-stone-900"
                   >
-                    {s.en}
+                    {s.bn}
                   </a>
                 ))}
                 {d.unions && (
@@ -334,14 +417,14 @@ export default function DistrictProfile({ district: d }) {
                     href="#unions"
                     className="-ml-px block border-l-2 border-transparent py-1.5 pl-3.5 text-xs font-medium text-stone-600 transition hover:border-emerald-700 hover:text-stone-900"
                   >
-                    Union-level tables
+                    ইউনিয়নভিত্তিক সারণি
                   </a>
                 )}
                 <a
                   href="#sources"
                   className="-ml-px block border-l-2 border-transparent py-1.5 pl-3.5 text-xs font-medium text-stone-600 transition hover:border-emerald-700 hover:text-stone-900"
                 >
-                  Sources
+                  তথ্যসূত্র
                 </a>
               </nav>
             </div>
@@ -364,11 +447,11 @@ export default function DistrictProfile({ district: d }) {
                     </h2>
                   </div>
                   <span className="font-mono-folio text-xs text-stone-500">
-                    SEC {String(idx + 1).padStart(2, "0")}
+                    অংশ {String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <div className="mt-5">
-                  <Markdown>{s.md}</Markdown>
+                  <Markdown lang="bn">{s.md}</Markdown>
                 </div>
               </article>
             ))}
@@ -376,16 +459,16 @@ export default function DistrictProfile({ district: d }) {
             {d.unions && (
               <section id="unions" className="scroll-mt-24 space-y-4">
                 <h2 className="font-display text-2xl font-semibold text-stone-900">
-                  Union-Level Reference Tables
+                  ইউনিয়নভিত্তিক পরিসংখ্যান সারণি
                 </h2>
                 <UnionTable
-                  title="Population by community, by union"
+                  title="সম্প্রদায় অনুযায়ী ইউনিয়নভিত্তিক জনসংখ্যা"
                   groups={d.unions.ethnicity}
                   columns={d.unionColumns.ethnicity}
                   officialTotal={d.officialTotal}
                 />
                 <UnionTable
-                  title="Population by religion, by union"
+                  title="ধর্ম অনুযায়ী ইউনিয়নভিত্তিক জনসংখ্যা"
                   groups={d.unions.religion}
                   columns={d.unionColumns.religion}
                   officialTotal={d.officialTotal}
@@ -396,27 +479,27 @@ export default function DistrictProfile({ district: d }) {
             <section id="sources" className="scroll-mt-24">
               <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs sm:p-9">
                 <h2 className="font-display text-2xl font-semibold text-stone-900">
-                  Sources &amp; Documentation
+                  তথ্যসূত্র ও দলিলপত্র
                 </h2>
                 <div className="mt-4">
-                  <Markdown>{d.sources}</Markdown>
+                  <Markdown lang="bn">{d.sources}</Markdown>
                 </div>
                 <p className="mt-6 border-t border-stone-200 pt-4 text-sm text-stone-600">
-                  Full references, page-level detail and limitations are in the{" "}
+                  বিস্তারিত তথ্যসূত্র, পৃষ্ঠা নম্বর ও সীমাবদ্ধতা জানতে দেখুন{" "}
                   <Link
                     href={`/research/${d.researchSlug}`}
                     className="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-3 hover:text-emerald-950"
                   >
-                    district research chapter
+                    জেলা গবেষণা অধ্যায়
                   </Link>{" "}
-                  and the{" "}
+                  এবং{" "}
                   <Link
                     href="/research/14-statistics"
                     className="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-3 hover:text-emerald-950"
                   >
-                    census statistics chapter
+                    পরিসংখ্যান অধ্যায়
                   </Link>
-                  .
+                  ।
                 </p>
               </div>
             </section>

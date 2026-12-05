@@ -42,10 +42,10 @@ export default function DistrictCharts({ ethnicity, religion }) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
         <div>
           <p className="font-mono-folio text-[11px] font-semibold uppercase tracking-widest text-emerald-800">
-            INTERACTIVE VISUAL CHARTS · BBS 2022
+            ইন্টারেক্টিভ পরিসংখ্যান চার্ট · বিবিএস ২০২২
           </p>
           <h2 className="font-display mt-0.5 text-2xl font-semibold text-stone-900">
-            Community &amp; Religious Distribution
+            সম্প্রদায় ও ধর্মীয় বণ্টন চিত্র
           </h2>
         </div>
 
@@ -55,22 +55,22 @@ export default function DistrictCharts({ ethnicity, religion }) {
             onClick={() => setView("pie")}
             className={`rounded-md px-3 py-1.5 transition ${
               view === "pie"
-                ? "bg-emerald-900 text-white shadow-2xs"
+                ? "bg-emerald-950 text-white shadow-2xs"
                 : "text-stone-700 hover:text-stone-900"
             }`}
           >
-            Pie Charts
+            পাই চার্ট
           </button>
           <button
             type="button"
             onClick={() => setView("bar")}
             className={`rounded-md px-3 py-1.5 transition ${
               view === "bar"
-                ? "bg-emerald-900 text-white shadow-2xs"
+                ? "bg-emerald-950 text-white shadow-2xs"
                 : "text-stone-700 hover:text-stone-900"
             }`}
           >
-            Bar Charts
+            বার চার্ট
           </button>
         </div>
       </div>
@@ -109,7 +109,7 @@ export default function DistrictCharts({ ethnicity, religion }) {
                     </Pie>
                     <Tooltip
                       contentStyle={tooltipStyle}
-                      formatter={(v) => [`${Number(v).toFixed(2)}%`, "Share"]}
+                      formatter={(v) => [`${Number(v).toFixed(2)}%`, "অংশ"]}
                     />
                   </PieChart>
                 ) : (
@@ -132,12 +132,12 @@ export default function DistrictCharts({ ethnicity, religion }) {
                     <YAxis
                       type="category"
                       dataKey="label"
-                      width={110}
+                      width={118}
                       tick={{ fill: "#1c1917", fontSize: 11 }}
                     />
                     <Tooltip
                       contentStyle={tooltipStyle}
-                      formatter={(v) => [`${Number(v).toFixed(2)}%`, "Share"]}
+                      formatter={(v) => [`${Number(v).toFixed(2)}%`, "অংশ"]}
                     />
                     <Bar
                       dataKey="value"

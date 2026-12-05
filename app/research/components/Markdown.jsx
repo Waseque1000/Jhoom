@@ -14,6 +14,15 @@ const TAG_STYLES = {
   "[Data gap]": "bg-stone-200 text-stone-800 border-stone-300",
 };
 
+const TAG_LABELS_BN = {
+  "[Verified]": "যাচাইকৃত",
+  "[Estimate]": "আনুমানিক",
+  "[Disputed]": "বিতর্কিত",
+  "[Allegation]": "অভিযোগ",
+  "[Unverified]": "অযাচাইকৃত",
+  "[Data gap]": "তথ্য ঘাটতি",
+};
+
 // Links between knowledge-base files ("02-history.md#kaptai") become site routes.
 function resolveHref(href = "") {
   const m = href.match(/^(?:\.\/)?([\w-]+)\.md(#.*)?$/);
@@ -21,50 +30,54 @@ function resolveHref(href = "") {
   return m[1] === "README" ? `/research${m[2] || ""}` : `/research/${m[1]}${m[2] || ""}`;
 }
 
-const components = {
-  a({ href, children }) {
-    if (href && href.startsWith(ANCHOR_PREFIX)) {
-      return <span id={href.slice(ANCHOR_PREFIX.length)} className="kb-anchor" />;
-    }
-    const target = resolveHref(href);
-    if (target.startsWith("/") || target.startsWith("#")) {
-      return <Link href={target}>{children}</Link>;
-    }
-    return (
-      <a href={target} target="_blank" rel="noopener noreferrer">
-        {children}
-      </a>
-    );
-  },
-  strong({ children }) {
-    const text = Array.isArray(children) ? children.join("") : children;
-    if (typeof text === "string" && TAG_STYLES[text]) {
+function makeComponents(lang = "en") {
+  return {
+    a({ href, children }) {
+      if (href && href.startsWith(ANCHOR_PREFIX)) {
+        return <span id={href.slice(ANCHOR_PREFIX.length)} className="kb-anchor" />;
+      }
+      const target = resolveHref(href);
+      if (target.startsWith("/") || target.startsWith("#")) {
+        return <Link href={target}>{children}</Link>;
+      }
       return (
-        <span
-          className={`font-mono-folio inline-block whitespace-nowrap rounded-full border px-2 py-0 text-[0.7em] font-semibold leading-5 align-middle ${TAG_STYLES[text]}`}
-        >
-          {text.slice(1, -1)}
-        </span>
+        <a href={target} target="_blank" rel="noopener noreferrer">
+          {children}
+        </a>
       );
-    }
-    return <strong>{children}</strong>;
-  },
-  table({ children }) {
-    return (
-      <div className="kb-table-wrap">
-        <table>{children}</table>
-      </div>
-    );
-  },
-};
+    },
+    strong({ children }) {
+      const text = Array.isArray(children) ? children.join("") : children;
+      if (typeof text === "string" && TAG_STYLES[text]) {
+        const display =
+          lang === "bn" ? TAG_LABELS_BN[text] || text.slice(1, -1) : text.slice(1, -1);
+        return (
+          <span
+            className={`font-mono-folio inline-block whitespace-nowrap rounded-full border px-2 py-0 text-[0.72em] font-semibold leading-5 align-middle ${TAG_STYLES[text]}`}
+          >
+            {display}
+          </span>
+        );
+      }
+      return <strong>{children}</strong>;
+    },
+    table({ children }) {
+      return (
+        <div className="kb-table-wrap">
+          <table>{children}</table>
+        </div>
+      );
+    },
+  };
+}
 
-export default function Markdown({ children, className = "" }) {
+export default function Markdown({ children, className = "", lang = "en" }) {
   return (
     <div className={`kb-prose ${className}`.trim()}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeHeadingIds]}
-        components={components}
+        components={makeComponents(lang)}
       >
         {children}
       </ReactMarkdown>
@@ -72,4 +85,4 @@ export default function Markdown({ children, className = "" }) {
   );
 }
 
-export { TAG_STYLES };
+export { TAG_STYLES, TAG_LABELS_BN };
