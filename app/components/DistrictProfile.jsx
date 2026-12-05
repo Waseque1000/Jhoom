@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import DistrictCharts from "./DistrictCharts";
 import Markdown, { TAG_STYLES } from "../research/components/Markdown";
 
 const fmt = new Intl.NumberFormat("en-US");
@@ -298,6 +299,11 @@ export default function DistrictProfile({ district: d }) {
               </div>
             ))}
           </dl>
+        </section>
+
+        {/* Interactive Pie & Bar Charts */}
+        <section>
+          <DistrictCharts ethnicity={d.ethnicity} religion={d.religion} />
         </section>
 
         {/* Demographic Share Bars */}

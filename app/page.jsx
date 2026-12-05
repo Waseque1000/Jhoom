@@ -19,6 +19,7 @@ import {
 } from "recharts";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ChtDataObservatory from "./components/ChtDataObservatory";
 
 // ILLUSTRATIVE ONLY: no traceable source. "Gain et al., 2017" could not be
 // identified and BBS 2022 has no forest data (research/site-data-audit.md).
@@ -187,13 +188,22 @@ const jhumStages = [
 
 const TOC_ITEMS = [
   { id: "abstract", code: "00", bn: "সারসংক্ষেপ", en: "Abstract" },
+  { id: "geography-map", code: "MAP", bn: "মানচিত্র ও ২৬ উপজেলা", en: "Map & 26 Upazilas" },
+  { id: "census-charts", code: "BBS", bn: "জনমিতি ও ধর্মীয় চার্ট", en: "2022 Charts" },
+  { id: "literacy-services", code: "EDU", bn: "সাক্ষরতা ও খানা সেবা", en: "Literacy & Services" },
+  { id: "agri-landcover", code: "AGRI", bn: "২০২৬ জুম ও বনভূমি", en: "2026 Jhum & Land" },
+  { id: "census-tables", code: "TBL", bn: "সম্পূর্ণ পরিসংখ্যান সারণি", en: "All Census Tables" },
+  { id: "communities", code: "11+", bn: "১১ ক্ষুদ্র নৃগোষ্ঠী", en: "11 Communities" },
+  { id: "culture", code: "CULT", bn: "সংস্কৃতি, পর্যটন ও চুক্তি", en: "Culture & Accord" },
+  { id: "full-chronology", code: "HIST", bn: "কালানুক্রম ও গবেষণা সূচি", en: "Chronology & Gaps" },
+  { id: "glossary", code: "GLOS", bn: "পরিভাষা ও চেকলিস্ট", en: "Glossary & Checklist" },
   { id: "jhum", code: "01", bn: "জুম চাষ চক্র", en: "Jhum Cycle" },
   { id: "districts", code: "02", bn: "তিন পার্বত্য জেলা", en: "Three Districts" },
-  { id: "timeline", code: "03", bn: "ঐতিহাসিক কালপঞ্জি", en: "Chronology" },
+  { id: "timeline", code: "03", bn: "ঐতিহাসিক কালপঞ্জি", en: "Timeline" },
   { id: "chapter1", code: "CH I", bn: "ভূমিকা ও কাপ্তাই", en: "Introduction" },
   { id: "chapter2", code: "CH II", bn: "সাহিত্য ও তত্ত্ব", en: "Literature" },
   { id: "chapter3", code: "CH III", bn: "গবেষণা পদ্ধতি", en: "Methodology" },
-  { id: "chapter4", code: "CH IV", bn: "উপাত্ত ও বিশ্লেষণ", en: "Data & Charts" },
+  { id: "chapter4", code: "CH IV", bn: "মাঠ উপাত্ত ও চিত্র", en: "Field Data" },
   { id: "hilltracts", code: "PLATES", bn: "আলোকচিত্র রচনা", en: "Photo Plates" },
   { id: "chapter5", code: "CH V", bn: "সুপারিশ ও উপসংহার", en: "Conclusion" },
   { id: "references", code: "REF", bn: "তথ্যসূত্র ও পরিশিষ্ট", en: "References" },
@@ -551,6 +561,9 @@ export default function Page() {
                 </div>
               </div>
             </section>
+
+            {/* ══ CHT COMPREHENSIVE DATABASE: CHARTS, TABLES, 11 COMMUNITIES, CULTURE & GLOSSARY ══ */}
+            <ChtDataObservatory isEnglish={isEnglish} />
 
             {/* ══ 01 · JHUM CULTIVATION & 5-STAGE CYCLE ══ */}
             <section id="jhum" className="scroll-mt-24 space-y-8">
@@ -1582,14 +1595,26 @@ export default function Page() {
 
                 <ol className="mt-6 space-y-3.5 text-sm leading-relaxed text-stone-700">
                   {[
+                    "Bangladesh Bureau of Statistics (BBS). (2024). Highlights on Chittagong Hill Tracts of Bangladesh, 2022. Statistics and Informatics Division, Ministry of Planning.",
+                    "Bangladesh Bureau of Statistics (BBS). (2023). Population and Housing Census 2022: National Report, Volume I & District Reports (Rangamati, Bandarban, Khagrachhari).",
+                    "Government of Bangladesh. (1900; consolidated text). The Chittagong Hill-tracts Regulation, 1900 (Regulation I of 1900), dated 17 January 1900.",
+                    "Government of Bangladesh & PCJSS. (1997, 2 December). Chittagong Hill Tracts Accord (72 provisions: Parts A–D) & CHT Regional Council Act, 1998 (Act No. 12 of 1998).",
+                    "Kabir, M. H., Karim, R., & Alam, M. M. (2025). Demographic transitions in the Chittagong Hill Tracts: Implications for environmental degradation and human security. BIISS Journal, 46(3), 339–363.",
+                    "Chakma, M., Hayat, U., Meng, J., & Hassan, M. A. (2023). An assessment of landscape and land use/cover change in the Chittagong Hill Tracts, Bangladesh. Land, 12(8), 1610.",
+                    "Parveen, S., & Faisal, I. M. (2002). People versus power: The geopolitics of Kaptai Dam in Bangladesh. International Journal of Water Resources Development, 18(1), 197–208.",
+                    "Borggaard, O. K., Gafur, A., & Petersen, L. (2003). Sustainability appraisal of shifting cultivation in the Chittagong Hill Tracts of Bangladesh. Ambio, 32(2), 118–123.",
+                    "Saha, P. S., & Dewan, J. (2026, 7 August). Century-old jhum cultivation in crisis. Prothom Alo.",
+                    "Rahaman, S. (2026, 24 November). Jhum cultivation shrinks 19% in CHT over 5 years, raising food insecurity risks. The Business Standard.",
+                    "Tayeb, T. (2026, 2 December) & CU Correspondent (2026, 28 November). CHT peace accord implementation assessments (Government 65/72 vs. PCJSS ~two-thirds incomplete). The Daily Star.",
+                    "Observer Online Report. (2026, 2 December). CHT Land Commission fails to settle a single case in 27 years (22,468 petitions pending). The Daily Observer.",
                     "Adnan, S. & Dastidar, R. (2011). Alienation of the Lands of Indigenous Peoples in the Chittagong Hill Tracts of Bangladesh. Chittagong Hill Tracts Commission.",
                     "Conklin, H.C. (1957). Hanunoo Agriculture: A Report on an Integral System of Shifting Cultivation in the Philippines. FAO Forestry Development Paper No. 12.",
-                    "Fox, J., Castella, J.-C., & Ziegler, A.D. (2014). Swidden, rubber and carbon: Can REDD+ work for people and the environment in Montane Mainland Southeast Asia? Global Environmental Change, 29, 318–326. https://doi.org/10.1016/j.gloenvcha.2013.05.011",
+                    "Fox, J., Castella, J.-C., & Ziegler, A.D. (2014). Swidden, rubber and carbon. Global Environmental Change, 29, 318–326.",
+                    "Matisoff, J. A. (2013). Re-examining the genetic position of Jingpho: Putting flesh on the bones of the Jingpho/Luish relationship. Linguistics of the Tibeto-Burman Area, 36(2), 15–92.",
                     "Lambin, E.F., Turner, B.L., Geist, H.J., et al. (2001). The causes of land-use and land-cover change. Global Environmental Change, 11(4), 261–269.",
                     "Mertz, O., Padoch, C., Fox, J., et al. (2009). Swidden change in Southeast Asia. Human Ecology, 37(3), 259–264.",
-                    "Roy, R. C. K. (2000). Land Rights of the Indigenous Peoples of the Chittagong Hill Tracts, Bangladesh. Copenhagen: International Work Group for Indigenous Affairs. [Author attribution to be verified: often mis-cited as Raja Devasish Roy.]",
+                    "Roy, R. C. K. (2000). Land Rights of the Indigenous Peoples of the Chittagong Hill Tracts, Bangladesh. Copenhagen: IWGIA.",
                     "Scott, J.C. (2009). The Art of Not Being Governed. Yale University Press.",
-                    "Bangladesh Bureau of Statistics (BBS). (2022). Population and Housing Census 2022.",
                   ].map((ref, i) => (
                     <li key={i} className="flex gap-3">
                       <span className="font-mono-folio pt-0.5 text-xs font-semibold text-emerald-800">

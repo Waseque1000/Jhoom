@@ -133,16 +133,16 @@ export default function Navbar({
           {activePage === "/" && (
             <>
               <a
-                href="#jhum"
+                href="#census-charts"
                 className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100 hover:text-stone-900"
               >
-                {isEnglish ? "Jhum Cycle" : "জুম চক্র"}
+                {isEnglish ? "Charts & Data" : "চার্ট ও পরিসংখ্যান"}
               </a>
               <a
-                href="#chapter4"
+                href="#communities"
                 className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100 hover:text-stone-900"
               >
-                {isEnglish ? "Field Data" : "মাঠ উপাত্ত"}
+                {isEnglish ? "11 Communities" : "১১ সম্প্রদায়"}
               </a>
             </>
           )}
