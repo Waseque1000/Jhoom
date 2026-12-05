@@ -195,6 +195,7 @@ const TOC_ITEMS = [
   { id: "census-tables", code: "TBL", bn: "সম্পূর্ণ পরিসংখ্যান সারণি", en: "All Census Tables" },
   { id: "communities", code: "11+", bn: "১১ ক্ষুদ্র নৃগোষ্ঠী", en: "11 Communities" },
   { id: "culture", code: "CULT", bn: "সংস্কৃতি, পর্যটন ও চুক্তি", en: "Culture & Accord" },
+  { id: "personalities", code: "WHO", bn: "বিশিষ্ট ও জনপ্রিয় ব্যক্তিত্ব", en: "Notable People" },
   { id: "full-chronology", code: "HIST", bn: "কালানুক্রম ও গবেষণা সূচি", en: "Chronology & Gaps" },
   { id: "glossary", code: "GLOS", bn: "পরিভাষা ও চেকলিস্ট", en: "Glossary & Checklist" },
   { id: "jhum", code: "01", bn: "জুম চাষ চক্র", en: "Jhum Cycle" },

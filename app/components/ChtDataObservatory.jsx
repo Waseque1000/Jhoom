@@ -38,6 +38,7 @@ import {
   TOURISM_HERITAGE_SITES,
   FULL_CHRONOLOGY,
   CULTURAL_PILLARS,
+  NOTABLE_PERSONALITIES,
   FUTURE_RESEARCH_AGENDA,
   GLOSSARY_TERMS,
   RESEARCH_CHECKLIST,
@@ -63,10 +64,43 @@ const FAMILY_FILTERS = [
   { id: "OTHER", en: "Mru & Luish (2)", bn: "ম্রু ও লুইশ (২)" },
 ];
 
+const PERSON_FILTERS = [
+  { id: "ALL", bn: "সকল ব্যক্তিত্ব (১৬)", en: "All (16)" },
+  { id: "customary", bn: "রীতিগত নেতৃত্ব (৪)", en: "Customary Chiefs (4)" },
+  { id: "politics", bn: "রাজনীতি ও অধিকার (৪)", en: "Politics & Rights (4)" },
+  { id: "spiritual", bn: "আধ্যাত্মিক (২)", en: "Spiritual (2)" },
+  { id: "sports", bn: "ক্রীড়া তারকা (৩)", en: "Sports Icons (3)" },
+  { id: "arts", bn: "শিল্প ও সাহিত্য (৩)", en: "Arts & Literature (3)" },
+];
+
+const PERSON_TONES = {
+  customary: {
+    avatar: "bg-emerald-900 text-amber-300",
+    badge: "bg-emerald-100 text-emerald-900 border-emerald-200",
+  },
+  politics: {
+    avatar: "bg-teal-900 text-white",
+    badge: "bg-teal-50 text-teal-900 border-teal-200",
+  },
+  spiritual: {
+    avatar: "bg-amber-700 text-white",
+    badge: "bg-amber-100 text-amber-950 border-amber-200",
+  },
+  sports: {
+    avatar: "bg-emerald-700 text-white",
+    badge: "bg-emerald-50 text-emerald-900 border-emerald-300",
+  },
+  arts: {
+    avatar: "bg-stone-900 text-amber-300",
+    badge: "bg-stone-100 text-stone-800 border-stone-300",
+  },
+};
+
 export default function ChtDataObservatory({ isEnglish = false }) {
   const [districtChartMode, setDistrictChartMode] = useState("total");
   const [literacyChartMode, setLiteracyChartMode] = useState("sex");
   const [familyFilter, setFamilyFilter] = useState("ALL");
+  const [personFilter, setPersonFilter] = useState("ALL");
   const [checkedItems, setCheckedItems] = useState({});
 
   const filteredCommunities =
@@ -77,6 +111,11 @@ export default function ChtDataObservatory({ isEnglish = false }) {
           (c) => c.family === "Mruic / Distinct" || c.family === "Luish"
         )
       : ELEVEN_COMMUNITIES.filter((c) => c.family === familyFilter);
+
+  const filteredPeople =
+    personFilter === "ALL"
+      ? NOTABLE_PERSONALITIES
+      : NOTABLE_PERSONALITIES.filter((p) => p.category === personFilter);
 
   const toggleCheck = (idx) =>
     setCheckedItems((prev) => ({ ...prev, [idx]: !prev[idx] }));
@@ -1233,6 +1272,93 @@ export default function ChtDataObservatory({ isEnglish = false }) {
             </div>
           </div>
         </Reveal>
+      </section>
+
+      {/* ══ SECTION G2 · NOTABLE & POPULAR PERSONALITIES OF THE CHT ══ */}
+      <section id="personalities" className="scroll-mt-24 space-y-6">
+        <Reveal>
+          <div className="border-b border-stone-200 pb-4">
+            <p className="font-mono-folio text-xs font-semibold uppercase tracking-widest text-emerald-800">
+              {isEnglish
+                ? "NOTABLE & POPULAR FIGURES · LEADERSHIP, SPIRITUALITY, SPORTS & ARTS"
+                : "পার্বত্য চট্টগ্রামের বরেণ্য ও জনপ্রিয় ব্যক্তিত্ব · নেতৃত্ব, ধর্ম, ক্রীড়া ও শিল্প-সাহিত্য"}
+            </p>
+            <h2 className="font-display mt-1 text-3xl font-semibold text-stone-900 sm:text-4xl">
+              {isEnglish
+                ? "Prominent Personalities of the Chittagong Hill Tracts"
+                : "পার্বত্য চট্টগ্রামের বিশিষ্ট ও জনপ্রিয় ব্যক্তিত্বসমূহ"}
+            </h2>
+            <p className="mt-2 text-stone-600">
+              {isEnglish
+                ? "Customary circle chiefs, political and human-rights leaders, revered spiritual teachers, SAFF champion footballers, and Ekushey Padak artists representing Rangamati, Bandarban, and Khagrachhari."
+                : "রাঙামাটি, বান্দরবান ও খাগড়াছড়ির রীতিগত সার্কেল প্রধান, রাজনৈতিক ও মানবাধিকার নেতা, বৌদ্ধ ধর্মগুরু, সাফ চ্যাম্পিয়ন ফুটবলার এবং একুশে পদকপ্রাপ্ত শিল্পী ও সাহিত্যিক।"}
+            </p>
+          </div>
+        </Reveal>
+
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap gap-2">
+          {PERSON_FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              onClick={() => setPersonFilter(f.id)}
+              className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+                personFilter === f.id
+                  ? "border-emerald-900 bg-emerald-900 text-white shadow-2xs"
+                  : "border-stone-200 bg-white text-stone-700 hover:border-emerald-600 hover:text-emerald-900"
+              }`}
+            >
+              {isEnglish ? f.en : f.bn}
+            </button>
+          ))}
+        </div>
+
+        {/* Personalities Grid */}
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {filteredPeople.map((p, idx) => {
+            const tone = PERSON_TONES[p.category] || PERSON_TONES.customary;
+            return (
+              <Reveal key={p.id} delay={(idx % 3) * 45}>
+                <article className="flex h-full flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs transition duration-300 hover:-translate-y-0.5 hover:border-emerald-600 hover:shadow-md">
+                  <div>
+                    <div className="flex items-start gap-3.5">
+                      <div
+                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-display text-lg font-bold shadow-xs ${tone.avatar}`}
+                      >
+                        {p.initials}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <span
+                          className={`inline-block rounded-full border px-2 py-0.5 font-mono-folio text-[10px] font-semibold ${tone.badge}`}
+                        >
+                          {isEnglish ? p.categoryEn : p.categoryBn}
+                        </span>
+                        <h3 className="font-display mt-1 text-lg font-semibold leading-snug text-stone-900">
+                          {isEnglish ? p.nameEn : p.nameBn}
+                        </h3>
+                        <p className="text-xs font-medium text-emerald-800">
+                          {isEnglish ? p.roleEn : p.roleBn}
+                        </p>
+                      </div>
+                    </div>
+
+                    <p className="mt-3.5 text-sm leading-relaxed text-stone-700">
+                      {isEnglish ? p.bioEn : p.bioBn}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3 font-mono-folio text-[11px] text-stone-600">
+                    <span>
+                      {p.districtBn} · {p.communityBn}
+                    </span>
+                    <span className="font-semibold text-stone-800">{p.eraBn}</span>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
       </section>
 
       {/* ══ SECTION H · FULL CHRONOLOGY, FUTURE RESEARCH AGENDA, GLOSSARY & CHECKLIST ══ */}

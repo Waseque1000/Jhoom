@@ -1,29 +1,32 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 
 const DISTRICTS = [
   {
     href: "/rangamati",
-    bn: "রাঙ্গামাটি",
+    bn: "রাঙামাটি",
     en: "Rangamati",
-    metaBn: "চাকমা সার্কেল · ৬,১১৬ কিমি²",
-    metaEn: "Chakma Circle · 6,116 km²",
-  },
-  {
-    href: "/khagrachhari",
-    bn: "খাগড়াছড়ি",
-    en: "Khagrachhari",
-    metaBn: "মং সার্কেল · ২,৭৪৯ কিমি²",
-    metaEn: "Mong Circle · 2,749 km²",
+    metaBn: "চাকমা সার্কেল · জনসংখ্যা ৬,৪৭,৫৮৬",
+    metaEn: "Chakma Circle · Pop. 647,586",
+    dot: "bg-emerald-700",
   },
   {
     href: "/bandarban",
     bn: "বান্দরবান",
     en: "Bandarban",
-    metaBn: "বোমাং সার্কেল · ৪,৪৭৯ কিমি²",
-    metaEn: "Bohmong Circle · 4,479 km²",
+    metaBn: "বোমাং সার্কেল · জনসংখ্যা ৪,৮১,১০৬",
+    metaEn: "Bohmong Circle · Pop. 481,106",
+    dot: "bg-amber-600",
+  },
+  {
+    href: "/khagrachhari",
+    bn: "খাগড়াছড়ি",
+    en: "Khagrachhari",
+    metaBn: "মং সার্কেল · জনসংখ্যা ৭,১৪,১১৯",
+    metaEn: "Mong Circle · Pop. 714,119",
+    dot: "bg-teal-600",
   },
 ];
 
@@ -33,9 +36,11 @@ export default function Navbar({
   onLanguageChange,
 }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [districtsOpen, setDistrictsOpen] = useState(false);
   const [internalLang, setInternalLang] = useState("bn");
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
+  const dropdownRef = useRef(null);
 
   const language = controlledLang ?? internalLang;
   const isEnglish = language === "en";
@@ -62,7 +67,7 @@ export default function Navbar({
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 16);
+      setScrolled(y > 12);
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       setProgress(docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0);
@@ -72,175 +77,204 @@ export default function Navbar({
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const onOutsideClick = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setDistrictsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutsideClick);
+    return () => document.removeEventListener("mousedown", onOutsideClick);
+  }, []);
+
   const isDistrictActive = DISTRICTS.some((d) => d.href === activePage);
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-stone-200 bg-white/95 shadow-sm backdrop-blur-xl"
-          : "border-stone-200/80 bg-white/90 backdrop-blur-md"
+          ? "border-b border-stone-200/90 bg-white/92 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.08)] backdrop-blur-xl"
+          : "border-b border-stone-200/70 bg-white/95 backdrop-blur-md"
       }`}
     >
-      {/* Clean top botanical accent bar */}
-      <div className="h-1 w-full bg-gradient-to-r from-emerald-800 via-emerald-600 to-teal-600" />
-
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
-        {/* ── Masthead Brand ── */}
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        {/* ── Left: Clean Brand Identity ── */}
         <Link
           href="/"
-          className="group flex items-center gap-3.5 text-stone-900"
-          aria-label={isEnglish ? "Go to Monograph Home" : "মূল মনোগ্রাফে যান"}
+          className="group flex shrink-0 items-center gap-3 text-stone-900"
+          aria-label={isEnglish ? "Jhoom CHT Monograph Home" : "জুম গবেষণা মূল পাতা"}
         >
-          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-900 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
-            <span className="font-display text-lg font-bold leading-none">
-              জ
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-950 font-display text-lg font-bold text-amber-300 shadow-xs transition-transform duration-200 group-hover:scale-105">
+            জ
+          </span>
+          <div className="leading-tight">
+            <span className="font-display block text-[17px] font-semibold tracking-tight text-stone-900">
+              {isEnglish ? "Jhoom" : "জুম গবেষণা"}
             </span>
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="font-display text-base font-semibold tracking-tight text-stone-900 sm:text-lg">
-                {isEnglish ? "Jhoom · CHT Atlas" : "জুম ও পার্বত্য চট্টগ্রাম"}
-              </span>
-              <span className="hidden rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono-folio text-[10px] font-semibold uppercase tracking-wider text-emerald-800 xl:inline-block">
-                2024 Monograph
-              </span>
-            </div>
-            <p className="hidden text-xs text-stone-600 sm:block">
-              {isEnglish
-                ? "Sociology & Political Ecology · Dhaka College"
-                : "সমাজবিজ্ঞান ও রাজনৈতিক বাস্তুবিদ্যা · ঢাকা কলেজ"}
-            </p>
+            <span className="hidden text-[11px] font-medium text-stone-500 sm:block">
+              {isEnglish ? "Chittagong Hill Tracts" : "পার্বত্য চট্টগ্রাম আর্কাইভ"}
+            </span>
           </div>
         </Link>
 
-        {/* ── Desktop Primary Navigation ── */}
+        {/* ── Center: Clean Floating Pill Navigation ── */}
         <nav
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center lg:flex"
           aria-label={isEnglish ? "Primary navigation" : "প্রধান ন্যাভিগেশন"}
         >
-          <Link
-            href="/"
-            className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-              activePage === "/"
-                ? "bg-emerald-900 text-white"
-                : "text-stone-700 hover:bg-stone-100 hover:text-stone-900"
-            }`}
-          >
-            {isEnglish ? "Thesis Monograph" : "মূল থিসিস"}
-          </Link>
-
-          {activePage === "/" && (
-            <>
-              <a
-                href="#census-charts"
-                className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100 hover:text-stone-900"
-              >
-                {isEnglish ? "Charts & Data" : "চার্ট ও পরিসংখ্যান"}
-              </a>
-              <a
-                href="#communities"
-                className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100 hover:text-stone-900"
-              >
-                {isEnglish ? "11 Communities" : "১১ সম্প্রদায়"}
-              </a>
-            </>
-          )}
-
-          {/* Districts Dropdown */}
-          <div className="group relative">
-            <button
-              type="button"
-              className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-                isDistrictActive
-                  ? "bg-emerald-900 text-white"
-                  : "text-stone-700 hover:bg-stone-100 hover:text-stone-900"
+          <div className="flex items-center gap-1 rounded-full border border-stone-200/90 bg-stone-100/80 p-1">
+            <Link
+              href="/"
+              className={`rounded-full px-4 py-1.5 text-[13.5px] font-medium transition-all ${
+                activePage === "/"
+                  ? "bg-emerald-950 text-white shadow-xs"
+                  : "text-stone-700 hover:bg-white hover:text-stone-950"
               }`}
             >
-              <span>{isEnglish ? "Hill Districts" : "তিন পার্বত্য জেলা"}</span>
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="opacity-75 transition-transform duration-200 group-hover:rotate-180"
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
+              {isEnglish ? "Home" : "মূল পাতা"}
+            </Link>
 
-            <div className="invisible absolute left-0 top-full z-50 w-72 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
-              <div className="rounded-2xl border border-stone-200 bg-white p-2 shadow-xl">
-                <p className="px-3 py-1.5 font-mono-folio text-[10px] font-semibold uppercase tracking-widest text-stone-500">
-                  {isEnglish ? "District Gazetteers" : "জেলা প্রোফাইল ও পরিসংখ্যান"}
-                </p>
-                {DISTRICTS.map((d) => {
-                  const active = activePage === d.href;
-                  return (
-                    <Link
-                      key={d.href}
-                      href={d.href}
-                      className={`flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors ${
-                        active
-                          ? "bg-emerald-50 text-emerald-950"
-                          : "text-stone-900 hover:bg-stone-50"
-                      }`}
-                    >
-                      <div>
-                        <p className="text-sm font-semibold">
-                          {isEnglish ? d.en : d.bn}
-                        </p>
-                        <p className="text-xs text-stone-600">
-                          {isEnglish ? d.metaEn : d.metaBn}
-                        </p>
-                      </div>
-                      <span className="font-mono-folio text-xs font-bold text-emerald-700">
-                        →
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
+            <a
+              href={activePage === "/" ? "#census-charts" : "/#census-charts"}
+              className="rounded-full px-4 py-1.5 text-[13.5px] font-medium text-stone-700 transition-all hover:bg-white hover:text-stone-950"
+            >
+              {isEnglish ? "Data & Charts" : "পরিসংখ্যান"}
+            </a>
+
+            <a
+              href={activePage === "/" ? "#personalities" : "/#personalities"}
+              className="rounded-full px-4 py-1.5 text-[13.5px] font-medium text-stone-700 transition-all hover:bg-white hover:text-stone-950"
+            >
+              {isEnglish ? "People" : "ব্যক্তিত্ব"}
+            </a>
+
+            {/* Districts Dropdown (Hover + Click) */}
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={() => setDistrictsOpen(true)}
+              onMouseLeave={() => setDistrictsOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setDistrictsOpen((o) => !o)}
+                aria-expanded={districtsOpen}
+                className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13.5px] font-medium transition-all ${
+                  isDistrictActive
+                    ? "bg-emerald-950 text-white shadow-xs"
+                    : "text-stone-700 hover:bg-white hover:text-stone-950"
+                }`}
+              >
+                <span>{isEnglish ? "Districts" : "জেলাসমূহ"}</span>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={`opacity-70 transition-transform duration-200 ${
+                    districtsOpen ? "rotate-180" : ""
+                  }`}
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+
+              {districtsOpen && (
+                <div className="absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-2.5">
+                  <div className="rounded-2xl border border-stone-200 bg-white p-2 shadow-xl shadow-stone-900/10">
+                    {DISTRICTS.map((d) => {
+                      const active = activePage === d.href;
+                      return (
+                        <Link
+                          key={d.href}
+                          href={d.href}
+                          onClick={() => setDistrictsOpen(false)}
+                          className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                            active
+                              ? "bg-emerald-50 text-emerald-950"
+                              : "text-stone-900 hover:bg-stone-50"
+                          }`}
+                        >
+                          <span
+                            className={`h-2.5 w-2.5 shrink-0 rounded-full ${d.dot}`}
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-semibold">
+                              {isEnglish ? d.en : d.bn}
+                            </p>
+                            <p className="text-[11px] text-stone-500">
+                              {isEnglish ? d.metaEn : d.metaBn}
+                            </p>
+                          </div>
+                          <span className="font-mono-folio text-xs text-stone-400">
+                            →
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
 
-          <Link
-            href="/research"
-            className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-              activePage === "/research"
-                ? "bg-emerald-900 text-white"
-                : "text-stone-700 hover:bg-stone-100 hover:text-stone-900"
-            }`}
-          >
-            <span>{isEnglish ? "Knowledge Base" : "গবেষণা জ্ঞানভাণ্ডার"}</span>
-            <span
-              className={`rounded px-1.5 py-0.5 font-mono-folio text-[10px] font-semibold ${
+            <Link
+              href="/research"
+              className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13.5px] font-medium transition-all ${
                 activePage === "/research"
-                  ? "bg-emerald-700 text-white"
-                  : "bg-emerald-100 text-emerald-900"
+                  ? "bg-emerald-950 text-white shadow-xs"
+                  : "text-stone-700 hover:bg-white hover:text-stone-950"
               }`}
             >
-              17
-            </span>
-          </Link>
+              <span>{isEnglish ? "Archive" : "জ্ঞানভাণ্ডার"}</span>
+              <span
+                className={`rounded-full px-1.5 py-0.5 font-mono-folio text-[10px] font-semibold leading-none ${
+                  activePage === "/research"
+                    ? "bg-emerald-800 text-amber-300"
+                    : "bg-emerald-100 text-emerald-900"
+                }`}
+              >
+                17
+              </span>
+            </Link>
+          </div>
         </nav>
 
-        {/* ── Right Controls ── */}
-        <div className="flex items-center gap-2.5">
-          {/* Segmented Language Switch */}
+        {/* ── Right: Minimal Search + Language Toggle ── */}
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            href="/research"
+            aria-label={isEnglish ? "Search archive" : "আর্কাইভ খুঁজুন"}
+            title={isEnglish ? "Search 17-chapter archive" : "১৭ অধ্যায়ের আর্কাইভ খুঁজুন"}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-stone-50 text-stone-600 transition hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-900"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </Link>
+
           <div
             role="group"
             aria-label="Language switcher"
-            className="inline-flex items-center rounded-lg border border-stone-200 bg-stone-100 p-0.5 text-xs font-semibold"
+            className="inline-flex h-9 items-center rounded-full border border-stone-200 bg-stone-100 p-0.5 text-xs font-semibold"
           >
             <button
               type="button"
               onClick={() => toggleLanguage("bn")}
-              className={`rounded-md px-2.5 py-1 transition-all ${
+              className={`rounded-full px-3 py-1 transition-all ${
                 !isEnglish
                   ? "bg-white text-emerald-950 shadow-xs"
                   : "text-stone-600 hover:text-stone-900"
@@ -251,7 +285,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => toggleLanguage("en")}
-              className={`rounded-md px-2.5 py-1 font-mono-folio text-[11px] transition-all ${
+              className={`rounded-full px-3 py-1 font-mono-folio text-[11px] transition-all ${
                 isEnglish
                   ? "bg-white text-emerald-950 shadow-xs"
                   : "text-stone-600 hover:text-stone-900"
@@ -261,45 +295,27 @@ export default function Navbar({
             </button>
           </div>
 
-          {activePage === "/research" ? (
-            <Link
-              href="/"
-              className="hidden items-center gap-1.5 rounded-lg bg-emerald-800 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700 md:inline-flex"
-            >
-              <span>{isEnglish ? "Read Thesis" : "মূল থিসিস পড়ুন"}</span>
-              <span aria-hidden="true">↗</span>
-            </Link>
-          ) : (
-            <Link
-              href="/research"
-              className="hidden items-center gap-1.5 rounded-lg bg-emerald-900 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-800 md:inline-flex"
-            >
-              <span>{isEnglish ? "Explore Archive" : "আর্কাইভ অনুসন্ধান"}</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          )}
-
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Button */}
           <button
             type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-800 transition hover:bg-stone-100 lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-800 transition hover:bg-stone-100 lg:hidden"
             onClick={() => setMobileNavOpen((open) => !open)}
             aria-expanded={mobileNavOpen}
-            aria-label={isEnglish ? "Toggle menu" : "মেনু টগল করুন"}
+            aria-label={isEnglish ? "Toggle menu" : "মেনু খুলুন"}
           >
             <div className="flex w-4 flex-col items-center justify-center gap-1">
               <span
-                className={`block h-0.5 w-full bg-current transition-all duration-200 ${
+                className={`block h-0.5 w-full rounded-full bg-current transition-all duration-200 ${
                   mobileNavOpen ? "translate-y-1.5 rotate-45" : ""
                 }`}
               />
               <span
-                className={`block h-0.5 w-full bg-current transition-all duration-200 ${
+                className={`block h-0.5 w-full rounded-full bg-current transition-all duration-200 ${
                   mobileNavOpen ? "opacity-0" : "opacity-100"
                 }`}
               />
               <span
-                className={`block h-0.5 w-full bg-current transition-all duration-200 ${
+                className={`block h-0.5 w-full rounded-full bg-current transition-all duration-200 ${
                   mobileNavOpen ? "-translate-y-1.5 -rotate-45" : ""
                 }`}
               />
@@ -308,65 +324,44 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Reading progress hairline */}
-      <div className="h-0.5 w-full bg-transparent">
+      {/* Subtle reading progress bar (visible only while scrolling) */}
+      <div className="h-[2px] w-full bg-transparent">
         <div
-          className="h-full bg-emerald-600 transition-all duration-150 ease-out"
-          style={{ width: `${progress}%` }}
+          className="h-full bg-emerald-700 transition-all duration-150 ease-out"
+          style={{ width: `${scrolled ? progress : 0}%` }}
         />
       </div>
 
-      {/* ── Mobile Navigation Drawer ── */}
+      {/* ── Mobile Slide Drawer ── */}
       {mobileNavOpen && (
         <div className="border-t border-stone-200 bg-white px-4 py-5 shadow-xl lg:hidden">
           <nav className="mx-auto max-w-7xl space-y-5">
-            <div>
-              <p className="px-2 font-mono-folio text-[10px] font-semibold uppercase tracking-widest text-stone-500">
-                {isEnglish ? "Monograph & Archive" : "থিসিস ও আর্কাইভ"}
-              </p>
-              <div className="mt-2 grid gap-1">
+            <div className="grid gap-1">
+              {[
+                { href: "/", bn: "মূল পাতা", en: "Home" },
+                { href: "/#census-charts", bn: "পরিসংখ্যান ও চার্ট", en: "Data & Charts" },
+                { href: "/#communities", bn: "১১টি ক্ষুদ্র নৃগোষ্ঠী", en: "11 Communities" },
+                { href: "/#personalities", bn: "বিশিষ্ট ও জনপ্রিয় ব্যক্তিত্ব", en: "Notable People" },
+                { href: "/research", bn: "গবেষণা জ্ঞানভাণ্ডার (১৭ অধ্যায়)", en: "Research Archive (17)" },
+              ].map((item) => (
                 <Link
-                  href="/"
+                  key={item.href}
+                  href={item.href}
                   onClick={() => setMobileNavOpen(false)}
-                  className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold ${
-                    activePage === "/"
-                      ? "bg-emerald-900 text-white"
-                      : "text-stone-900 hover:bg-stone-100"
+                  className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                    activePage === item.href
+                      ? "bg-emerald-950 font-semibold text-white"
+                      : "text-stone-800 hover:bg-stone-100"
                   }`}
                 >
-                  <span>{isEnglish ? "Main Thesis Monograph" : "মূল গবেষণা থিসিস"}</span>
-                  <span className="font-mono-folio text-xs opacity-75">CH 1–5</span>
+                  {isEnglish ? item.en : item.bn}
                 </Link>
-                <Link
-                  href="/research"
-                  onClick={() => setMobileNavOpen(false)}
-                  className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold ${
-                    activePage === "/research"
-                      ? "bg-emerald-900 text-white"
-                      : "text-stone-900 hover:bg-stone-100"
-                  }`}
-                >
-                  <span>
-                    {isEnglish
-                      ? "CHT Research Knowledge Base"
-                      : "পার্বত্য চট্টগ্রাম জ্ঞানভাণ্ডার"}
-                  </span>
-                  <span
-                    className={`rounded px-2 py-0.5 font-mono-folio text-[10px] ${
-                      activePage === "/research"
-                        ? "bg-emerald-700 text-white"
-                        : "bg-emerald-100 text-emerald-900"
-                    }`}
-                  >
-                    17 Chapters
-                  </span>
-                </Link>
-              </div>
+              ))}
             </div>
 
-            <div>
+            <div className="border-t border-stone-200 pt-4">
               <p className="px-2 font-mono-folio text-[10px] font-semibold uppercase tracking-widest text-stone-500">
-                {isEnglish ? "Hill District Profiles" : "তিন পার্বত্য জেলা"}
+                {isEnglish ? "Three Hill Districts" : "তিন পার্বত্য জেলা"}
               </p>
               <div className="mt-2 grid gap-2 sm:grid-cols-3">
                 {DISTRICTS.map((d) => (
@@ -374,18 +369,21 @@ export default function Navbar({
                     key={d.href}
                     href={d.href}
                     onClick={() => setMobileNavOpen(false)}
-                    className={`rounded-xl border px-3 py-2.5 ${
+                    className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 ${
                       activePage === d.href
                         ? "border-emerald-700 bg-emerald-50 text-emerald-950"
                         : "border-stone-200 bg-stone-50 text-stone-900"
                     }`}
                   >
-                    <p className="text-sm font-semibold">
-                      {isEnglish ? d.en : d.bn}
-                    </p>
-                    <p className="mt-0.5 text-xs text-stone-600">
-                      {isEnglish ? d.metaEn : d.metaBn}
-                    </p>
+                    <span className={`h-2 w-2 rounded-full ${d.dot}`} />
+                    <div>
+                      <p className="text-sm font-semibold">
+                        {isEnglish ? d.en : d.bn}
+                      </p>
+                      <p className="text-[11px] text-stone-500">
+                        {isEnglish ? d.metaEn : d.metaBn}
+                      </p>
+                    </div>
                   </Link>
                 ))}
               </div>
