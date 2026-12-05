@@ -6,12 +6,12 @@ import { rehypeHeadingIds } from "@/lib/research-slug";
 const ANCHOR_PREFIX = "#__anchor__";
 
 const TAG_STYLES = {
-  "[Verified]": "bg-emerald-100 text-emerald-800 border-emerald-200",
-  "[Estimate]": "bg-sky-100 text-sky-800 border-sky-200",
-  "[Disputed]": "bg-amber-100 text-amber-900 border-amber-200",
-  "[Allegation]": "bg-orange-100 text-orange-900 border-orange-200",
-  "[Unverified]": "bg-rose-100 text-rose-800 border-rose-200",
-  "[Data gap]": "bg-slate-200 text-slate-700 border-slate-300",
+  "[Verified]": "bg-emerald-100 text-emerald-900 border-emerald-300",
+  "[Estimate]": "bg-sky-100 text-sky-900 border-sky-300",
+  "[Disputed]": "bg-amber-100 text-amber-950 border-amber-300",
+  "[Allegation]": "bg-orange-100 text-orange-950 border-orange-300",
+  "[Unverified]": "bg-rose-100 text-rose-900 border-rose-300",
+  "[Data gap]": "bg-stone-200 text-stone-800 border-stone-300",
 };
 
 // Links between knowledge-base files ("02-history.md#kaptai") become site routes.
@@ -41,7 +41,7 @@ const components = {
     if (typeof text === "string" && TAG_STYLES[text]) {
       return (
         <span
-          className={`inline-block rounded-full border px-2 py-0 text-[0.72em] font-semibold align-middle leading-5 whitespace-nowrap ${TAG_STYLES[text]}`}
+          className={`font-mono-folio inline-block whitespace-nowrap rounded-full border px-2 py-0 text-[0.7em] font-semibold leading-5 align-middle ${TAG_STYLES[text]}`}
         >
           {text.slice(1, -1)}
         </span>
@@ -61,7 +61,11 @@ const components = {
 export default function Markdown({ children, className = "" }) {
   return (
     <div className={`kb-prose ${className}`.trim()}>
-      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHeadingIds]} components={components}>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeHeadingIds]}
+        components={components}
+      >
         {children}
       </ReactMarkdown>
     </div>

@@ -1,23 +1,26 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 
-const notoSansBengali = Noto_Sans_Bengali({
-  subsets: ["latin", "bengali"],
-  display: "swap",
-  weight: ["300", "400", "600", "700"],
-});
-
 export const metadata: Metadata = {
-  title: "বাংলাদেশে জুম চাষ গবেষণা | Jhum Cultivation & Environmental Impact Research",
+  title: "জুম চাষ ও পার্বত্য চট্টগ্রাম গবেষণা | Jhum & CHT Political Ecology Atlas",
   description:
-    "পার্বত্য চট্টগ্রামে জুম চাষের পরিবেশগত প্রভাব, বন উজাড়, ভূমি ক্ষয়, জীববৈচিত্র্যের ক্ষতি এবং টেকসই বিকল্প কৃষি নিয়ে একটি সম্পূর্ণ গবেষণাভিত্তিক থিসিস ওয়েবসাইট। Research on shifting cultivation in Bangladesh's Chittagong Hill Tracts.",
+    "পার্বত্য চট্টগ্রামে জুম চাষ, ভূমি অধিকার, রাজনৈতিক বাস্তুবিদ্যা এবং টেকসই বিকল্প কৃষি নিয়ে একটি মাঠপর্যায়ের সমাজতাত্ত্বিক থিসিস ও গবেষণা জ্ঞানভাণ্ডার। Sociological monograph and 17-chapter sourced knowledge base on Bangladesh's Chittagong Hill Tracts.",
   keywords: [
-    "জুম চাষ", "Jhum cultivation", "shifting cultivation", "পার্বত্য চট্টগ্রাম",
-    "Chittagong Hill Tracts", "বন উজাড়", "deforestation", "ভূমি ক্ষয়", "soil erosion",
-    "জীববৈচিত্র্য", "biodiversity", "টেকসই কৃষি", "sustainable agriculture",
-    "রাঙ্গামাটি", "খাগড়াছড়ি", "বান্দরবান", "Bangladesh environment", "thesis",
+    "জুম চাষ",
+    "Jhum cultivation",
+    "shifting cultivation",
+    "পার্বত্য চট্টগ্রাম",
+    "Chittagong Hill Tracts",
+    "political ecology",
+    "ভূমি ক্ষয়",
+    "soil erosion",
+    "কাপ্তাই বাঁধ",
+    "Kaptai Dam",
+    "রাঙ্গামাটি",
+    "খাগড়াছড়ি",
+    "বান্দরবান",
+    "Bangladesh sociology thesis",
   ],
   authors: [{ name: "Waseque Arafat", url: "https://github.com/Waseque1000" }],
   creator: "Waseque Arafat",
@@ -31,16 +34,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "bn_BD",
     alternateLocale: "en_US",
-    title: "বাংলাদেশে জুম চাষ গবেষণা | Jhum Cultivation Research",
+    title: "জুম চাষ ও পার্বত্য চট্টগ্রাম গবেষণা | Jhum & CHT Monograph",
     description:
-      "পার্বত্য চট্টগ্রামে জুম চাষের পরিবেশগত প্রভাব ও টেকসই বিকল্প নিয়ে গবেষণা। Environmental impact of shifting cultivation in Bangladesh.",
-    siteName: "Jhum Cultivation Research",
+      "পার্বত্য চট্টগ্রামে স্থানান্তরিত কৃষি, কাপ্তাই বাঁধ ও রাজনৈতিক বাস্তুবিদ্যা নিয়ে মাঠপর্যায়ের সমাজতাত্ত্বিক গবেষণা ও ১৭ অধ্যায়ের জ্ঞানভাণ্ডার।",
+    siteName: "Jhoom — CHT Field Monograph & Atlas",
   },
   twitter: {
     card: "summary_large_image",
-    title: "জুম চাষ ও পরিবেশ বিপর্যয় | Jhum & Environment",
+    title: "জুম চাষ ও পার্বত্য চট্টগ্রাম গবেষণা | Jhoom CHT Monograph",
     description:
-      "বাংলাদেশের পার্বত্য অঞ্চলে জুম চাষের পরিবেশগত প্রভাব নিয়ে একটি সম্পূর্ণ গবেষণা।",
+      "বাংলাদেশের পার্বত্য অঞ্চলে জুম চাষ, ভূমি অধিকার ও পরিবেশগত পরিবর্তন নিয়ে সমাজতাত্ত্বিক গবেষণা।",
   },
   icons: {
     icon: "/icon.svg",
@@ -54,6 +57,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light",
+  themeColor: "#0f291e",
 };
 
 export default function RootLayout({
@@ -63,8 +67,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="bn">
-      <head />
-      <body className={`${notoSansBengali.className} antialiased bg-slate-100`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased selection:bg-emerald-800 selection:text-white">
         {children}
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
