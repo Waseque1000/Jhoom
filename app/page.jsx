@@ -19,9 +19,9 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-// Source: Estimated trend from Bangladesh Forest Department reports and
-// remote-sensing studies (Gain et al., 2017; BBS, 2022). Verify against
-// official Forest Department data before finalising.
+// ILLUSTRATIVE ONLY: no traceable source. "Gain et al., 2017" could not be
+// identified and BBS 2022 has no forest data (research/site-data-audit.md).
+// Replace with a sourced series (e.g. Bangladesh Forest Inventory) before use.
 const forestData = [
   { year: "২০০০", loss: 14 },
   { year: "২০০৫", loss: 20 },
@@ -64,7 +64,7 @@ const hillsImages = [
     src: "/kaptai-lake.jpg",
     alt: "কাপ্তাই হ্রদ, রাঙ্গামাটি",
     caption:
-      "কাপ্তাই হ্রদ — ১৯৬০-৬২ সালের বাঁধ নির্মাণের ফলে সৃষ্ট জলাধার। হ্রদটি পার্বত্য চট্টগ্রামের সবচেয়ে উর্বর সমতল জমির একটি বড় অংশ নিমজ্জিত করে, যা লক্ষাধিক জুম্ম পরিবারকে বাস্তুচ্যুত করেছিল।",
+      "কাপ্তাই হ্রদ — ১৯৬০-৬২ সালের বাঁধ নির্মাণের ফলে সৃষ্ট জলাধার। হ্রদটি পার্বত্য চট্টগ্রামের সবচেয়ে উর্বর সমতল জমির একটি বড় অংশ নিমজ্জিত করে, যার ফলে প্রায় ১৮,০০০ পরিবার, আনুমানিক ১ লক্ষ মানুষ বাস্তুচ্যুত হন।",
   },
   {
     src: "/deforestation.jpg",
@@ -76,9 +76,9 @@ const hillsImages = [
 
 const cardData = [
   {
-    value: "৩৯%",
-    label: "আনুমানিক বন হ্রাস (২০০০–২০২০)",
-    source: "Gain et al., 2017; গবেষকের মাঠ পর্যবেক্ষণ",
+    value: "২–৫ বছর",
+    label: "বর্তমান জুম পতিত চক্র (আগে উল্লেখযোগ্যভাবে দীর্ঘ ছিল)",
+    source: "Chakma & Ando, 2008; Nahar et al., 2020",
     color: "from-emerald-500 to-emerald-600",
   },
   {
@@ -98,20 +98,20 @@ const cardData = [
 const timelineEvents = [
   {
     year: "১৮৬০",
-    title: "ব্রিটিশ সংযুক্তি",
-    desc: "পার্বত্য চট্টগ্রাম ব্রিটিশ ভারতে অন্তর্ভুক্ত হয়। উপজাতীয় রাজ ব্যবস্থা স্বীকৃত থাকে।",
+    title: "পৃথক জেলা গঠন",
+    desc: "Act XXII of 1860 অনুযায়ী পার্বত্য অঞ্চল চট্টগ্রাম থেকে পৃথক জেলা হয়। চাকমা, বোমাং ও মং সার্কেল ১৮৮১ সালে আনুষ্ঠানিক রূপ পায়।",
     color: "bg-amber-500",
   },
   {
     year: "১৯০০",
     title: "CHT রেগুলেশন",
-    desc: "Chittagong Hill Tracts Regulation, 1900 — বাইরের লোকদের জমি ক্রয় নিষিদ্ধ করে।",
+    desc: "Chittagong Hill Tracts Regulation, 1900 — অনিবাসীদের কাছে জমি হস্তান্তর সীমিত করে (ডেপুটি কমিশনারের অনুমতি প্রয়োজন); পরে এই সুরক্ষা শিথিল হয়।",
     color: "bg-blue-500",
   },
   {
     year: "১৯৬০–৬২",
     title: "কাপ্তাই বাঁধ",
-    desc: "কাপ্তাই বাঁধ নির্মাণে প্রায় ১,০৩,০০০ একর উর্বর জমি নিমজ্জিত এবং আনুমানিক ১ লক্ষ মানুষ বাস্তুচ্যুত।",
+    desc: "কাপ্তাই বাঁধে প্রায় ৫৪,০০০ একর (≈২১,৮৭০ হেক্টর) আবাদি জমি নিমজ্জিত; প্রায় ১৮,০০০ পরিবার, আনুমানিক ১ লক্ষ মানুষ বাস্তুচ্যুত।",
     color: "bg-red-500",
   },
   {
@@ -129,7 +129,7 @@ const timelineEvents = [
   {
     year: "২০২২",
     title: "জনশুমারী",
-    desc: "বাংলাদেশ আদমশুমারি ২০২২: পার্বত্য চট্টগ্রামে মোট জনসংখ্যা ১৮.৯ লক্ষ।",
+    desc: "জনশুমারি ও গৃহগণনা ২০২২ (BBS): পার্বত্য চট্টগ্রামে গণনাকৃত জনসংখ্যা ১৮.৪ লক্ষ (১৮,৪২,৮১১); সমন্বয়কৃত হিসাবে প্রায় ১৯.০ লক্ষ।",
     color: "bg-teal-500",
   },
 ];
@@ -203,6 +203,7 @@ export default function Page() {
               { href: "#timeline", bn: "কালপঞ্জি", en: "Timeline" },
               { href: "#chapter1", bn: "অধ্যায় ১-৫", en: "Chapters" },
               { href: "#hilltracts", bn: "গ্যালারি", en: "Gallery" },
+              { href: "/research", bn: "জ্ঞানভাণ্ডার", en: "Research" },
             ].map((link) => (
               <a key={link.href} href={link.href}
                 className={`px-4 py-1.5 text-[13px] font-medium rounded-full transition-all duration-300 ${
@@ -273,6 +274,7 @@ export default function Page() {
                 { href: "/rangamati", bn: "রাঙ্গামাটি", en: "Rangamati" },
                 { href: "/khagrachhari", bn: "খাগড়াছড়ি", en: "Khagrachhari" },
                 { href: "/bandarban", bn: "বান্দরবান", en: "Bandarban" },
+                { href: "/research", bn: "গবেষণা জ্ঞানভাণ্ডার", en: "Research Knowledge Base" },
               ].map((link) => (
                 <Link key={link.href} href={link.href}
                   onClick={() => setMobileNavOpen(false)}
@@ -416,7 +418,7 @@ export default function Page() {
             <div>
               <h3 className="text-2xl font-semibold text-slate-900 mb-4">বর্তমান সংকটের কাঠামোগত কারণ</h3>
               <p>
-                পতিত চক্র হ্রাসের মূল কারণ কেবল চাষ পদ্ধতি নয়। কাপ্তাই বাঁধে সমতল জমি হারানো, রিজার্ভ ফরেস্ট ঘোষণা, সেটেলার অভিবাসন এবং বাণিজ্যিক বাগানের কারণে জুম্মদের প্রাপ্ত জমি সংকুচিত হয়েছে, যা চক্রকাল কমাতে বাধ্য করেছে (Adnan &amp; Dastidar, 2011; Fox et al., 2009)।
+                পতিত চক্র হ্রাসের মূল কারণ কেবল চাষ পদ্ধতি নয়। কাপ্তাই বাঁধে সমতল জমি হারানো, রিজার্ভ ফরেস্ট ঘোষণা, সেটেলার অভিবাসন এবং বাণিজ্যিক বাগানের কারণে জুম্মদের প্রাপ্ত জমি সংকুচিত হয়েছে, যা চক্রকাল কমাতে বাধ্য করেছে (Adnan &amp; Dastidar, 2011; Fox et al., 2014)।
               </p>
               <blockquote className="mt-6 rounded-2xl border-l-4 border-emerald-500 bg-emerald-50/50 px-6 py-4 italic">
                 "আমার বাবা-দাদার সময় এক জমি ২০ বছর পর আবার চাষ করা হতো। এখন তো ৪-৫ বছরের বেশি অপেক্ষা করার উপায় নেই।"
@@ -438,15 +440,15 @@ export default function Page() {
             <div>
               <h3 className="text-2xl font-semibold text-slate-900 mb-4">খাগড়াছড়ি</h3>
               <ul className="space-y-2 pl-6 list-disc">
-                <li>আয়তন: ২,৬৯৯.৫৬ বর্গ কি.মি.। উপজেলা: ৯টি (দীঘিনালা, মানিকছড়ি, রামগড়সহ)।</li>
-                <li>জনসংখ্যা: ৭১৪,১১৯ (BBS, 2022); বাঙালি ৫১%, ক্ষুদ্র নৃগোষ্ঠী ৪৯%।</li>
+                <li>আয়তন: ২,৭৪৯.১৬ বর্গ কি.মি. (উৎসভেদে ২,৬৯৯.৫৬)। উপজেলা: ৯টি (দীঘিনালা, মানিকছড়ি, রামগড়সহ)।</li>
+                <li>জনসংখ্যা: ৭১৪,১১৯ (BBS, 2022); বাঙালি প্রায় ৫১%, ক্ষুদ্র নৃগোষ্ঠী ৪৮.৯৩% (BBS 2022 National Report, Table P28; নৃগোষ্ঠীর গণনা নিয়ে আদিবাসী সংগঠনগুলোর আপত্তি রয়েছে)।</li>
                 <li>পর্যটন: আলুটিলা গুহা, নূনছড়ি দেবতা পুকুর, ভাইবোনছড়া মায়াবিনী লেক।</li>
               </ul>
             </div>
             <div>
               <h3 className="text-2xl font-semibold text-slate-900 mb-4">রাঙ্গামাটি</h3>
               <ul className="space-y-2 pl-6 list-disc">
-                <li>বাংলাদেশের বৃহত্তম জেলা (আয়তন: ৬,১১৬ বর্গ কি.মি.)।</li>
+                <li>আয়তনে বাংলাদেশের বৃহত্তম জেলা (৬,১১৬.১১ বর্গ কি.মি., যার প্রায় ১,২৯১ বর্গ কি.মি. জলভাগ; BBS, 2013; Banglapedia)।</li>
                 <li>চাকমা, মারমা, ত্রিপুরা, তঞ্চঙ্গ্যা ও অন্যান্য জুম্ম গোষ্ঠীর উল্লেখযোগ্য উপস্থিতি।</li>
                 <li>
                   <strong>কাপ্তাই বাঁধ (১৯৬০–৬২):</strong> বাঁধ নির্মাণে প্রায় ১ লক্ষ মানুষ (মূলত চাকমা) বাস্তুচ্যুত হন; নিমজ্জিত হওয়া উর্বর সমতল জমির বিকল্প হিসেবে অনেক পরিবার জুম চাষে আরও নির্ভরশীল হয়ে পড়েন।
@@ -463,7 +465,7 @@ export default function Page() {
             <div>
               <h3 className="text-2xl font-semibold text-slate-900 mb-4">বান্দরবান</h3>
               <ul className="space-y-2 pl-6 list-disc">
-                <li>বাংলাদেশের সর্বোচ্চ পর্বত কেওক্রাডং (৮৮৩ মি.) এখানে।</li>
+                <li>কেওক্রাডং-এর সরকারি উচ্চতা ১,২৩০ মি., তবে GPS পরিমাপে তা ১,০০০ মি.-এর কম। থানচির সাকা হাফং (মোদক মুয়াল, প্রায় ১,০৫২–১,০৬৪ মি.) সম্ভবত দেশের সর্বোচ্চ বিন্দু; ২০২৬ সালের এপ্রিলে সার্ভে অব বাংলাদেশের জরিপের ফল এখনও প্রকাশিত হয়নি।</li>
                 <li>চাকমা, মারমা, ত্রিপুরা, ম্রো, বম ও খুমিসহ বিভিন্ন জুম্ম জনগোষ্ঠী বাস করে।</li>
                 <li>জুম চাষের উপর নির্ভরতা এই জেলায় তুলনামূলক বেশি (গবেষকের সার্ভে, ২০২৪)।</li>
               </ul>
@@ -473,7 +475,7 @@ export default function Page() {
             <div className="mt-12 border-t border-slate-200 pt-10">
               <h3 className="text-2xl font-semibold text-slate-900 mb-4">রাজনৈতিক প্রেক্ষাপট ও ভূমি অধিকার</h3>
               <p>
-                রাজা দেবাশীষ রায় (২০০০) এবং Adnan ও Dastidar (2011) দেখিয়েছেন যে প্রথাগত ভূমি ব্যবস্থার ক্ষয় এবং বাইরে থেকে অভিবাসনের ফলে জুম্ম সম্প্রদায়ের ঐতিহ্যবাহী ভূমি ব্যবহারের অধিকার সংকুচিত হয়েছে।
+                Roy (2000) এবং Adnan ও Dastidar (2011) দেখিয়েছেন যে প্রথাগত ভূমি ব্যবস্থার ক্ষয় এবং বাইরে থেকে অভিবাসনের ফলে জুম্ম সম্প্রদায়ের ঐতিহ্যবাহী ভূমি ব্যবহারের অধিকার সংকুচিত হয়েছে।
               </p>
               <div className="mt-4 grid gap-4 md:grid-cols-2">
                 <div className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-5">
@@ -545,7 +547,7 @@ export default function Page() {
               <h3 className="text-2xl font-semibold text-slate-900 mb-4">১.২ কাপ্তাই বাঁধ ও পরিবেশ সংকট</h3>
               <div className="rounded-3xl border border-emerald-100 bg-emerald-50/50 p-6">
                 <p>
-                  ১৯৬০-৬২ সালের কাপ্তাই বাঁধ পার্বত্য চট্টগ্রামের পরিবেশ-সামাজিক ইতিহাসে একটি টার্নিং পয়েন্ট। প্রায় ১,০৩,০০০ একর জমি নিমজ্জিত হয় এবং আনুমানিক ১ লক্ষ মানুষ বাস্তুচ্যুত হন। এই বাস্তুচ্যুত পরিবারগুলো পাহাড়ে সরে গিয়ে জুম চাষে নির্ভরশীল হন, বনভূমির উপর চাপ বাড়ে।
+                  ১৯৬০-৬২ সালের কাপ্তাই বাঁধ পার্বত্য চট্টগ্রামের পরিবেশ-সামাজিক ইতিহাসে একটি টার্নিং পয়েন্ট। প্রায় ৫৪,০০০ একর (≈২১,৮৭০ হেক্টর) আবাদি জমি নিমজ্জিত হয় এবং প্রায় ১৮,০০০ পরিবার, আনুমানিক ১ লক্ষ মানুষ বাস্তুচ্যুত হন। এই বাস্তুচ্যুত পরিবারগুলো পাহাড়ে সরে গিয়ে জুম চাষে নির্ভরশীল হন, বনভূমির উপর চাপ বাড়ে।
                 </p>
                 <blockquote className="mt-4 italic border-l-4 border-emerald-500 pl-4">
                   "কাপ্তাই বাঁধে আমার দাদার জমি ডুবে গেছে। সেই থেকে পাহাড়ে উঠলাম। এখন পাহাড়েও জায়গা নেই।"
@@ -590,9 +592,9 @@ export default function Page() {
               {[
                 { author: "Conklin, H.C. (1957)", title: "Hanunoo Agriculture, FAO", badge: "Foundational", color: "border-emerald-200 bg-emerald-50/40", desc: "দীর্ঘ চক্রের স্থানান্তরিত কৃষি একটি পরিশীলিত ও পরিবেশ-সম্মত ব্যবস্থা — এই ক্লাসিক কাজ আধুনিক সুইডেন গবেষণার ভিত্তি।" },
                 { author: "Mertz, O. et al. (2009)", title: "Swidden change in SE Asia, Human Ecology", badge: "Regional", color: "border-blue-200 bg-blue-50/40", desc: "দক্ষিণ-পূর্ব এশিয়ায় স্থানান্তরিত কৃষির পরিবর্তনের কারণ বিশ্লেষণ; বাজার-অভিগম্যতা ও নীতি মূল চালক।" },
-                { author: "Fox, J. et al. (2009)", title: "Swidden transitions in SE Asia", badge: "Regional", color: "border-blue-200 bg-blue-50/40", desc: "সরল 'চাষ = বন উজাড়' যুক্তি খণ্ডন করেন; বহুমাত্রিক চালক চিহ্নিত করেন।" },
+                { author: "Fox, J. et al. (2014)", title: "Swidden, rubber and carbon", badge: "Regional", color: "border-blue-200 bg-blue-50/40", desc: "সরল 'চাষ = বন উজাড়' যুক্তি খণ্ডন করেন; বহুমাত্রিক চালক চিহ্নিত করেন।" },
                 { author: "Adnan, S. & Dastidar, R. (2011)", title: "Alienation of Indigenous Lands in CHT", badge: "Bangladesh", color: "border-amber-200 bg-amber-50/40", desc: "পার্বত্য চট্টগ্রামে কাপ্তাই বাঁধ ও সেটেলার অভিবাসনের মাধ্যমে আদিবাসী ভূমি বিচ্ছিন্নতার প্রক্রিয়া বিশ্লেষণ।" },
-                { author: "Roy, R.D. (2000)", title: "Land Rights of the Indigenous Peoples of the CHT, IWGIA", badge: "Bangladesh", color: "border-amber-200 bg-amber-50/40", desc: "পার্বত্য চট্টগ্রামের প্রথাগত ভূমি-অধিকার কাঠামো ও আইনি পরিবেশ বিশ্লেষণ।" },
+                { author: "Roy (2000) — লেখক যাচাই প্রয়োজন", title: "Land Rights of the Indigenous Peoples of the CHT, IWGIA", badge: "Bangladesh", color: "border-amber-200 bg-amber-50/40", desc: "পার্বত্য চট্টগ্রামের প্রথাগত ভূমি-অধিকার কাঠামো ও আইনি পরিবেশ বিশ্লেষণ।" },
                 { author: "Lambin, E.F. et al. (2001)", title: "Causes of Land-Use Change, Global Env. Change 11(4), 261–269", badge: "Global", color: "border-purple-200 bg-purple-50/40", desc: "বৈশ্বিক স্তরে ভূমি-ব্যবহার পরিবর্তনের কারণ বিশ্লেষণ; ১৫ বছরের বেশি চক্রে বাস্তুতন্ত্র পুনরুদ্ধার সম্ভব।" },
               ].map((item) => (
                 <div key={item.author} className={`rounded-2xl border p-5 ${item.color}`}>
@@ -721,8 +723,8 @@ export default function Page() {
 
               {/* Chart 1 */}
               <div>
-                <h3 className="text-xl font-semibold text-slate-900">চিত্র ১: বন হ্রাসের প্রবণতা (আনুমানিক)</h3>
-                <p className="text-sm text-slate-500 mt-1 mb-4">উৎস: Gain et al. (2017) ও গবেষকের মাঠ পর্যবেক্ষণ। বন বিভাগের প্রতিবেদনের মাধ্যমে যাচাই করুন।</p>
+                <h3 className="text-xl font-semibold text-slate-900">চিত্র ১: বন হ্রাসের প্রবণতা (উদাহরণমূলক — উৎস যাচাইকৃত নয়)</h3>
+                <p className="text-sm text-slate-500 mt-1 mb-4">সতর্কতা: এই ধারাটির কোনো যাচাইযোগ্য উৎস পাওয়া যায়নি (“Gain et al., 2017” শনাক্ত করা যায়নি)। থিসিসে ব্যবহারের আগে বাংলাদেশ বন জরিপ (Bangladesh Forest Inventory) বা বন বিভাগের প্রকাশিত তথ্য দিয়ে প্রতিস্থাপন করুন।</p>
                 <div className="h-[280px] rounded-3xl border border-slate-200 bg-slate-50 p-6 md:h-[360px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={forestData}>
@@ -887,10 +889,10 @@ export default function Page() {
             {[
               "Adnan, S. & Dastidar, R. (2011). Alienation of the Lands of Indigenous Peoples in the Chittagong Hill Tracts of Bangladesh. Chittagong Hill Tracts Commission.",
               "Conklin, H.C. (1957). Hanunoo Agriculture: A Report on an Integral System of Shifting Cultivation in the Philippines. FAO Forestry Development Paper No. 12.",
-              "Fox, J., Castella, J.-C., & Ziegler, A.D. (2009). Swidden, rubber and carbon. Global Environmental Change, 20(3), 423–432.",
+              "Fox, J., Castella, J.-C., & Ziegler, A.D. (2014). Swidden, rubber and carbon: Can REDD+ work for people and the environment in Montane Mainland Southeast Asia? Global Environmental Change, 29, 318–326. https://doi.org/10.1016/j.gloenvcha.2013.05.011",
               "Lambin, E.F., Turner, B.L., Geist, H.J., et al. (2001). The causes of land-use and land-cover change. Global Environmental Change, 11(4), 261–269.",
               "Mertz, O., Padoch, C., Fox, J., et al. (2009). Swidden change in Southeast Asia. Human Ecology, 37(3), 259–264.",
-              "Roy, R.D. (2000). Land Rights of the Indigenous Peoples of the Chittagong Hill Tracts. International Work Group for Indigenous Affairs.",
+              "Roy, R. C. K. (2000). Land Rights of the Indigenous Peoples of the Chittagong Hill Tracts, Bangladesh. Copenhagen: International Work Group for Indigenous Affairs. [Author attribution to be verified: often mis-cited as Raja Devasish Roy.]",
               "Scott, J.C. (2009). The Art of Not Being Governed. Yale University Press.",
               "Bangladesh Bureau of Statistics (BBS). (2022). Population and Housing Census 2022.",
             ].map((ref, i) => (

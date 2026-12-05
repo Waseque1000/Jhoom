@@ -1,0 +1,875 @@
+{
+ "ethnicity": [
+  {
+   "upazila": "Khagrachhari Sadar",
+   "unions": [
+    {
+     "name": "Khagrachhari Municipality",
+     "values": {
+      "bengali": 41223,
+      "chakma": 11191,
+      "tripuri": 2527,
+      "marma": 3699,
+      "other": 235
+     }
+    },
+    {
+     "name": "Bhaibonchhara",
+     "values": {
+      "bengali": 1846,
+      "chakma": 8469,
+      "tripuri": 10713,
+      "marma": 1695,
+      "other": 13
+     }
+    },
+    {
+     "name": "Golabari",
+     "values": {
+      "bengali": 8543,
+      "chakma": 1707,
+      "tripuri": 3991,
+      "marma": 2905,
+      "other": 31
+     }
+    },
+    {
+     "name": "Kamalchhari",
+     "values": {
+      "bengali": 4283,
+      "chakma": 7603,
+      "tripuri": 1184,
+      "marma": 2887,
+      "other": 20
+     }
+    },
+    {
+     "name": "Khagrachhari Sadar",
+     "values": {
+      "bengali": 1222,
+      "chakma": 2677,
+      "tripuri": 3723,
+      "marma": 2718,
+      "other": 3
+     }
+    },
+    {
+     "name": "Perachhara",
+     "values": {
+      "bengali": 379,
+      "chakma": 5290,
+      "tripuri": 6438,
+      "marma": 888,
+      "other": 29
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Ramgarh",
+   "unions": [
+    {
+     "name": "Ramgarh Municipality",
+     "values": {
+      "bengali": 24675,
+      "chakma": 1363,
+      "tripuri": 83,
+      "marma": 1987,
+      "other": 104
+     }
+    },
+    {
+     "name": "Patachhara",
+     "values": {
+      "bengali": 8439,
+      "chakma": 4558,
+      "tripuri": 1542,
+      "marma": 1930,
+      "other": 20
+     }
+    },
+    {
+     "name": "Ramgarh",
+     "values": {
+      "bengali": 11310,
+      "chakma": 2144,
+      "tripuri": 57,
+      "marma": 2529,
+      "other": 1
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Matiranga",
+   "unions": [
+    {
+     "name": "Matiranga Municipality",
+     "values": {
+      "bengali": 26863,
+      "chakma": 922,
+      "tripuri": 1232,
+      "marma": 297,
+      "other": 8
+     }
+    },
+    {
+     "name": "Amtali Union",
+     "values": {
+      "bengali": 7102,
+      "chakma": 3,
+      "tripuri": 2508,
+      "marma": 12,
+      "other": 1
+     }
+    },
+    {
+     "name": "Baranal",
+     "values": {
+      "bengali": 8855,
+      "chakma": 268,
+      "tripuri": 1,
+      "marma": 825,
+      "other": 6
+     }
+    },
+    {
+     "name": "Belchhari",
+     "values": {
+      "bengali": 11844,
+      "chakma": 246,
+      "tripuri": 2321,
+      "marma": 171,
+      "other": 19
+     }
+    },
+    {
+     "name": "Gomti",
+     "values": {
+      "bengali": 11007,
+      "chakma": 6,
+      "tripuri": 2901,
+      "marma": 0,
+      "other": 2
+     }
+    },
+    {
+     "name": "Matiranga",
+     "values": {
+      "bengali": 1555,
+      "chakma": 373,
+      "tripuri": 11335,
+      "marma": 644,
+      "other": 3
+     }
+    },
+    {
+     "name": "Tabalchari",
+     "values": {
+      "bengali": 17597,
+      "chakma": 707,
+      "tripuri": 1256,
+      "marma": 403,
+      "other": 0
+     }
+    },
+    {
+     "name": "Taindong",
+     "values": {
+      "bengali": 11524,
+      "chakma": 1425,
+      "tripuri": 943,
+      "marma": 269,
+      "other": 0
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Dighinala",
+   "unions": [
+    {
+     "name": "Babuchhara",
+     "values": {
+      "bengali": 2074,
+      "chakma": 12927,
+      "tripuri": 336,
+      "marma": 25,
+      "other": 54
+     }
+    },
+    {
+     "name": "Boalkhali",
+     "values": {
+      "bengali": 9220,
+      "chakma": 8275,
+      "tripuri": 4066,
+      "marma": 22,
+      "other": 112
+     }
+    },
+    {
+     "name": "Dighinala",
+     "values": {
+      "bengali": 455,
+      "chakma": 14359,
+      "tripuri": 20,
+      "marma": 8,
+      "other": 24
+     }
+    },
+    {
+     "name": "Kabakhali",
+     "values": {
+      "bengali": 9185,
+      "chakma": 8717,
+      "tripuri": 26,
+      "marma": 7,
+      "other": 2
+     }
+    },
+    {
+     "name": "Merung",
+     "values": {
+      "bengali": 24082,
+      "chakma": 17340,
+      "tripuri": 4075,
+      "marma": 11,
+      "other": 14
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Guimara",
+   "unions": [
+    {
+     "name": "Guimara",
+     "values": {
+      "bengali": 8418,
+      "chakma": 1170,
+      "tripuri": 5941,
+      "marma": 4738,
+      "other": 21
+     }
+    },
+    {
+     "name": "Hafchhari",
+     "values": {
+      "bengali": 11384,
+      "chakma": 1584,
+      "tripuri": 1784,
+      "marma": 11294,
+      "other": 52
+     }
+    },
+    {
+     "name": "Sindukchhari",
+     "values": {
+      "bengali": 1151,
+      "chakma": 1210,
+      "tripuri": 2360,
+      "marma": 4261,
+      "other": 3
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Lakshmichari",
+   "unions": [
+    {
+     "name": "Barmachhari",
+     "values": {
+      "bengali": 75,
+      "chakma": 4704,
+      "tripuri": 81,
+      "marma": 1943,
+      "other": 28
+     }
+    },
+    {
+     "name": "Dulyatali",
+     "values": {
+      "bengali": 2326,
+      "chakma": 3275,
+      "tripuri": 8,
+      "marma": 1943,
+      "other": 2
+     }
+    },
+    {
+     "name": "Lakshmichari",
+     "values": {
+      "bengali": 4591,
+      "chakma": 5957,
+      "tripuri": 37,
+      "marma": 2038,
+      "other": 140
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Mahalchhari",
+   "unions": [
+    {
+     "name": "Mahalchhari",
+     "values": {
+      "bengali": 9411,
+      "chakma": 5483,
+      "tripuri": 759,
+      "marma": 2853,
+      "other": 92
+     }
+    },
+    {
+     "name": "Kayanghat",
+     "values": {
+      "bengali": 1708,
+      "chakma": 7225,
+      "tripuri": 3,
+      "marma": 12,
+      "other": 4
+     }
+    },
+    {
+     "name": "Maisachhari",
+     "values": {
+      "bengali": 8946,
+      "chakma": 3267,
+      "tripuri": 1172,
+      "marma": 2400,
+      "other": 43
+     }
+    },
+    {
+     "name": "Mubachhari",
+     "values": {
+      "bengali": 67,
+      "chakma": 5382,
+      "tripuri": 14,
+      "marma": 2222,
+      "other": 13
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Manikchhari",
+   "unions": [
+    {
+     "name": "Batnatali",
+     "values": {
+      "bengali": 10292,
+      "chakma": 26,
+      "tripuri": 1158,
+      "marma": 3661,
+      "other": 0
+     }
+    },
+    {
+     "name": "Yogyachola",
+     "values": {
+      "bengali": 9158,
+      "chakma": 397,
+      "tripuri": 2580,
+      "marma": 1312,
+      "other": 5
+     }
+    },
+    {
+     "name": "Manikchhari",
+     "values": {
+      "bengali": 21657,
+      "chakma": 747,
+      "tripuri": 116,
+      "marma": 74,
+      "other": 63
+     }
+    },
+    {
+     "name": "Tintohari",
+     "values": {
+      "bengali": 15573,
+      "chakma": 319,
+      "tripuri": 459,
+      "marma": 3182,
+      "other": 56
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Panchhari",
+   "unions": [
+    {
+     "name": "Chengi",
+     "values": {
+      "bengali": 182,
+      "chakma": 7035,
+      "tripuri": 1490,
+      "marma": 206,
+      "other": 7
+     }
+    },
+    {
+     "name": "Latiban",
+     "values": {
+      "bengali": 72,
+      "chakma": 4335,
+      "tripuri": 4899,
+      "marma": 950,
+      "other": 3
+     }
+    },
+    {
+     "name": "Logan",
+     "values": {
+      "bengali": 2572,
+      "chakma": 6759,
+      "tripuri": 2901,
+      "marma": 114,
+      "other": 73
+     }
+    },
+    {
+     "name": "Panchhari",
+     "values": {
+      "bengali": 12742,
+      "chakma": 9298,
+      "tripuri": 1926,
+      "marma": 459,
+      "other": 203
+     }
+    },
+    {
+     "name": "Ultachari",
+     "values": {
+      "bengali": 7105,
+      "chakma": 2843,
+      "tripuri": 2079,
+      "marma": 424,
+      "other": 6
+     }
+    }
+   ]
+  }
+ ],
+ "religion": [
+  {
+   "upazila": "Khagrachhari Sadar",
+   "unions": [
+    {
+     "name": "Khagrachhari Municipality",
+     "values": {
+      "muslim": 34567,
+      "buddhist": 15925,
+      "hindu": 7936,
+      "other": 453
+     }
+    },
+    {
+     "name": "Bhaibonchhara",
+     "values": {
+      "muslim": 1491,
+      "buddhist": 10180,
+      "hindu": 10640,
+      "other": 212
+     }
+    },
+    {
+     "name": "Golabari",
+     "values": {
+      "muslim": 6869,
+      "buddhist": 4701,
+      "hindu": 4454,
+      "other": 73
+     }
+    },
+    {
+     "name": "Kamalchhari",
+     "values": {
+      "muslim": 4204,
+      "buddhist": 10020,
+      "hindu": 1158,
+      "other": 293
+     }
+    },
+    {
+     "name": "Khagrachhari Sadar",
+     "values": {
+      "muslim": 1202,
+      "buddhist": 6399,
+      "hindu": 3642,
+      "other": 61
+     }
+    },
+    {
+     "name": "Perachhara",
+     "values": {
+      "muslim": 286,
+      "buddhist": 6187,
+      "hindu": 5883,
+      "other": 344
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Ramgarh",
+   "unions": [
+    {
+     "name": "Ramgarh Municipality",
+     "values": {
+      "muslim": 20929,
+      "buddhist": 2296,
+      "hindu": 4703,
+      "other": 287
+     }
+    },
+    {
+     "name": "Patachhara",
+     "values": {
+      "muslim": 8068,
+      "buddhist": 3729,
+      "hindu": 4550,
+      "other": 142
+     }
+    },
+    {
+     "name": "Ramgarh",
+     "values": {
+      "muslim": 10979,
+      "buddhist": 2862,
+      "hindu": 2291,
+      "other": 14
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Dighinala",
+   "unions": [
+    {
+     "name": "Babuchhara",
+     "values": {
+      "muslim": 1786,
+      "buddhist": 13024,
+      "hindu": 647,
+      "other": 69
+     }
+    },
+    {
+     "name": "Boalkhali",
+     "values": {
+      "muslim": 6809,
+      "buddhist": 9271,
+      "hindu": 5473,
+      "other": 142
+     }
+    },
+    {
+     "name": "Dighinala",
+     "values": {
+      "muslim": 395,
+      "buddhist": 14408,
+      "hindu": 36,
+      "other": 27
+     }
+    },
+    {
+     "name": "Kabakhali",
+     "values": {
+      "muslim": 9112,
+      "buddhist": 8708,
+      "hindu": 50,
+      "other": 69
+     }
+    },
+    {
+     "name": "Merung",
+     "values": {
+      "muslim": 23111,
+      "buddhist": 17551,
+      "hindu": 4761,
+      "other": 99
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Guimara",
+   "unions": [
+    {
+     "name": "Guimara",
+     "values": {
+      "muslim": 4457,
+      "buddhist": 6328,
+      "hindu": 7470,
+      "other": 33
+     }
+    },
+    {
+     "name": "Hafchhari",
+     "values": {
+      "muslim": 10952,
+      "buddhist": 13004,
+      "hindu": 1933,
+      "other": 34
+     }
+    },
+    {
+     "name": "Sindukchhari",
+     "values": {
+      "muslim": 886,
+      "buddhist": 5501,
+      "hindu": 2587,
+      "other": 11
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Lakshmichari",
+   "unions": [
+    {
+     "name": "Barmachhari",
+     "values": {
+      "muslim": 61,
+      "buddhist": 6653,
+      "hindu": 99,
+      "other": 18
+     }
+    },
+    {
+     "name": "Dulyatali",
+     "values": {
+      "muslim": 1532,
+      "buddhist": 5989,
+      "hindu": 22,
+      "other": 11
+     }
+    },
+    {
+     "name": "Lakshmichari",
+     "values": {
+      "muslim": 3855,
+      "buddhist": 8461,
+      "hindu": 440,
+      "other": 7
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Mahalchhari",
+   "unions": [
+    {
+     "name": "Keyanghat",
+     "values": {
+      "muslim": 1348,
+      "buddhist": 7452,
+      "hindu": 7,
+      "other": 145
+     }
+    },
+    {
+     "name": "Mahalchhari",
+     "values": {
+      "muslim": 7299,
+      "buddhist": 9171,
+      "hindu": 2095,
+      "other": 34
+     }
+    },
+    {
+     "name": "Maisachhari",
+     "values": {
+      "muslim": 8637,
+      "buddhist": 6961,
+      "hindu": 1289,
+      "other": 41
+     }
+    },
+    {
+     "name": "Mubachhari",
+     "values": {
+      "muslim": 2,
+      "buddhist": 7682,
+      "hindu": 11,
+      "other": 3
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Manikchhari",
+   "unions": [
+    {
+     "name": "Batnatali",
+     "values": {
+      "muslim": 12011,
+      "buddhist": 3746,
+      "hindu": 1370,
+      "other": 0
+     }
+    },
+    {
+     "name": "Yogyachola",
+     "values": {
+      "muslim": 9093,
+      "buddhist": 1709,
+      "hindu": 2412,
+      "other": 238
+     }
+    },
+    {
+     "name": "Manikchhari",
+     "values": {
+      "muslim": 18677,
+      "buddhist": 7408,
+      "hindu": 2557,
+      "other": 14
+     }
+    },
+    {
+     "name": "Tintohari",
+     "values": {
+      "muslim": 14404,
+      "buddhist": 3694,
+      "hindu": 1478,
+      "other": 14
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Matiranga",
+   "unions": [
+    {
+     "name": "Matiranga Municipality",
+     "values": {
+      "muslim": 25326,
+      "buddhist": 1509,
+      "hindu": 2351,
+      "other": 136
+     }
+    },
+    {
+     "name": "Amtali Union",
+     "values": {
+      "muslim": 4957,
+      "buddhist": 15,
+      "hindu": 2559,
+      "other": 95
+     }
+    },
+    {
+     "name": "Baranal",
+     "values": {
+      "muslim": 8591,
+      "buddhist": 1197,
+      "hindu": 1302,
+      "other": 15
+     }
+    },
+    {
+     "name": "Belchhari",
+     "values": {
+      "muslim": 11472,
+      "buddhist": 494,
+      "hindu": 2224,
+      "other": 213
+     }
+    },
+    {
+     "name": "Gomti",
+     "values": {
+      "muslim": 13054,
+      "buddhist": 7,
+      "hindu": 2609,
+      "other": 208
+     }
+    },
+    {
+     "name": "Matiranga",
+     "values": {
+      "muslim": 1186,
+      "buddhist": 1020,
+      "hindu": 11547,
+      "other": 177
+     }
+    },
+    {
+     "name": "Tabalchari",
+     "values": {
+      "muslim": 17516,
+      "buddhist": 1120,
+      "hindu": 1311,
+      "other": 14
+     }
+    },
+    {
+     "name": "Taindong",
+     "values": {
+      "muslim": 11492,
+      "buddhist": 1705,
+      "hindu": 875,
+      "other": 89
+     }
+    }
+   ]
+  },
+  {
+   "upazila": "Panchhari",
+   "unions": [
+    {
+     "name": "Chengi",
+     "values": {
+      "muslim": 154,
+      "buddhist": 7173,
+      "hindu": 1482,
+      "other": 111
+     }
+    },
+    {
+     "name": "Latiban",
+     "values": {
+      "muslim": 67,
+      "buddhist": 5224,
+      "hindu": 4822,
+      "other": 146
+     }
+    },
+    {
+     "name": "Logan",
+     "values": {
+      "muslim": 2472,
+      "buddhist": 6866,
+      "hindu": 3068,
+      "other": 13
+     }
+    },
+    {
+     "name": "Panchhari",
+     "values": {
+      "muslim": 11378,
+      "buddhist": 9938,
+      "hindu": 3260,
+      "other": 42
+     }
+    },
+    {
+     "name": "Ultachari",
+     "values": {
+      "muslim": 7044,
+      "buddhist": 3248,
+      "hindu": 2109,
+      "other": 32
+     }
+    }
+   ]
+  }
+ ]
+}

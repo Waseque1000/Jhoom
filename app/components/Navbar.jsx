@@ -23,6 +23,7 @@ export default function Navbar({ activePage = "" }) {
     { href: "/khagrachhari", bn: "খাগড়াছড়ি", en: "Khagrachhari" },
     { href: "/rangamati", bn: "রাঙ্গামাটি", en: "Rangamati" },
     { href: "/bandarban", bn: "বান্দরবান", en: "Bandarban" },
+    { href: "/research", bn: "জ্ঞানভাণ্ডার", en: "Research" },
   ];
 
   return (
